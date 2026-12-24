@@ -132,5 +132,6 @@ Uma linha por aprendizado provado em uso, no máximo 10. É atualizada a cada en
 - **Limite que só vale para requisições em fila:** os testes, uma requisição por vez, passavam; 40 senhas erradas ao mesmo tempo eram todas conferidas, e o mesmo e-mail virava várias contas. O cálculo da senha ficava entre a checagem e a gravação. Teste todo limite e todo "já existe" com requisições simultâneas.
 - **Cadastro que aceita o que o login recusa:** senha com espaço nas pontas, ou só de espaços, criava uma conta em que ninguém entrava. A mesma regra vale nos dois, e a senha nunca é aparada.
 - **Duas contas no mesmo navegador:** as abas dividem o cookie. A aba antiga mostrava uma pessoa e gravava na conta da outra. Entrar ou sair numa aba precisa atualizar as demais.
+- **Nome de arquivo no cabeçalho de download:** tirar aspas e quebras de linha fechava a injeção, mas um emoji no nome derrubava o download com erro 500. Use `filename*=UTF-8''` com o nome codificado e teste com acento, emoji e aspas.
 
 <!-- Adaptado de "security-and-hardening", de addyosmani/agent-skills (licença MIT, © 2025 Addy Osmani). -->
