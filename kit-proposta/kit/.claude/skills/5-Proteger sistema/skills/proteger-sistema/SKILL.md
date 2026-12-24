@@ -43,7 +43,7 @@ Use só as linhas que a mudança toca. Prefira o recurso pronto do framework a u
 | Onde | O que precisa ser verdade |
 | --- | --- |
 | Entrada de dados | Validada no servidor por formato, tamanho e valores permitidos. Validação na tela é conforto, não proteção |
-| Banco e comandos | Consulta com parâmetros; nunca texto do usuário colado em SQL, comando de sistema ou `eval` |
+| Banco e comandos | Consulta com parâmetros; nunca texto do usuário colado em SQL, comando de sistema, script de CI ou `eval` |
 | Tela | Texto do usuário sai pelo escape automático do framework; nada de HTML cru sem limpeza |
 | Permissão | Toda rota confere **quem é** e **se pode mexer neste registro**, no servidor |
 | Senha | Guardada com argon2id, scrypt ou bcrypt, por biblioteca conhecida; nunca em texto nem com hash simples |
@@ -133,5 +133,6 @@ Uma linha por aprendizado provado em uso, no máximo 10. É atualizada a cada en
 - **Cadastro que aceita o que o login recusa:** senha com espaço nas pontas, ou só de espaços, criava uma conta em que ninguém entrava. A mesma regra vale nos dois, e a senha nunca é aparada.
 - **Duas contas no mesmo navegador:** as abas dividem o cookie. A aba antiga mostrava uma pessoa e gravava na conta da outra. Entrar ou sair numa aba precisa atualizar as demais.
 - **Nome de arquivo no cabeçalho de download:** tirar aspas e quebras de linha fechava a injeção, mas um emoji no nome derrubava o download com erro 500. Use `filename*=UTF-8''` com o nome codificado e teste com acento, emoji e aspas.
+- **Texto de fora em script de CI:** o nome de um branch entrava direto no comando (`${{ … }}` dentro de `run:`), onde um nome com `$(…)` seria executado. Branch de origem, título e mensagem de commit são escritos por quem abre o PR: passe-os por variável de ambiente, use-a entre aspas e dê ao job só a permissão de que ele precisa.
 
 <!-- Adaptado de "security-and-hardening", de addyosmani/agent-skills (licença MIT, © 2025 Addy Osmani). -->

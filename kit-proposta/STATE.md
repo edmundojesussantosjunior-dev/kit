@@ -4,21 +4,21 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 18:21
+- **Atualizado em:** 2026-12-24 19:42
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
 
 ## Objetivo
 
-Quarta revisão: kit mais leve (AGENTS e skill de design), CI de exemplo, instalador de skills por ferramenta e aviso de regra duplicada; CI ligado neste repositório e versão `v2.4`.
+Levar ao kit três lições da rodada do CI e do enxugamento: provar a checagem com o caso limpo e o ruim, texto de fora fora do script de CI e comparação regra a regra ao encurtar.
 
 ## Onde parei
 
-- **Etapa ou fase atual:** C34–C39 verificados
+- **Etapa ou fase atual:** C40 verificado
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** teste_checar_estado 40/40, teste_checar_mudancas 40/40 e revisão independente do AGENTS
+- **Última coisa concluída *e verificada*:** três lições no kit; checar_estado e os dois testes OK
 
 ## Próxima ação
 
@@ -36,11 +36,12 @@ Nada.
 
 ## Bloqueios e riscos ativos
 
-- Plugins instalados a partir de `kit-proposta/.claude/skills` não foram conferidos (leitura da pasta de plugins bloqueada).
+- Skills na conta do usuário: só 3 das 6 aparecem (faltam depurar-falha, proteger-sistema e padrao-design-sistemas), e o conteúdo das instaladas não foi conferido (leitura da pasta de plugins bloqueada).
 
 ## Não confiar sem checar
 
-- Quarta revisão commitada e enviada ao GitHub (origin/main). Hook de pre-commit instalado na oficina.
+- As três lições entraram depois da `v2.4`, que não as contém; confira o envio com `git status -sb`.
+- Até a `v2.4`, o commit `ac65a76` está em origin/main. Hook de pre-commit instalado na oficina.
 - CI visto verde no commit 4e4e980; o caminho de PR só foi provado num clone, nunca com um PR aberto.
 - A tag `v2.4` marca o commit que aponta o README para ela; confira com `git ls-remote --tags origin`.
 - Teto do AGENTS.md subiu para 24 mil (D11).

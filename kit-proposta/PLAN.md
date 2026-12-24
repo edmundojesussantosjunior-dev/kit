@@ -56,6 +56,7 @@
 | C37 | `instalar_skills.py` copia as skills para as pastas de cada ferramenta, sem sobrescrever pasta alheia, e acusa cópia velha | teste_checar_estado | ATENDIDO | pastas conferidas nas documentações de Codex, Gemini CLI, Cursor e opencode; 3 testes; 35/35 |
 | C38 | O checador avisa regra duplicada entre arquivos do kit que o mesmo leitor lê junto, sem reprovar | teste_checar_estado + duplicata plantada no kit real | ATENDIDO | 5 testes; 40/40; a duplicata plantada no EVOLUIR_KIT foi apontada com arquivo e linha; kit sem avisos |
 | C39 | O CI roda no GitHub Actions de verdade, passa no que está certo e reprova o que está errado | execução no GitHub + passos do workflow num clone com erro plantado | ATENDIDO | execução 51668808674 verde em 11 s (commit 4e4e980); no clone, teste pulado reprova em push, PR e push sem commit anterior; STATE quebrado e teste falhando também reprovam |
+| C40 | As três lições do CI e do enxugamento estão no kit, cada uma no arquivo lido na hora em que serve | leitura + checar_estado (teto e regra duplicada) | ATENDIDO | verificar-e-entregar ("Teste o teste"), proteger-sistema (tabela e prática, 8 de 10 linhas), EVOLUIR_KIT ("Encurtou, juntou ou moveu regras?") |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -235,3 +236,14 @@
 - **Achado no caminho:** a primeira versão da prova reprovava até o caso limpo (o extrator não gerava os passos); prova de reprovação precisa também do caso que passa.
 - **Ficou para a próxima:** medir o efeito real num projeto (trabalho à parte); conferir os plugins instalados do caminho antigo (leitura bloqueada).
 - **Métrica:** 35 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
+
+### 2026-12-24 — S02 (três lições levadas ao kit)
+- **Feito:** a pedido do usuário, três lições desta sessão entraram no kit; memória do agente atualizada com a versão e o que está em aberto.
+- **verificar-e-entregar:** toda checagem se prova com o caso limpo passando e o ruim falhando.
+- **proteger-sistema:** texto de fora não entra direto em script de CI.
+- **EVOLUIR_KIT:** regra encurtada ou movida é comparada uma a uma por quem não participou.
+- **depurar-falha e padrao-design-sistemas:** nada novo; nenhum defeito de sistema nem tela nesta rodada.
+- **Verificado:** C40.
+- **Ficou para a próxima:** medir o efeito real num projeto (trabalho à parte); instalar na conta do usuário as 3 skills que faltam; testar o CI com um PR aberto; commit aguarda o usuário.
+- **Métrica:** 38 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
+- **Depois:** o usuário pediu commit e push das três lições; sem tag nova.
