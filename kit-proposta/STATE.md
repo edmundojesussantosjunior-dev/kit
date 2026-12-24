@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 15:46
+- **Atualizado em:** 2026-12-24 16:00
 - **Sessão:** S01
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -18,11 +18,11 @@ Cobrir login/banner, tabela de dados e erros na skill `padrao-design-sistemas` e
 - **Etapa ou fase atual:** todas as etapas de PLAN.md §4 verificadas; fechamento feito
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** C1–C15 ATENDIDO (PLAN.md §2): regras confrontadas com o código do Kan (telas, Button, Input); piso de 11 px; fechamento feito
+- **Última coisa concluída *e verificada*:** C1–C17 ATENDIDO (PLAN.md §2): kit sem partes soltas; formulário de página inteira coberto
 
 ## Próxima ação
 
-Completar a regra de "formulário de página inteira" (§15, parcial) na skill e na tela.
+Nenhuma pendente no kit. Próximo uso: copiar o kit-proposta para um projeto novo e seguir a rotina de início.
 
 ## Em andamento (pode estar incompleto)
 
@@ -40,7 +40,7 @@ Nada.
 
 ## Não confiar sem checar
 
-- Tudo commitado no main local; sem push.
+- Auditoria e formulário longo sem commit; main sem push.
 - Painel, notificações, 500/403 e extras da tabela seguem derivados (sem modelo no Kan).
 - A fonte Plus Jakarta Sans não carregou na prévia sem rede.
 
@@ -48,5 +48,5 @@ Nada.
 
 - `PLAN.md` — objetivo, critérios, decisões, etapas e diário
 - `CONSTRAINTS.md` — régua de qualidade: piso, limites e exceções
-- `padrao-design-sistemas/SKILL.md` — a skill de padrão
-- `padrao-design-sistemas/validacao-tema.html` — tela de validação
+- `.claude/skills/6-Padrao de design/skills/padrao-design-sistemas/SKILL.md` — a skill de padrão
+- `.claude/skills/6-Padrao de design/skills/padrao-design-sistemas/validacao-tema.html` — tela de validação

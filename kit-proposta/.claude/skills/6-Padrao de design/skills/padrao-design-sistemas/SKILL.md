@@ -1,11 +1,11 @@
 ---
 name: padrao-design-sistemas
-description: Padrão obrigatório de design para todo sistema web (painéis, SaaS, ferramentas internas). Use ao criar, revisar ou ajustar qualquer tela (login, principal, listagem, formulário, detalhe, alertas, erros) e seus menus, modais, tabelas, ícones, cores, fontes ou espaçamentos. Referência viva — o sistema Kan (container kan-vod6). Cresce a cada desenvolvimento: tela ou componente novo entra no catálogo (§15).
+description: Padrão obrigatório de design para todo sistema web (painéis, SaaS, ferramentas internas). Use ao criar, revisar ou ajustar qualquer tela (login, principal, listagem, formulário, detalhe, alertas, erros) e seus menus, modais, tabelas, ícones, cores, fontes ou espaçamentos. Referência viva — o código-fonte do Kan (GitHub kanbn/kan, `apps/web/src`). Cresce a cada desenvolvimento: tela ou componente novo entra no catálogo (§15).
 ---
 
 # Padrão de Design de Sistemas
 
-Referência: o sistema **Kan** rodando no container `kan-vod6` (imagem `ghcr.io/kanbn/kan`, Next.js 16 + React 19 + Tailwind v4 + Headless UI). Todos os valores abaixo foram extraídos do código e do CSS compilado desse container. Quando algo não estiver aqui, copie como o Kan faz — nunca invente um estilo novo.
+Referência: o código-fonte do **Kan** (`github.com/kanbn/kan`, `apps/web/src`; Next.js 16 + React 19 + Tailwind v4 + Headless UI). Os valores abaixo vêm desse código e do CSS compilado de uma instância rodando; para conferir, leia o arquivo no GitHub (o caminho está na marca "conferida com o Kan" de cada regra). Quando algo não estiver aqui, copie como o Kan faz — nunca invente um estilo novo.
 
 Princípios: **sóbrio, monocromático, denso, sem enfeite**. Quase tudo é cinza; cor só para estado (ativo, erro, sucesso) e para o acento índigo. Textos pequenos, muitos espaços em branco, bordas finas em vez de sombras.
 
@@ -147,6 +147,15 @@ Ordem fixa, de cima para baixo:
 - Mesmo container de 1100 px. H1 "Configurações" + **abas horizontais** (Conta, Workspace, Permissões, Cobrança, API, Webhooks, Integrações), cada uma com ícone Heroicon outline. No mobile as abas viram um `Listbox` (select) de largura total.
 - Conteúdo em seções separadas por `divide-y divide-light-300`, cada seção `py-3`, composta de **SettingsRow**.
 
+**Formulário de página inteira (cadastro longo)** — *derivada: Configurações + Modal (o Kan não tem cadastro longo)*
+- Use para mais de ~8 campos ou quando o registro precisa de endereço próprio (novo cliente, editar contrato). Até ~8 campos: modal (§9).
+- Página no container de 1100 px; acima do H1, link de volta `text-xs text-light-900 hover:text-light-1000` com `HiArrowLeft` 14 px ("Clientes"). Formulário `max-w-[640px]`.
+- Seções `divide-y divide-light-300 dark:divide-dark-300`, cada uma `py-6`: título `text-sm font-semibold` + descrição `text-xs text-light-900` acima; campos em `grid gap-4 sm:grid-cols-2` (curtos lado a lado, longos `sm:col-span-2`). Rótulo e erro como no §8. Marque os opcionais com "(opcional)" `font-normal text-light-900`, não os obrigatórios com asterisco.
+- Rodapé de ações `sticky bottom-0 flex items-center justify-end gap-2 border-t border-light-300 bg-light-50/95 py-3 backdrop-blur` (escuro `border-dark-300 bg-dark-50/95`): "Cancelar" secundário + primário com o verbo ("Salvar cliente"), com spinner no envio. O primário só fica desabilitado durante o envio, nunca por campo inválido.
+- Enviar com erro: cada campo mostra o seu, o foco vai para o primeiro com erro e um alerta em linha de erro no topo do formulário resume ("Corrija 2 campos").
+- Alterações não salvas: com mudanças, o rodapé mostra à esquerda "Alterações não salvas" `mr-auto text-xs text-light-900`; sair por Cancelar ou pelo link de volta abre confirmação ("Descartar alterações?" — "Continuar editando" secundário + "Descartar" primário); fechar a aba usa `beforeunload`.
+- Celular: uma coluna; rodapé fixo com os dois botões `flex-1`.
+
 **Estados**
 - Carregando: blocos `animate-pulse rounded bg-light-300 dark:bg-dark-300` (colunas grandes `bg-light-200 dark:bg-dark-100`) no formato do conteúdo, nunca spinner de tela inteira.
 - Vazio: `flex flex-col items-center justify-center pb-[150px]`, ícone Heroicon outline 28–40 px `text-light-800 dark:text-dark-800`, título `text-sm font-medium text-light-1000 dark:text-dark-1000` (`mt-3 mb-1`), frase `text-xs text-light-900 dark:text-dark-900`, botão primário abaixo (`space-y-5`).
@@ -250,7 +259,7 @@ Ordem fixa, de cima para baixo:
 - Em formulário ou modal, a mesma zona ocupa a largura do campo, com rótulo acima como qualquer campo.
 
 **Lista de notificações** — *derivada: dropdown e itens de lista*
-- Gatilho: botão de ícone `HiOutlineBell` 16 px na sidebar, ao lado da busca; com não lidas, ponto `h-2 w-2 rounded-full bg-indigo-600` no canto (contagem só se > 0, em `text-[11px]` dentro de badge). `aria-label` com a contagem ("Notificações, 3 não lidas").
+- Gatilho: botão de ícone `HiOutlineBell` 16 px na sidebar, ao lado da busca; com não lidas, ponto `h-2 w-2 rounded-full bg-indigo-600` no canto (contagem só se > 0, em `text-[11px]` dentro de badge). `aria-label` com a contagem ("Notificações, 3 não lidas"). Marcar como lida (uma ou todas) atualiza o sino na hora: o ponto some quando não sobra nenhuma, e o `aria-label` volta a "Notificações". "Marcar todas como lidas" fica desabilitado sem não lidas.
 - Painel flutuante `w-[360px] max-h-[480px]` com a caixa do dropdown (§9 Dropdown), `p-0`. Cabeçalho `flex justify-between px-4 py-3 border-b`: H2 "Notificações" + botão fantasma `xs` "Marcar todas como lidas". Abas opcionais "Todas" / "Não lidas" (§9 Abas).
 - Item `flex gap-3 px-4 py-3 text-sm hover:bg-light-200` (escuro `hover:bg-dark-400`), separados por `divide-y divide-light-200`: avatar 24 px ou ícone do tipo; texto com **quem** em `font-medium` + o que aconteceu; tempo relativo `text-xs text-light-900` ("há 5 min", com a data completa no `title`). Não lida: ponto índigo 8 px à direita e texto `text-light-1000`; lida: texto `text-light-900`, sem ponto. Clicar abre o item e marca como lida.
 - Agrupamento por "Hoje", "Ontem", "Antes" em `px-4 pt-3 pb-1 text-[11px] font-medium text-light-900`.
@@ -324,7 +333,7 @@ O objetivo é cobrir toda tela comum de sistema. Status: **coberta** (regras com
 | Toast de sucesso/erro | coberta | §9 Toast |
 | Carregamento (skeleton) e vazio | coberta | §7 Estados |
 | Login / cadastro / recuperar senha | coberta (Kan) | §7 Autenticação |
-| Formulário de página inteira (cadastro longo) | parcial | faltam agrupamento em seções, largura máxima, posição dos botões, aviso de alterações não salvas |
+| Formulário de página inteira (cadastro longo) | coberta (derivada) | §7 Formulário de página inteira |
 | Busca / paleta de comandos | parcial | §9 cita; falta anatomia |
 | Perfil do usuário | parcial | via Configurações → Conta |
 | Tabela de dados (ordenar, filtrar, paginar, seleção em massa) | coberta (base Kan; extras derivados) | §7 Tabela de dados |
@@ -339,7 +348,7 @@ O objetivo é cobrir toda tela comum de sistema. Status: **coberta** (regras com
 
 Ela é **auto-melhorada a cada desenvolvimento**. Ao terminar uma tela:
 
-1. **Tela parcial ou a definir?** Faça como o Kan faz (código ou container de referência). Se o Kan não tiver, derive das regras acima (mesmas escalas, raios, tipografia e ícones), sem estilo novo. Depois escreva a regra na seção certa (ou numa subseção nova da §7 ou §9), com classes e medidas concretas, e mude o status na §15.
+1. **Tela parcial ou a definir?** Faça como o Kan faz (leia o código-fonte no GitHub). Se o Kan não tiver, derive das regras acima (mesmas escalas, raios, tipografia e ícones), sem estilo novo. Depois escreva a regra na seção certa (ou numa subseção nova da §7 ou §9), com classes e medidas concretas, e mude o status na §15.
 2. **Precisou decidir algo que a skill não dizia?** Registre a decisão como regra, no mesmo formato (valor + classe, claro e escuro), para a próxima tela não decidir de novo.
 3. **Algo da skill falhou na prática** (ilegível, quebrou no mobile ou no escuro)? Corrija a regra no lugar; não acrescente uma regra contrária ao lado.
 4. **Atualize a tela de validação** (`validacao-tema.html`, se houver) com o padrão novo, nos dois temas e com os estados lado a lado.
@@ -352,7 +361,7 @@ Edições pontuais; nada específico de um projeto (cliente, dados, caminhos); t
 Máximo de 10 linhas; para entrar outra, junte duas ou tire a menos útil.
 
 - Gaveta mobile que só abre é o defeito mais comum: teste fechar pelo fundo, por Esc, pelo botão e ao clicar num item.
-- Tela de validação só prova o padrão se mostrar os dois temas e os estados lado a lado; o estado padrão sozinho esconde falhas.
+- Tela de validação (`validacao-tema.html`, nesta pasta) só prova o padrão se mostrar os dois temas e os estados lado a lado; o estado padrão sozinho esconde falhas.
 - Usar as classes da skill (Tailwind) diverge menos do padrão do que traduzir os valores para CSS à mão.
 - Em CSS à mão, seletor genérico vaza para o componente novo sem erro no console (`.sel` do select virou a linha da tabela; `svg{stroke}` dos ícones contornou o gráfico): prefixe estados (`is-sel`), isole o componente (`#chart svg *{stroke:none}`) e confira posição e captura.
 - Indicador: seta vermelha aponta para baixo e 0% leva traço, não seta; métrica em que subir é ruim gera seta verde para cima com sentido de alerta — troque a métrica pelo seu oposto.
@@ -362,4 +371,4 @@ Máximo de 10 linhas; para entrar outra, junte duas ou tire a menos útil.
 
 ## Fonte
 
-Valores extraídos de `kan-vod6-kan-1` (CSS compilado em `/app/apps/web/.next/static`) e do código-fonte correspondente de `github.com/kanbn/kan`: `src/styles/globals.css`, `tooling/tailwind/web.ts`, `components/{Dashboard,SideNavigation,ReactiveButton,Button,Input,Toggle,Checkbox,modal,menuStyles,Popup,Badge,UserMenu,WorkspaceMenu,SettingsLayout}.tsx`, `views/{boards,board,card,settings}`.
+Valores extraídos do CSS compilado de uma instância do Kan e do código-fonte correspondente de `github.com/kanbn/kan`: `src/styles/globals.css`, `tooling/tailwind/web.ts`, `components/{Dashboard,SideNavigation,ReactiveButton,Button,Input,Toggle,Checkbox,modal,menuStyles,Popup,Badge,UserMenu,WorkspaceMenu,SettingsLayout}.tsx`, `views/{boards,board,card,settings}`.

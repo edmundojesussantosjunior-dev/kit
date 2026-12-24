@@ -32,6 +32,8 @@ Executa uma tarefa uma etapa por vez, com a menor mudança que cumpre o pedido. 
 - **Rascunho cedo.** Assim que algo já for útil, mostre, para o usuário redirecionar antes do fim.
 - **Segurança junto, não depois.** Se o código recebe dados de fora, mexe com login, permissões, dados pessoais ou segredos, ou apaga arquivos, siga o Passo 2 de `/proteger-sistema` enquanto escreve.
 
+- **Tela segue o padrão.** Ao criar ou mudar uma tela, use as classes e medidas de `padrao-design-sistemas` (e do `DESIGN.md`, se houver); componente que a skill não cobre vira regra nela na mesma etapa (§16), não estilo inventado.
+
 Se houver uma lista de tarefas, marque cada etapa ao concluí-la; é por ela que o usuário acompanha o progresso.
 
 Se a raiz do projeto tiver `PLAN.md` e `STATE.md`, eles são a memória entre sessões. A cada etapa concluída, e também antes de uma operação longa, ao decidir algo ou ao parar por um bloqueio:

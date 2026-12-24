@@ -140,7 +140,7 @@ Dois procedimentos entram **em qualquer fase**, quando a situação pede:
 |---|---|
 | Algo falha e a causa não está provada | `.claude/skills/4-Depurar falha/skills/depurar-falha/SKILL.md` |
 | O trabalho toca dados de fora, login, permissões, dados pessoais, segredos, exclusão de arquivos, dependência nova ou modelo de IA | `.claude/skills/5-Proteger sistema/skills/proteger-sistema/SKILL.md` |
-| O trabalho cria ou muda uma tela de sistema (trilha F) | `padrao-design-sistemas/SKILL.md` — confira o catálogo (§15) antes; tela parcial ou a definir vira regra na skill (§16) na mesma etapa |
+| O trabalho cria ou muda uma tela de sistema (trilha F) | `.claude/skills/6-Padrao de design/skills/padrao-design-sistemas/SKILL.md` — confira o catálogo (§15) antes; tela parcial ou a definir vira regra na skill (§16) na mesma etapa |
 
 Se o seu harness tem skills instaladas com esses nomes (`planejar-tarefa`, `executar-tarefa`, `verificar-e-entregar`, `depurar-falha`, `proteger-sistema`), pode usá-las. Se não tem, ou se a skill instalada não menciona `STATE.md`, `PLAN.md` e `CONSTRAINTS.md` (sinal de que está desatualizada), **leia o arquivo correspondente acima e siga-o**. A versão deste projeto é a de referência.
 

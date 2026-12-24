@@ -215,6 +215,14 @@ html.dark .drop.over{border-color:#7c8088;background:#141416}
 html.dark .prog{background:#202123}html.dark .prog i{background:#f7f8f8}
 .sysban{border:1px solid #fca5a5;border-width:0 0 1px;background:#fef2f2;padding:12px 16px;text-align:center;font-size:.8rem;color:#7f1d1d}.sysban a{color:inherit;font-weight:600}
 html.dark .sysban{border-color:#7f1d1d;background:#450a0a;color:#fee2e2}
+.lf{max-width:640px}.lf .back{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--t2);text-decoration:none}.lf .back:hover{color:var(--t1)}.lf .back svg{width:14px;height:14px}
+.lf h3{font-size:1rem;font-weight:700;letter-spacing:-.025em;margin:6px 0 0}
+.lf fieldset{border:0;margin:0;padding:24px 0;border-top:1px solid var(--border)}.lf fieldset:first-of-type{border-top:0}
+.lf legend{float:left;width:100%;padding:0;font-size:.8rem;font-weight:600}.lf .fd{clear:both;font-size:11px;color:var(--t2);margin:2px 0 12px}
+.lf .g{display:grid;gap:16px;grid-template-columns:1fr 1fr}.lf .full{grid-column:1/-1}.lf .f{display:flex;flex-direction:column;gap:4px}.lf .f label{font-size:.8rem;font-weight:500}.lf .opt{font-weight:400;color:var(--t2)}
+.lf .bar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;border-top:1px solid var(--border);background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(8px);padding:12px 0}
+.lf .dirty{margin-right:auto;font-size:11px;color:var(--t2)}
+@media (max-width:767px){.lf .g{grid-template-columns:1fr}.lf .bar .btn{flex:1}}
 /* §7 painel */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
 .kpi,.chartc{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:16px}
@@ -461,7 +469,7 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
         <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
           <button class="ib bell" aria-label="Notificações, 2 não lidas"><svg aria-hidden="true"><use href="#i-bell"/></svg><span class="pt"></span></button>
           <div class="dd np" role="region" aria-label="Notificações">
-            <div class="nh"><h2>Notificações</h2><button class="btn gho xsb" onclick="document.querySelectorAll('.np .ni').forEach(n=>{n.classList.remove('un');n.querySelector('.ud')?.remove()})">Marcar todas como lidas</button></div>
+            <div class="nh"><h2>Notificações</h2><button class="btn gho xsb" onclick="document.querySelectorAll('.np .ni').forEach(n=>{n.classList.remove('un');n.querySelector('.ud')?.remove()});const b=document.querySelector('.bell');b.querySelector('.pt')?.remove();b.setAttribute('aria-label','Notificações');this.disabled=true">Marcar todas como lidas</button></div>
             <div class="ng">Hoje</div>
             <div class="ni un"><span class="av">BL</span><div><b>Bruno Lima</b> comentou em "Nova tela de login"<span class="tm" title="24/12/2026 14:55">há 5 min</span></div><span class="ud" aria-label="Não lida"></span></div>
             <div class="ni un"><span class="av" style="background:#0f766e">CD</span><div><b>Carla Dias</b> moveu "Revisar contrato" para Em andamento<span class="tm" title="24/12/2026 13:10">há 2 h</span></div><span class="ud" aria-label="Não lida"></span></div>
@@ -515,6 +523,24 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
         </div>
       </section>
 
+      <section class="sect"><h2>Formulário de página inteira (cadastro longo)</h2>
+        <form class="frame lf" style="padding:20px" onsubmit="return false" oninput="lfDirty.hidden=false">
+          <a href="#" class="back"><svg aria-hidden="true"><use href="#i-left"/></svg>Clientes</a>
+          <h3>Novo cliente</h3>
+          <fieldset><legend>Dados principais</legend><p class="fd">Como o cliente aparece nas listas e nos documentos.</p>
+            <div class="g">
+              <div class="f full"><label for="lfn">Razão social</label><input id="lfn" class="inp" value="Padaria Pão Quente Ltda"></div>
+              <div class="f"><label for="lfd">CNPJ</label><input id="lfd" class="inp" value="12.345.678/0001" aria-invalid="true" aria-describedby="lfde" style="box-shadow:inset 0 0 0 1px var(--red500)"><span class="em" id="lfde">CNPJ incompleto: faltam 2 dígitos.</span></div>
+              <div class="f"><label for="lff">Nome fantasia <span class="opt">(opcional)</span></label><input id="lff" class="inp"></div>
+            </div></fieldset>
+          <fieldset><legend>Contato</legend><p class="fd">Quem recebe avisos e cobranças.</p>
+            <div class="g">
+              <div class="f"><label for="lfe">E-mail</label><input id="lfe" class="inp" type="email" value="contato@paoquente.com.br"></div>
+              <div class="f"><label for="lft">Telefone <span class="opt">(opcional)</span></label><input id="lft" class="inp" type="tel"></div>
+            </div></fieldset>
+          <div class="bar"><span class="dirty" id="lfDirty" hidden>Alterações não salvas</span><button type="button" class="btn sec">Cancelar</button><button class="btn pri">Salvar cliente</button></div>
+        </form>
+      </section>
       <section class="sect"><h2>Tabela de dados</h2>
         <div class="tbar" id="tbar">
           <div style="display:flex;gap:8px;align-items:center;flex:1">

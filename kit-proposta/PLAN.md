@@ -32,6 +32,8 @@
 | C13 | Nenhum texto funcional abaixo de 11 px | grep + hook | ATENDIDO | SKILL.md §2 piso; tela sem 10px/.75rem; hook de design caiu de 34 para 2 avisos (justificados) |
 | C14 | Status com ponto de cor e código do erro como fundo centralizado | navegador | ATENDIDO | pedido do usuário; SKILL.md §7/tabela; claro e escuro |
 | C15 | Button e Input conferidos com o código do Kan; tela sem botão vermelho | leitura + navegador | ATENDIDO | SKILL.md §8/§9 "conferido com o Kan"; `.dan` removido |
+| C16 | Nenhuma parte do kit solta: a skill de padrão fica em `.claude/skills/` com plugin.json e é citada no CLAUDE.md, no protocolo (revisão de tela), no pedido de delegação e em executar-tarefa | leitura + grep | ATENDIDO | grep de referências; teste_checar_estado OK |
+| C17 | Formulário de página inteira com regra e exemplo (seções, largura, rodapé fixo, erros, alterações não salvas) | leitura + navegador | ATENDIDO | SKILL.md §7 e §15 "coberta (derivada)"; tela claro/escuro, 686 px sem rolagem lateral |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -65,6 +67,8 @@
 | 13 | F: piso de 11 px | idem | C13 | — | não | VERIFICADA | sessão | C13 |
 | 14 | F: status com cor e código do erro como fundo (pedido do usuário) | idem | C14 | — | não | VERIFICADA | sessão | C14 |
 | 15 | F: Button e Input confrontados com o Kan | idem | C15 | — | não | VERIFICADA | sessão | C15 |
+| 16 | Kit: skill de padrão empacotada e ligada ao fluxo | AGENTS.md, CLAUDE.md, protocolo, delegation-prompts, executar-tarefa | C16 | — | não | VERIFICADA | sessão | C16 |
+| 17 | F: formulário de página inteira | skill e tela | C17 | — | não | VERIFICADA | sessão | C17 |
 | 5 | Verificação final contra os critérios da §2 | — | Todos os C* em ATENDIDO | todas | não | VERIFICADA | sessão | C1–C5 ATENDIDO; checar_mudancas OK |
 
 ## 5. Riscos
@@ -136,3 +140,9 @@
 - **Decidido:** onde a skill vai além do Kan (erro com ring, desabilitado esmaecido, olho da senha no Tab), a regra diz "regra nossa".
 - **Aprendizado levado ao kit:** padrao-design-sistemas: duas linhas em "O que a prática mostrou" (procurar na tela o que a skill proíbe; registrar decisão do usuário diferente da referência). depurar-falha: nada novo (nenhuma falha de causa oculta). proteger-sistema: nada novo (a única brecha vista, olho da senha fora do Tab, é de acessibilidade e entrou na skill de padrão). Kit: nada novo além do que já entrou nesta sessão.
 - **Ficou para a próxima:** levar o kit-proposta ao kit de origem `C:\Prompts` (D3, aguarda o usuário); formulário de página inteira segue "parcial" no catálogo; painel, notificações, 500/403 e extras da tabela seguem derivados (sem modelo no Kan); push do main.
+
+### S01 (auditoria do kit e formulário longo) — 2026-12-24 16:00
+- **Feito:** auditoria do kit-proposta. Desconexos achados e corrigidos: (1) a skill de padrão ficava fora de `.claude/skills/` e sem `plugin.json` (não instalável como as outras) — movida para `.claude/skills/6-Padrao de design/`; (2) CLAUDE.md não a listava; (3) o protocolo mandava revisar tela só contra `DESIGN.md`; (4) o prompt de delegação de tela não levava as regras da skill ao subagente; (5) executar-tarefa não citava a skill; (6) a skill ainda apontava o container como referência (o usuário trocou pelo código no GitHub). Formulário de página inteira passou de "parcial" a "coberta (derivada)".
+- **Verificado:** C16, C17; checar_estado e teste_checar_estado OK; navegador claro/escuro.
+- **Sem lacuna:** `IMPROVEMENT_LEDGER.md` só nasce no modo multiagente; `PRODUCT.md`/`DESIGN.md` nascem no planejamento de projeto com tela (planejar-tarefa).
+- **Ficou para a próxima:** catálogo sem itens "parcial" ou "a definir"; próximas telas só quando um projeto pedir.
