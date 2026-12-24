@@ -243,16 +243,20 @@ Verifique cada critério geral (C1…Cn) contra a entrega como um todo e procure
 
 ## Prompt de Testador exploratório ("usuário curioso")
 
-Use quando o usuário pedir para "tentar quebrar" o sistema, depois de uma entrega grande. Rode contra uma **cópia de teste** (servidor numa porta própria, base descartável), nunca contra a base real. Os achados voltam como hipóteses: a coordenadora reproduz cada um antes de corrigir (skill de verificação).
+Use quando o usuário pedir para "tentar quebrar" o sistema, depois de uma entrega grande. Rode contra uma **cópia de teste** (servidor numa porta própria, base descartável), nunca contra a base real. Os achados voltam como hipóteses: a coordenadora reproduz cada um antes de corrigir (skill de verificação). O testador descreve o sintoma; a causa pode ser outra e mais grave.
+
+Uma rodada só fica na superfície. Faça **três**, na mesma instância, corrigindo entre elas: (1) uso curioso; (2) duas contas, com endereços e IDs trocados e chamadas diretas à API; (3) o que ficou sem teste e respostas atrasadas. Cada rodada começa pelo que a anterior não testou. Depois de corrigir ou reiniciar o servidor, mande **recarregar as abas**: aba antiga guarda a tela velha e reprova a correção certa. O que depende de aprovação do usuário (enviar arquivo, por exemplo) a coordenadora testa por script.
 
 ```text
 Você é um subagente. Faça só esta tarefa, em até <15> minutos.
 TAREFA: aja como um usuário curioso e tente quebrar o sistema em <URL da cópia de teste>. Pode criar, editar, excluir e importar à vontade nela.
 Ferramenta: <automação de navegador do projeto, ex.: Playwright>; scripts em <pasta de rascunho do testador>; prints em <pasta de prints>.
 O sistema tem: <abas, telas e ações principais em 2 ou 3 linhas>.
-Tente: textos enormes, emojis, HTML e script em campos, valores inválidos ou repetidos, datas absurdas, clique duplo em salvar, cancelar no meio, voltar e recarregar com formulário aberto, tela de 320 px, só teclado (Tab, Enter, Esc), trocar tema no meio, excluir e restaurar, busca com caracteres especiais, API com dados malformados.
+RODADA <1 a 3>. Comece por: <o que a rodada anterior não testou>. Recarregue as suas abas antes.
+Tente: textos enormes, emojis, HTML e script em campos, valores inválidos ou repetidos, datas absurdas, clique duplo em salvar, cancelar no meio, voltar e recarregar com formulário aberto, tela de 320 px, só teclado (Tab, Enter, Esc), trocar tema no meio, excluir e restaurar, busca com caracteres especiais, API com dados malformados. Com as respostas atrasadas em 1 a 2 s: fechar a janela, abrir outro item, trocar de página e sair durante a espera. Duas abas: excluir numa e mexer na outra. Duas contas no mesmo navegador.
+Quando algo quase quebrar, tente mais cinco variações.
 PROIBIDO: abrir dados pessoais, a base real, backups ou importações; editar arquivos fora da pasta de rascunho; outra porta; matar processos; instalar pacotes.
-RELATÓRIO (português): achados do mais grave ao menos grave, cada um com passos exatos, o esperado, o que aconteceu (mensagem, print, status HTTP) e a gravidade (alta: perde ou corrompe dado, trava ou expõe; média: comportamento errado; baixa: visual ou texto). Depois, o que tentou e funcionou, e o que não conseguiu testar. Não declare achado que não reproduziu.
+RELATÓRIO (português): achados do mais grave ao menos grave, cada um com passos exatos, o esperado, o que aconteceu (mensagem, print, status HTTP) e a gravidade (alta: perde ou corrompe dado, trava ou expõe; média: comportamento errado; baixa: visual ou texto). Só é achado o que você viu pelo menos duas vezes; o resto vai em "suspeitas". Depois, uma tabela com cada item pedido: testado, em parte ou não testado, e por quê.
 ```
 
 ## 5. Prompt de Conselheiro (só opina; modelo escolhido pelo usuário)

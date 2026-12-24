@@ -131,5 +131,6 @@ Uma linha por aprendizado provado em uso, no máximo 10. É atualizada a cada en
 - **Brecha vista e não fechada:** o controle que faltava foi citado no relatório e entregue aberto. Se ele protege algo que você está criando, feche antes de entregar.
 - **Limite que só vale para requisições em fila:** os testes, uma requisição por vez, passavam; 40 senhas erradas ao mesmo tempo eram todas conferidas, e o mesmo e-mail virava várias contas. O cálculo da senha ficava entre a checagem e a gravação. Teste todo limite e todo "já existe" com requisições simultâneas.
 - **Cadastro que aceita o que o login recusa:** senha com espaço nas pontas, ou só de espaços, criava uma conta em que ninguém entrava. A mesma regra vale nos dois, e a senha nunca é aparada.
+- **Duas contas no mesmo navegador:** as abas dividem o cookie. A aba antiga mostrava uma pessoa e gravava na conta da outra. Entrar ou sair numa aba precisa atualizar as demais.
 
 <!-- Adaptado de "security-and-hardening", de addyosmani/agent-skills (licença MIT, © 2025 Addy Osmani). -->

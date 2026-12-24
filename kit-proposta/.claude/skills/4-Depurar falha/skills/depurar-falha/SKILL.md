@@ -111,5 +111,6 @@ Uma linha por aprendizado provado em uso, no máximo 10. É atualizada a cada en
 - **Clique duplo que age no botão seguinte:** o primeiro clique apagou um item, a lista subiu e o segundo caiu no "Excluir" do próximo. O que revelou: dois cliques reais, contando as requisições. Teste também a tecla segurada, em botão e em campo.
 - **Teste que não protege a correção:** ele conferia a função isolada e seguia verde com a correção desligada. Depois de corrigir, desligue a correção, veja o teste falhar e religue.
 - **Correção que cria outro defeito:** juntar requisições iguais resolveu o envio repetido, mas uma leitura nova passou a receber a resposta antiga. Pergunte o que mais passa pelo ponto corrigido e teste isso.
+- **Resposta que chega depois de a tela mudar:** a do quadro anterior trocava o quadro atual, e a do salvamento anterior fechava a janela de outro item com o texto digitado. Na máquina local tudo responde rápido e nada aparece. O que revelou: atrasar as respostas em 1 s e, na espera, fechar, abrir outro item, trocar de página e sair. Guarde quem pediu antes do `await` e confira se ainda é ele depois.
 
 <!-- Adaptado de "debugging-and-error-recovery", de addyosmani/agent-skills (licença MIT, © 2025 Addy Osmani). -->
