@@ -97,6 +97,7 @@ O teste é: **uma sessão nova, só com `STATE.md`, sabe qual é a próxima aç�
      - o aprendizado entra em "O que a prática mostrou", no fim da skill, em uma linha que sirva a qualquer projeto. Se já houver uma linha parecida, melhore-a. A seção tem no máximo **10 linhas**; para entrar outra, junte duas ou tire a menos útil;
      - nunca descreva uma brecha ainda aberta nem cite o projeto;
      - se um padrão de texto no código revela o problema, ele vai para `tools/checar_mudancas.py`, com um teste em `tools/teste_checar_mudancas.py`. O que a máquina confere não depende de o agente lembrar.
+   - **`padrao-design-sistemas` é conferida em todo encerramento que tocou tela.** Pergunte: que tela ou componente novo surgiu, que decisão de design a skill não cobria, que regra falhou na prática (ilegível, quebrou no escuro ou no celular)? Faça a rodada da §16 dela: regra concreta (classe + medida, claro e escuro) na seção certa, status no catálogo §15, tela de validação atualizada e, se servir para qualquer sistema, uma linha em "O que a prática mostrou" (máximo 10).
    - Registre o resultado no Diário de `PLAN.md`, em uma linha por skill: o que entrou, ou "nada novo" e por quê.
    - Diga ao usuário o que mudou no kit.
 5. Rode `python tools/checar_estado.py` e corrija até sair `OK`.
@@ -138,6 +139,7 @@ Dois procedimentos entram **em qualquer fase**, quando a situação pede:
 |---|---|
 | Algo falha e a causa não está provada | `.claude/skills/4-Depurar falha/skills/depurar-falha/SKILL.md` |
 | O trabalho toca dados de fora, login, permissões, dados pessoais, segredos, exclusão de arquivos, dependência nova ou modelo de IA | `.claude/skills/5-Proteger sistema/skills/proteger-sistema/SKILL.md` |
+| O trabalho cria ou muda uma tela de sistema (trilha F) | `padrao-design-sistemas/SKILL.md` — confira o catálogo (§15) antes; tela parcial ou a definir vira regra na skill (§16) na mesma etapa |
 
 Se o seu harness tem skills instaladas com esses nomes (`planejar-tarefa`, `executar-tarefa`, `verificar-e-entregar`, `depurar-falha`, `proteger-sistema`), pode usá-las. Se não tem, ou se a skill instalada não menciona `STATE.md`, `PLAN.md` e `CONSTRAINTS.md` (sinal de que está desatualizada), **leia o arquivo correspondente acima e siga-o**. A versão deste projeto é a de referência.
 

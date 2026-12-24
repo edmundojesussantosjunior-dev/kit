@@ -1,0 +1,4 @@
+# Gerados pelos checadores do kit; não versionar.
+__pycache__/
+*.pyc
+.checkpoint/
