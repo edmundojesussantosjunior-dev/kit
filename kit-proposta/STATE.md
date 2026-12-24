@@ -4,10 +4,10 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 16:59
+- **Atualizado em:** 2026-12-24 17:05
 - **Sessão:** S02
 - **Modo:** SIMPLES
-- **Estado:** AGUARDANDO_USUÁRIO
+- **Estado:** CONCLUÍDO
 
 ## Objetivo
 
@@ -22,7 +22,7 @@ Kit mais leve, separado e autoconferido (avaliação do Codex): pacote em `kit/`
 
 ## Próxima ação
 
-Com o aval do usuário: commit (inclui a mudança para `kit/`), push e tag `v2.1`.
+Nenhuma pendente no kit. Próximo uso: copiar `kit/` para um projeto novo e seguir a rotina de início.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,7 +32,7 @@ Com o aval do usuário: commit (inclui a mudança para `kit/`), push e tag `v2.1
 
 ## Aguardando o usuário
 
-- Commit, push e tag `v2.1`?
+Nada.
 
 ## Bloqueios e riscos ativos
 
@@ -40,8 +40,7 @@ Com o aval do usuário: commit (inclui a mudança para `kit/`), push e tag `v2.1
 
 ## Não confiar sem checar
 
-- Mudanças da S02 (avaliação do Codex) ainda sem commit, incluindo o README da raiz do repositório.
-- A tag `v2.0` aponta para o layout antigo (sem `kit/`).
+- Tudo commitado e enviado ao GitHub (origin/main); tag `v2.1` no layout novo, `v2.0` no antigo.
 
 ## Arquivos do projeto
 
