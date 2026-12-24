@@ -232,8 +232,13 @@ html.dark .sysban{border-color:#7f1d1d;background:#450a0a;color:#fee2e2}
 .calg{grid-auto-rows:minmax(96px,1fr)}.cd{display:flex;flex-direction:column;overflow:hidden;padding:6px 8px;background:var(--surface);cursor:pointer;min-width:0}.cd.out{background:var(--frame)}
 .cd .n{display:flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:9999px;font-size:11px;color:var(--t1)}.cd.out .n{color:var(--t3)}.cd.today .n{background:var(--t1);color:var(--surface);font-weight:600}
 .cd ol{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:1px}.cd li a{display:flex;align-items:center;gap:6px;border-radius:4px;padding:2px 4px;font-size:11px;color:var(--t1);text-decoration:none}.cd li a:hover{background:var(--hover)}.cd li a span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cd li .dot{flex:none}
-@media (max-width:1023px){.calg{grid-auto-rows:minmax(56px,1fr)}.cd{align-items:center;padding:6px 2px}.cd ol{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:3px}.cd li a{padding:0}.cd li .dot{width:6px;height:6px}.cd li a span:last-child,.cd .more{display:none}}
+[hidden]{display:none!important}
+.cd li .dot{flex:none}.cd .mdots,.calday{display:none}
+@media (max-width:1023px){.calg{grid-auto-rows:minmax(56px,1fr)}.cd{align-items:center;padding:6px 2px;border:0;font:inherit;color:inherit}.cd ol{display:none}
+.cd .mdots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:4px}.cd .mdots span{width:6px;height:6px;border-radius:9999px;background:var(--t3)}
+.cd.sel .n{background:var(--t1);color:var(--surface);font-weight:600}.cd.today:not(.sel) .n{background:none;color:var(--t1);font-weight:600}.cd:focus-visible{outline:2px solid var(--t1);outline-offset:-2px;z-index:1}
+.calday{display:block;border-top:1px solid var(--border);padding:16px}.calday .dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.calday h4{margin:0;font-size:11px;font-weight:600;color:var(--t2)}
+.calday ol{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:6px;background:var(--surface)}.calday li+li{border-top:1px solid var(--border)}.calday li a{display:flex;align-items:center;gap:8px;padding:12px;font-size:.8rem;color:var(--t1);text-decoration:none}.calday li a:hover{background:var(--hover)}.calday .none{font-size:.8rem;color:var(--t2);margin:0}}
 .cd .more{border:0;background:none;padding:0 4px;font:inherit;font-size:11px;color:var(--t3);text-align:left;cursor:pointer}.cd .more:hover{color:var(--t1)}
 /* §7 painel */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
@@ -445,6 +450,7 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
           <div class="calh" style="padding:0 16px 16px"><h3><time id="calt" datetime="2026-12">dezembro 2026</time></h3>
             <div class="caln"><button type="button" aria-label="Mês anterior" onclick="calGo(-1)"><svg aria-hidden="true"><use href="#i-left"/></svg></button><i></i><button type="button" class="td" onclick="calGo(0)">Hoje</button><i></i><button type="button" aria-label="Próximo mês" onclick="calGo(1)"><svg aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
           <div class="calw" id="calw"></div><div class="calg" id="calg"></div>
+          <div class="calday" aria-live="polite"><div class="dh"><h4 id="cdh"></h4><button type="button" class="btn gho xsb"><svg aria-hidden="true"><use href="#i-plus"/></svg>Adicionar</button></div><div id="cdl"></div></div>
         </div>
       </section>
       <section class="sect"><h2>Menu suspenso e estado vazio</h2>
@@ -626,7 +632,7 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
 
 <script>
 (function(){
-  const today=new Date(2026,11,24);let cur=new Date(2026,11,1);
+  const today=new Date(2026,11,24);let cur=new Date(2026,11,1),sel=new Date(today);
   const items={'2026-12-3':[['#6366f1','Revisar contrato']],'2026-12-10':[['#0d9488','Nova tela de login'],['#6366f1','Ajustar filtros']],'2026-12-24':[['#f59e0b','Fechar sprint'],['#6366f1','Publicar versão'],['#0d9488','Revisar textos'],['#ef4444','Corrigir exportação'],['#6366f1','Atualizar docs']]};
   const wd=['seg','ter','qua','qui','sex','sáb','dom'];
   calw.innerHTML=wd.map(d=>'<div>'+d+'</div>').join('');
@@ -639,17 +645,24 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
     calg.replaceChildren();
     for(let i=0;i<cells;i++){
       const d=new Date(start);d.setDate(start.getDate()+i);
-      const c=document.createElement('div');c.className='cd'+(d.getMonth()!==m?' out':'')+(+d===+today?' today':'');
+      const c=document.createElement('div');c.className='cd'+(d.getMonth()!==m?' out':'')+(+d===+today?' today':'')+(+d===+sel?' sel':'');
+      c.tabIndex=0;c.onclick=e=>{if(e.target.closest('a,button.more'))return;sel=d;draw()};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=d;draw()}};
       const n=document.createElement('span');n.className='n';n.textContent=d.getDate();c.append(n);
       const list=items[d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()]||[];
       if(list.length){const ol=document.createElement('ol');
         list.slice(0,3).forEach(([cor,t])=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#';
           const dot=document.createElement('span');dot.className='dot';dot.style.background=cor;const tt=document.createElement('span');tt.textContent=t;a.append(dot,tt);li.append(a);ol.append(li)});
         if(list.length>3){const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='more';b.textContent='+'+(list.length-3)+' mais';li.append(b);ol.append(li)}
-        c.append(ol)}
+        c.append(ol);
+        const md=document.createElement('span');md.className='mdots';list.forEach(()=>md.append(document.createElement('span')));
+        const sr=document.createElement('span');sr.className='sr-only';sr.textContent=list.length+(list.length>1?' itens':' item');md.append(sr);c.append(md)}
       calg.append(c)}
+    cdh.textContent=sel.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+    const dl=items[sel.getFullYear()+'-'+(sel.getMonth()+1)+'-'+sel.getDate()]||[];cdl.replaceChildren();
+    if(!dl.length){const p=document.createElement('p');p.className='none';p.textContent='Nenhum item nesta data';cdl.append(p)}
+    else{const ol=document.createElement('ol');dl.forEach(([cor,t])=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#';const dot=document.createElement('span');dot.className='dot';dot.style.background=cor;const tt=document.createElement('span');tt.textContent=t;a.append(dot,tt);li.append(a);ol.append(li)});cdl.append(ol)}
   }
-  window.calGo=k=>{cur=k===0?new Date(today.getFullYear(),today.getMonth(),1):new Date(cur.getFullYear(),cur.getMonth()+k,1);draw()};
+  window.calGo=k=>{cur=k===0?new Date(today.getFullYear(),today.getMonth(),1):new Date(cur.getFullYear(),cur.getMonth()+k,1);sel=k===0?new Date(today):new Date(cur);draw()};
   document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vt button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('v-lst').hidden=b.dataset.v!=='lst';document.getElementById('v-cal').hidden=b.dataset.v!=='cal';const u=new URL(location.href);b.dataset.v==='cal'?u.searchParams.set('view','calendar'):u.searchParams.delete('view');try{history.replaceState(null,'',u)}catch(e){}});
   draw();
 })();

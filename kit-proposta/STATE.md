@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 16:10
+- **Atualizado em:** 2026-12-24 16:11
 - **Sessão:** S01
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -41,7 +41,6 @@ Nada.
 ## Não confiar sem checar
 
 - Tudo commitado no main local; sem push.
-- A tela não mostra o painel "lista do dia" do calendário no celular (a regra está na skill).
 - Painel, notificações, 500/403 e extras da tabela seguem derivados (sem modelo no Kan).
 - A fonte Plus Jakarta Sans não carregou na prévia sem rede.
 
