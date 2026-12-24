@@ -157,3 +157,4 @@
 ### S01 (lista do dia no calendário) — 2026-12-24 16:11
 - **Feito:** abaixo de 1024 px o calendário da tela de validação agora tem dia selecionável (clique, Enter ou Espaço), um ponto por item e o painel da lista do dia (data por extenso, "Adicionar", itens ou "Nenhum item nesta data"). Achado no caminho: o quadro da visão de listas aparecia junto com o calendário porque `display:flex` vencia o atributo `hidden` — corrigido com `[hidden]{display:none!important}`.
 - **Verificado:** navegador claro/escuro em 686 px; seleção de dia com e sem itens; 375 px sem rolagem lateral; em 1280 px o painel some e os itens voltam para dentro do dia.
+- **Aprendizado levado ao kit:** padrao-design-sistemas: a linha de CSS à mão passou a citar `hidden` vencido por `display` e `sr-only` escapando de área rolável (as duas causas desta rodada); depurar-falha e proteger-sistema: nada novo.
