@@ -1,5 +1,7 @@
 # Kit de prompts para agentes de IA
 
+> **Use a versão 2.0, em [`kit-proposta/kit/`](kit-proposta/kit/).** Os arquivos soltos na raiz deste repositório são a 1.0, congelada.
+
 Regras, modelos e checadores que fazem agentes de IA que programam (Claude Code, Codex, opencode, Cursor e outros) trabalharem com **memória entre sessões**, **verificação com evidência** e **qualidade mínima garantida**. Não é um programa: é um conjunto de arquivos que você copia para dentro de cada projeto.
 
 Este repositório guarda duas versões do kit.
@@ -53,10 +55,22 @@ Mantém a base da 1.0 e acrescenta:
 
 | Checador | Garante | Não garante |
 |---|---|---|
-| `checar_estado.py` | `STATE`, `PLAN` e Ledger coerentes entre si (sessão, estado, datas reais, status dos findings, atribuições). Também: histórico não apagado, arquivos de controle no git, arquivos citados existentes, "commitado/enviado" confirmado pelo git e arquivos do kit dentro do orçamento de tamanho. | Que o conteúdo esteja certo ou completo. Que a próxima ação seja a melhor. |
+| `checar_estado.py` | `STATE`, `PLAN` e Ledger coerentes entre si (sessão, estado, datas reais, status dos findings, atribuições). Também: histórico não apagado, arquivos de controle no git, arquivos citados existentes, "commitado/enviado" confirmado pelo git, arquivos do kit dentro do orçamento de tamanho e nenhum texto corrompido por codificação errada (`Ã£` no lugar de `ã`). Registra cada checagem em `.checkpoint/historico.csv`, e o `--resumo` mostra a métrica. | Que o conteúdo esteja certo ou completo. Que a próxima ação seja a melhor. |
 | `checar_mudancas.py` | O diff não esconde atalho conhecido: teste pulado ou com menos asserções, verificador silenciado, trecho inacabado, segredo em formato conhecido, regra ou limite de `CONSTRAINTS.md` afrouxado. | Que o código funcione. Ele busca padrões; não roda os comandos dos limites nem substitui a revisão. |
 
 `OK` quer dizer que nenhum problema conhecido apareceu, não que o trabalho está certo.
+
+**Do pedido à imposição.** Sem hook, rodar os checadores depende de o agente lembrar. Com `python tools/instalar_hook.py`, rodado uma vez no projeto, o git passa a barrar qualquer commit com `ERRO`, seja qual for o agente. O instalador não substitui um hook que já exista. Pular o hook com `git commit --no-verify` é decisão do usuário.
+
+## Quando não usar o kit
+
+- Pergunta avulsa, script de uso único ou experimento que vai para o lixo: o kit custa mais do que ajuda.
+- Alteração trivial num projeto que já usa o kit: o próprio kit tem o **modo curto**, que dispensa o PLAN e mantém o checador.
+- O kit compensa quando o trabalho dura mais de uma sessão, tem etapas ou precisa ser retomado por outro agente.
+
+## Sobre as skills
+
+Cada skill fica em `.claude/skills/<n>-<nome>/`. O conteúdo canônico é o `SKILL.md`; o `.claude-plugin/plugin.json` ao lado é só o manifesto para instalar a skill como plugin no Claude Code.
 
 ## Como usar (2.0)
 

@@ -220,6 +220,54 @@ class Testes(unittest.TestCase):
             f.write("x" * 20001)
         self.acusa("o orçamento é 20000")
 
+    def test_hook_barra_commit_com_erro_e_deixa_passar_o_certo(self):
+        aqui = os.path.dirname(SCRIPT)
+        os.makedirs(os.path.join(self.dir, "tools"))
+        for nome in ("checar_estado.py", "checar_mudancas.py", "instalar_hook.py"):
+            shutil.copy2(os.path.join(aqui, nome), os.path.join(self.dir, "tools"))
+        self._git("init", "-q")
+        self.rodar()
+        r = subprocess.run([sys.executable, "tools/instalar_hook.py"], cwd=self.dir, capture_output=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self._git("add", "-A")
+        self._git("commit", "-qm", "base")  # estado bom: passa
+        with open(os.path.join(self.dir, "STATE.md"), "w", encoding="utf-8") as f:
+            f.write(STATE.replace("**Sessão:** S01", "**Sessão:** um"))
+        self._git("add", "-A")
+        r = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t.invalid", "commit", "-qm", "ruim"],
+                           cwd=self.dir, capture_output=True, encoding="utf-8")
+        self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("Commit barrado", r.stdout + r.stderr)
+
+    def test_hook_nao_substitui_hook_alheio(self):
+        os.makedirs(os.path.join(self.dir, "tools"))
+        shutil.copy2(os.path.join(os.path.dirname(SCRIPT), "instalar_hook.py"), os.path.join(self.dir, "tools"))
+        self._git("init", "-q")
+        with open(os.path.join(self.dir, ".git", "hooks", "pre-commit"), "w") as f:
+            f.write("#!/bin/sh\necho meu\n")
+        r = subprocess.run([sys.executable, "tools/instalar_hook.py"], cwd=self.dir, capture_output=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 1, r.stdout)
+        with open(os.path.join(self.dir, ".git", "hooks", "pre-commit")) as f:
+            self.assertIn("echo meu", f.read())
+
+    def test_texto_corrompido_no_state(self):
+        self.acusa("texto corrompido", state=STATE.replace("Rodar os testes.", "Rodar os testes da sessÃ£o."))
+
+    def test_exemplo_de_corrompido_entre_crases_passa(self):
+        cod, saida = self.rodar(state=STATE.replace("Rodar os testes.", "Rodar os testes (se aparecer `Ã£`, releia)."))
+        self.assertEqual(cod, 0, saida)
+
+    def test_historico_registra_e_resumo_mostra(self):
+        self.rodar()
+        self.rodar(state=STATE.replace("**Sessão:** S01", "**Sessão:** um"))
+        with open(os.path.join(self.dir, ".checkpoint", "historico.csv"), encoding="utf-8") as f:
+            linhas = f.read().splitlines()
+        self.assertEqual(len(linhas), 3, linhas)
+        self.assertTrue(linhas[2].split(";")[3] != "0", linhas)
+        r = subprocess.run([sys.executable, SCRIPT, self.dir, "--resumo"], capture_output=True, encoding="utf-8")
+        self.assertIn("Checagens registradas", r.stdout)
+        self.assertIn("com erro: 1", r.stdout)
+
     def test_agents_acima_do_orcamento(self):
         with open(os.path.join(self.dir, "AGENTS.md"), "w", encoding="utf-8") as f:
             f.write("x" * 20001)

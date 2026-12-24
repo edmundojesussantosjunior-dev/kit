@@ -4,21 +4,21 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 17:05
+- **Atualizado em:** 2026-12-24 17:16
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
 
 ## Objetivo
 
-Kit mais leve, separado e autoconferido (avaliação do Codex): pacote em `kit/`, AGENTS enxuto, modo curto, exemplo e checagens novas.
+Disciplina imposta, não só pedida: hook de pre-commit, detecção de texto corrompido e métrica das checagens.
 
 ## Onde parei
 
-- **Etapa ou fase atual:** C22–C26 verificados
+- **Etapa ou fase atual:** C27–C30 verificados
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** testes dos checadores 19/19 e 40/40; pacote provado numa pasta vazia; exemplo OK
+- **Última coisa concluída *e verificada*:** teste_checar_estado 24/24
 
 ## Próxima ação
 
@@ -36,17 +36,16 @@ Nada.
 
 ## Bloqueios e riscos ativos
 
-- Plugins instalados a partir de `kit-proposta/.claude/skills` param de achar as skills (agora em `kit/.claude/skills`); não conferido porque a leitura da pasta de plugins foi bloqueada.
+- Plugins instalados a partir de `kit-proposta/.claude/skills` não foram conferidos (leitura da pasta de plugins bloqueada).
 
 ## Não confiar sem checar
 
-- Tudo commitado e enviado ao GitHub (origin/main); tag `v2.1` no layout novo, `v2.0` no antigo.
+- Tudo commitado e enviado ao GitHub (origin/main), com tag `v2.2`. Hook de pre-commit instalado na oficina.
 
 ## Arquivos do projeto
 
 - `PLAN.md` — objetivo, critérios, decisões, etapas e diário
 - `CONSTRAINTS.md` — régua de qualidade: piso, limites e exceções
 - `kit/AGENTS.md` — regras do kit (o pacote)
-- `kit/EVOLUIR_KIT.md` — evolução do kit no fechamento
-- `kit/.claude/skills/6-Padrao de design/skills/padrao-design-sistemas/SKILL.md` — a skill de padrão
+- `kit/tools/instalar_hook.py` — instala o hook de pre-commit
 - `exemplo/LEIA.md` — uso ponta a ponta

@@ -82,6 +82,7 @@ O teste é: **uma sessão nova, só com `STATE.md`, sabe qual é a próxima aç�
   - `ERRO`: corrija a causa. Nunca edite a régua para o erro sumir.
   - `AVISO`: conte ao usuário na entrega.
   - "NÃO PÔDE RODAR" (sem git, por exemplo): não é aprovação. Confira o diff à mão e registre a limitação.
+- **Hook de pre-commit.** Em projeto com git, ofereça ao usuário no planejamento instalar `python tools/instalar_hook.py`: a partir daí nenhum commit sai com `ERRO` nos dois checadores, seja qual for o agente. Instale só com o sim dele (é configuração persistente do repositório). Pular o hook (`--no-verify`) é decisão do usuário, nunca do agente.
 - **Os comandos de "Limites com número" e "Medido hoje"** rodam no momento indicado em cada linha. O checador não os executa.
 - **Afrouxar é decisão do usuário.** Com a autorização dele, registre a exceção em `CONSTRAINTS.md` e a decisão em `PLAN.md` §3.
 - `OK` quer dizer que nenhum atalho conhecido apareceu, não que o código está certo. A revisão continua necessária.
@@ -103,7 +104,7 @@ O teste é: **uma sessão nova, só com `STATE.md`, sabe qual é a próxima aç�
 | `IMPROVEMENT_LEDGER.md` | Findings do protocolo multiagente | Só a coordenadora | Só acrescenta; o `Resumo` do topo é reescrito |
 | `CONSTRAINTS.md` | Régua de qualidade: piso, limites e exceções | Sessão principal ou coordenadora | Edições pontuais; afrouxar só com autorização do usuário |
 | `templates/` | Modelos | Ninguém durante o projeto; a sessão principal, no fechamento | Só leitura; evolução do kit no "Fim da sessão" |
-| `tools/` | Checadores: `checar_estado.py` (coerência dos três arquivos de estado) e `checar_mudancas.py` (régua de qualidade) | Ninguém durante o projeto; a sessão principal, no fechamento | Só executar; evolução do kit no "Fim da sessão" |
+| `tools/` | Checadores: `checar_estado.py` (coerência dos três arquivos de estado) e `checar_mudancas.py` (régua de qualidade); `instalar_hook.py` liga os dois ao commit | Ninguém durante o projeto; a sessão principal, no fechamento | Só executar; evolução do kit no "Fim da sessão" |
 
 Subagentes **nunca** editam os arquivos de estado nem `CONSTRAINTS.md`. Eles devolvem relatórios, e a coordenadora transcreve.
 

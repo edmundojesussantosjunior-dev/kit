@@ -43,6 +43,10 @@
 | C24 | AGENTS.md enxuto (teto 20 mil) e protocolo com consulta rápida no topo, sem regra perdida | contagem + mapa regra → destino | ATENDIDO | AGENTS 23,0k → 19,2k; evolução em `kit/EVOLUIR_KIT.md`; micro-tarefas no planejar-tarefa; protocolo 34,2k |
 | C25 | Modo curto com critério objetivo, sem contradizer o modo leve | leitura do AGENTS.md | ATENDIDO | "Modo curto" em Contexto barato |
 | C26 | Exemplo ponta a ponta e tabela "garante / não garante" dos checadores | rodar o exemplo + leitura do README | ATENDIDO | `exemplo/`: 5 testes, checar_estado OK; README da raiz |
+| C27 | Hook de pre-commit barra commit com ERRO nos checadores e deixa passar o certo; não substitui hook alheio | teste_checar_estado | ATENDIDO | 2 testes; Python do instalador fixado no hook (o `python3` da loja do Windows não roda) |
+| C28 | Texto corrompido por codificação (`Ã£`, `â€`) acusado nos arquivos de controle e do kit, com exemplo entre crases permitido | teste_checar_estado + oficina | ATENDIDO | 2 testes; checagem antiga (só controle, sem crases) unificada; kit atual sem ocorrência |
+| C29 | Cada checagem registrada em `.checkpoint/historico.csv` e resumida no `--resumo` | teste_checar_estado | ATENDIDO | 1 teste; EVOLUIR_KIT começa pela métrica |
+| C30 | README: aviso da 1.0 no topo, quando não usar o kit, o que é o plugin.json, hook e codificação na tabela | leitura | ATENDIDO | README da raiz |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -57,6 +61,7 @@
 | D7 | D5 corrigida: a raiz NÃO ignora PLAN/STATE (li a listagem de `.checkpoint/` como se fosse o `.gitignore`). Os arquivos de controle do kit-proposta passam a ser commitados | pilar do controle multiagente (usuário) | usuário | 2026-12-24 | não |
 | D8 | Substitui D3: `C:\Prompts` é a versão 1.0 e não recebe mudanças; o kit-proposta é a versão 2.0 e é o único kit evoluído. No fim de sessão, a evolução do kit para no kit-proposta | usuário | usuário | 2026-12-24 | não |
 | D9 | O pacote copiável fica em `kit/`; a raiz do kit-proposta é a oficina (regras curtas, STATE/PLAN/CONSTRAINTS do kit) e `exemplo/` mostra um uso real. Os checadores acham a oficina sozinhos | avaliação do Codex (ponto 3): quem copiava a pasta levava a memória do kit | usuário (pediu a implementação) | 2026-12-24 | sim |
+| D10 | O hook de pre-commit é instalado por comando (`instalar_hook.py`) e só com o sim do usuário; não substitui hook alheio; `--no-verify` é decisão do usuário | é configuração persistente do repositório | sessão (premissa) | 2026-12-24 | sim |
 | D4 | Telas sem modelo no Kan (tabela, erros, banner) são derivadas das regras existentes da skill, sem estilo novo | §16 da skill | sessão | 2026-12-24 | sim |
 
 ## 4. Etapas (micro-tarefas)
@@ -181,3 +186,11 @@
 - **Decidido:** D9; tetos do AGENTS (20 mil) e do EVOLUIR_KIT (5 mil).
 - **Não verificado:** plugins instalados a partir do caminho antigo `kit-proposta/.claude/skills` (a leitura da pasta de plugins foi bloqueada).
 - **Ficou para a próxima:** commit, push e tag `v2.1` (a `v2.0` aponta para o layout antigo) aguardam o usuário.
+
+### 2026-12-24 — S02 (segunda revisão: imposição)
+- **Feito:** hook de pre-commit (`kit/tools/instalar_hook.py`, `--pre-commit` no checar_estado); detecção de texto corrompido unificada; histórico das checagens com resumo; README e AGENTS atualizados.
+- **Verificado:** C27–C30; teste_checar_estado 24/24; teste_checar_mudancas 40/40.
+- **Decidido:** D10.
+- **Achado no caminho:** no Windows, `python3` pode ser o atalho da loja, que não executa nada; o hook agora usa o Python que o instalou e testa os outros antes de usar.
+- **Ficou para a próxima:** instalar o hook na oficina, commit e push aguardam o usuário.
+- **Fechamento:** hook instalado na oficina a pedido do usuário; commit, push e tag `v2.2`.

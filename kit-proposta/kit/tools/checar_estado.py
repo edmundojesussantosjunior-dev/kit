@@ -29,6 +29,7 @@ except Exception:
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 RESUMO = "--resumo" in sys.argv
+PRE_COMMIT = "--pre-commit" in sys.argv  # chamado pelo hook: o que está no índice vai entrar no commit
 RAIZ = ARGS[0] if ARGS else "."
 SNAP = os.path.join(RAIZ, ".checkpoint")
 ARQUIVOS = ["STATE.md", "PLAN.md", "IMPROVEMENT_LEDGER.md"]
@@ -61,9 +62,7 @@ def ler(nome):
         return None
     with open(caminho, encoding="utf-8-sig") as f:
         texto = f.read()
-    if re.search(r"Ã[£§©¡³ªµº]", texto):
-        erro(nome, "há acentos corrompidos (ex.: 'Ã£'). O arquivo foi lido ou gravado com a codificação errada; "
-                   "regrave em UTF-8.")
+    # acentos corrompidos: conferidos mais abaixo, em "texto corrompido"
     return texto
 
 
@@ -379,6 +378,15 @@ if RESUMO:
         print(f"Findings abertos: {', '.join(abertos) or 'nenhum'} · total: {len(findings)}")
         print(f"Atribuições sem relatório (Ledger): {'; '.join(atribuicoes_abertas) or 'nenhuma'}")
         print(f"Perguntas sem resposta (Ledger): {'; '.join(perguntas_abertas) or 'nenhuma'}")
+    hist = os.path.join(SNAP, "historico.csv")
+    if os.path.exists(hist):
+        with open(hist, encoding="utf-8") as f:
+            regs = [l.rstrip("\n").split(";") for l in f.readlines()[1:] if l.count(";") >= 5]
+        if regs:
+            com_erro = [r for r in regs if r[3] != "0"]
+            barrados = [r for r in com_erro if r[2] == "pre-commit"]
+            print(f"Checagens registradas desde {regs[0][0][:10]}: {len(regs)} · com erro: {len(com_erro)} · "
+                  f"commits barrados pelo hook: {len(barrados)}")
     print(f"\nInconsistências encontradas: {len(erros)}"
           + (" (rode sem --resumo para ver e corrigir)" if erros else ""))
     print("Para detalhes, leia só a seção necessária (o bloco do finding, a §2 do PLAN), não o arquivo inteiro.")
@@ -417,7 +425,10 @@ if git_saida("rev-parse", "--is-inside-work-tree") is not None:
     trechos = [t for t in re.split(r"[;.\n]", state) if not re.search(r"\b(sem|não|nao|falta)\b", t, re.I)]
     if any(re.search(r"\btudo commitado\b", t, re.I) for t in trechos):
         controle = set(ARQUIVOS + ["CONSTRAINTS.md"])
-        sujos = [l[3:].strip('"') for l in (git_saida("status", "--porcelain", "--", ".") or "").splitlines()]
+        linhas = (git_saida("status", "--porcelain", "--", ".") or "").splitlines()
+        if PRE_COMMIT:  # no hook, o que já está no índice entra neste commit
+            linhas = [l for l in linhas if l[1:2] != " "]
+        sujos = [l[3:].strip('"') for l in linhas]
         sujos = [s for s in sujos if os.path.basename(s) not in controle and not s.startswith(".checkpoint")]
         if sujos:
             erro("STATE.md", f"diz 'tudo commitado', mas o git mostra {len(sujos)} arquivo(s) sem commit "
@@ -431,6 +442,28 @@ if git_saida("rev-parse", "--is-inside-work-tree") is not None:
         elif frente.strip() != "0":
             erro("STATE.md", f"diz que o trabalho foi enviado, mas há {frente.strip()} commit(s) sem push. "
                              "Faça o push ou corrija o STATE.")
+
+# ----------------------------------------------------------------- texto corrompido (codificação)
+# UTF-8 lido como Latin-1/1252 vira "Ã£", "Ã§", "â€": quem grava esse texto corrompe o arquivo em silêncio.
+MOJIBAKE = re.compile(r"Ã[£§ª©¡³µ­º¢¼‰“]|â€[™œ\x9d“”˜¦]|Â[ºª°]")
+alvos = [n for n in ARQUIVOS + ["CONSTRAINTS.md"]]
+for base in ["", "kit"]:
+    for raiz_md, _, arqs in os.walk(os.path.join(RAIZ, base, ".claude")) if os.path.isdir(os.path.join(RAIZ, base, ".claude")) else []:
+        alvos += [os.path.relpath(os.path.join(raiz_md, a), RAIZ) for a in arqs if a.endswith(".md")]
+    for pasta in [base, os.path.join(base, "templates")]:
+        d = os.path.join(RAIZ, pasta)
+        if os.path.isdir(d):
+            alvos += [os.path.join(pasta, a) for a in os.listdir(d) if a.endswith(".md")]
+for nome in sorted(set(os.path.normpath(a) for a in alvos)):
+    p = os.path.join(RAIZ, nome)
+    if not os.path.isfile(p):
+        continue
+    with open(p, encoding="utf-8", errors="replace") as f:
+        for n, linha in enumerate(f, 1):
+            if MOJIBAKE.search(re.sub(r"`[^`]*`", "", linha)):  # exemplos entre crases são permitidos
+                erro(nome, f"linha {n} tem texto corrompido (ex.: 'Ã£' no lugar de 'ã'): o arquivo foi lido ou gravado "
+                           "com a codificação errada. Restaure a linha do git ou de .checkpoint/ e grave em UTF-8.")
+                break
 
 # ----------------------------------------------------------------- caminhos citados no STATE
 # Todo arquivo listado em "Arquivos do projeto" precisa existir: arquivo movido ou apagado
@@ -473,6 +506,25 @@ for base in [RAIZ, os.path.join(RAIZ, "kit")]:
                 if n > teto:
                     erro(os.path.relpath(p, RAIZ), f"tem {n} caracteres; o orçamento é {teto}. "
                                                    "Junte ou tire regras antes de acrescentar.")
+
+# ----------------------------------------------------------------- métrica: histórico das checagens
+# Cada checagem vira uma linha em .checkpoint/historico.csv (local, fora do git). O --resumo e o
+# fechamento usam isso para medir se o kit funciona: quantas checagens, quantas com erro, quantas barradas.
+def registrar():
+    try:
+        os.makedirs(SNAP, exist_ok=True)
+        caminho = os.path.join(SNAP, "historico.csv")
+        novo = not os.path.exists(caminho)
+        with open(caminho, "a", encoding="utf-8", newline="") as f:
+            if novo:
+                f.write("data;sessao;origem;erros;avisos;primeiro_erro\n")
+            primeiro = erros[0].split("]")[0].replace("ERRO [", "").replace(";", ",") if erros else ""
+            f.write(f"{datetime.datetime.now():%Y-%m-%d %H:%M};{sessao};"
+                    f"{'pre-commit' if PRE_COMMIT else 'manual'};{len(erros)};{len(avisos)};{primeiro}\n")
+    except OSError as e:
+        avisos.append(f"AVISO [.checkpoint] não foi possível gravar o histórico das checagens: {e}")
+
+registrar()
 
 # ----------------------------------------------------------------- saída
 for linha in erros + avisos:
