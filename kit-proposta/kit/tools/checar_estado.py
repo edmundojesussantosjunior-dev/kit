@@ -4,6 +4,7 @@
 Uso (na raiz do projeto):
     python tools/checar_estado.py            # checa (ou: py ... / python3 ...)
     python tools/checar_estado.py --resumo   # contexto do projeto em poucas linhas
+    python tools/checar_estado.py --metrica  # linha "Métrica" da sessão atual, para o Diário do fechamento
 
 --resumo: rode ANTES de ler qualquer outra coisa. Dá sessão, estado, próxima ação, findings
 abertos e perguntas pendentes sem precisar ler o Ledger inteiro.
@@ -29,6 +30,7 @@ except Exception:
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 RESUMO = "--resumo" in sys.argv
+METRICA = "--metrica" in sys.argv  # linha da métrica da sessão atual, para o Diário do fechamento
 PRE_COMMIT = "--pre-commit" in sys.argv  # chamado pelo hook: o que está no índice vai entrar no commit
 RAIZ = ARGS[0] if ARGS else "."
 SNAP = os.path.join(RAIZ, ".checkpoint")
@@ -162,6 +164,11 @@ elif sessao:
     if entradas and re.fullmatch(r"S\d{2,}", sessao) and max(map(num, entradas)) > num(sessao):
         erro("STATE.md", f"campo 'Sessão' é {sessao}, mas o Diário já tem a sessão S{max(map(num, entradas)):02d}. "
                          "Atualize 'Sessão' para a sessão atual.")
+    # No fechamento, o Diário da sessão leva a métrica das checagens (python tools/checar_estado.py --metrica).
+    blocos_sessao = [b for b in re.split(r"^### ", diario, flags=re.M) if re.match(rf".*\b{sessao}\b", b)]
+    if estado == "CONCLUÍDO" and blocos_sessao and not any("**Métrica:**" in b for b in blocos_sessao):
+        aviso("PLAN.md", f"a sessão {sessao} está CONCLUÍDA, mas o Diário não tem a linha '- **Métrica:**'. "
+                         "Rode python tools/checar_estado.py --metrica e cole a linha na entrada da sessão.")
 
 # ----------------------------------------------------------------- IMPROVEMENT_LEDGER.md
 ledger = ler("IMPROVEMENT_LEDGER.md")
@@ -390,6 +397,24 @@ if RESUMO:
     print(f"\nInconsistências encontradas: {len(erros)}"
           + (" (rode sem --resumo para ver e corrigir)" if erros else ""))
     print("Para detalhes, leia só a seção necessária (o bloco do finding, a §2 do PLAN), não o arquivo inteiro.")
+    sys.exit(0)
+
+# ----------------------------------------------------------------- --metrica
+if METRICA:
+    hist = os.path.join(SNAP, "historico.csv")
+    regs = []
+    if os.path.exists(hist):
+        with open(hist, encoding="utf-8") as f:
+            regs = [l.rstrip("\n").split(";") for l in f.readlines()[1:] if l.count(";") >= 5]
+    regs = [r for r in regs if r[1] == sessao]
+    com_erro = [r for r in regs if r[3] != "0"]
+    barrados = sum(1 for r in com_erro if r[2] == "pre-commit")
+    contagem = {}
+    for r in com_erro:
+        contagem[r[5] or "?"] = contagem.get(r[5] or "?", 0) + 1
+    comuns = ", ".join(f"{k} ({v})" for k, v in sorted(contagem.items(), key=lambda kv: -kv[1])[:3]) or "nenhum"
+    print(f"- **Métrica:** {len(regs)} checagens nesta sessão, {len(com_erro)} com erro, "
+          f"{barrados} commit(s) barrado(s) pelo hook; onde mais errou: {comuns}.")
     sys.exit(0)
 
 # ----------------------------------------------------------------- arquivos de controle no git

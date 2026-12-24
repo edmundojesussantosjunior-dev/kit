@@ -4,10 +4,10 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 17:16
+- **Atualizado em:** 2026-12-24 17:22
 - **Sessão:** S02
 - **Modo:** SIMPLES
-- **Estado:** CONCLUÍDO
+- **Estado:** AGUARDANDO_USUÁRIO
 
 ## Objetivo
 
@@ -22,7 +22,7 @@ Disciplina imposta, não só pedida: hook de pre-commit, detecção de texto cor
 
 ## Próxima ação
 
-Nenhuma pendente no kit. Próximo uso: copiar `kit/` para um projeto novo e seguir a rotina de início.
+Com o aval do usuário: commit e push do log de checagens no fechamento (`--metrica`).
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,7 +32,7 @@ Nenhuma pendente no kit. Próximo uso: copiar `kit/` para um projeto novo e segu
 
 ## Aguardando o usuário
 
-Nada.
+- Commit e push do `--metrica`?
 
 ## Bloqueios e riscos ativos
 
@@ -40,7 +40,7 @@ Nada.
 
 ## Não confiar sem checar
 
-- Tudo commitado e enviado ao GitHub (origin/main), com tag `v2.2`. Hook de pre-commit instalado na oficina.
+- Sem commit: `--metrica` no checar_estado e testes, AGENTS, EVOLUIR_KIT, template do plano e PLAN. Hook de pre-commit instalado na oficina.
 
 ## Arquivos do projeto
 

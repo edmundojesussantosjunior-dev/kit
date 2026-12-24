@@ -90,7 +90,7 @@ O teste é: **uma sessão nova, só com `STATE.md`, sabe qual é a próxima aç�
 ## Fim da sessão (ou pausa)
 
 1. Atualize `STATE.md`: o estado atual, a próxima ação, o que está em andamento, as pendências e o que não foi verificado.
-2. Acrescente uma entrada ao Diário de `PLAN.md`: o que foi feito, verificado e decidido, e o que ficou para a próxima.
+2. Acrescente uma entrada ao Diário de `PLAN.md`: o que foi feito, verificado e decidido, e o que ficou para a próxima. No fechamento, inclua a linha que `python tools/checar_estado.py --metrica` imprime (checagens da sessão, quantas com erro, commits barrados pelo hook e onde mais errou); o checador avisa se a sessão estiver `CONCLUÍDO` sem ela.
 3. Se houver mudanças sem commit, liste-as em `STATE.md` → "Não confiar sem checar". Faça commit só se o usuário tiver pedido, e então inclua os arquivos de controle (veja "Regra de ouro").
 4. **No fechamento da sessão, evolua o kit** (numa pausa, pule este passo): siga `EVOLUIR_KIT.md`, lido só nesse momento.
 5. Rode `python tools/checar_estado.py` e corrija até sair `OK`.

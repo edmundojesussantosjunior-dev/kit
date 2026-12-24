@@ -194,3 +194,5 @@
 - **Achado no caminho:** no Windows, `python3` pode ser o atalho da loja, que não executa nada; o hook agora usa o Python que o instalou e testa os outros antes de usar.
 - **Ficou para a próxima:** instalar o hook na oficina, commit e push aguardam o usuário.
 - **Fechamento:** hook instalado na oficina a pedido do usuário; commit, push e tag `v2.2`.
+- **Log no fechamento:** `--metrica` no checar_estado, linha no Diário pedida pelo AGENTS e pelo template, aviso se a sessão fechar sem ela (3 testes; 27/27).
+- **Métrica:** 7 checagens nesta sessão, 3 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: PLAN.md (2), STATE.md (1).

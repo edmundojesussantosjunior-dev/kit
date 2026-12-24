@@ -268,6 +268,23 @@ class Testes(unittest.TestCase):
         self.assertIn("Checagens registradas", r.stdout)
         self.assertIn("com erro: 1", r.stdout)
 
+    def test_metrica_da_sessao(self):
+        self.rodar()
+        self.rodar(plan=PLAN.replace("S01", "S09"))  # erro: Diário sem a sessão atual
+        r = subprocess.run([sys.executable, SCRIPT, self.dir, "--metrica"], capture_output=True, encoding="utf-8")
+        self.assertIn("2 checagens nesta sessão, 1 com erro", r.stdout)
+        self.assertIn("PLAN.md (1)", r.stdout)
+
+    def test_sessao_concluida_sem_metrica_avisa(self):
+        cod, saida = self.rodar(state=STATE.replace("EXECUTANDO", "CONCLUÍDO"))
+        self.assertEqual(cod, 0, saida)
+        self.assertIn("não tem a linha '- **Métrica:**'", saida)
+
+    def test_sessao_concluida_com_metrica_nao_avisa(self):
+        cod, saida = self.rodar(state=STATE.replace("EXECUTANDO", "CONCLUÍDO"),
+                                plan=PLAN.replace("Feito.", "Feito.\n- **Métrica:** 1 checagens nesta sessão."))
+        self.assertNotIn("Métrica", saida)
+
     def test_agents_acima_do_orcamento(self):
         with open(os.path.join(self.dir, "AGENTS.md"), "w", encoding="utf-8") as f:
             f.write("x" * 20001)
