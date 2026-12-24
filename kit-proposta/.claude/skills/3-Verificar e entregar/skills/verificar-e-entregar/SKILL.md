@@ -40,7 +40,7 @@ Se o projeto tiver `CONSTRAINTS.md`, confira também a régua, que vale além do
 
 - rode `python tools/checar_mudancas.py` (com `--base <commit do início>` se já houve commits na tarefa). `ERRO` impede a entrega; `AVISO` vai para a resposta ao usuário; "NÃO PÔDE RODAR" não é aprovação;
 - rode os comandos de "Limites com número" e "Medido hoje" previstos para este momento e compare com o limite;
-- procure segredos no código (senha, token, chave), que o checador não detecta, com os comandos do Passo 3 de `/proteger-sistema`.
+- procure segredos no código (senha, token, chave) com os comandos do Passo 3 de `/proteger-sistema`: o checador só acusa os de formato conhecido.
 
 Em trabalho de alto risco, passe a revisão para um agente separado, que não viu a produção, quando o ambiente permitir. Assim o trabalho não avalia a si mesmo.
 
@@ -53,6 +53,7 @@ O que a revisão deve cobrir, segundo o que a prática mostrou:
 - **Versão certa no ar.** Antes de olhar a tela, confirme que o servidor de teste usa o build atual. Não recompile nem edite testes enquanto a suíte roda.
 - **"Pronto" é o que o teste mostra.** O relatório de quem fez (gente, subagente ou você mesmo) é uma alegação. Confira com um teste escrito a partir do pedido, de preferência antes e sem mostrar a quem executa.
 - **Antes de culpar, olhe a evidência.** Quando um teste falha, abra o print, o log ou o diff e decida se o erro é da entrega, do teste ou da integração. Teste que conta elementos escondidos, procura texto parecido em outro lugar ou depende de dados de outros testes acusa a entrega errada.
+- **Clone novo antes de entregar.** Baixe o projeto do git em outra pasta e siga só o que o README manda: instalar, testar, abrir. A suíte passava na pasta de trabalho e falhava no clone, porque o git trocou o fim de linha. Pega também arquivo esquecido fora do commit e caminho da sua máquina.
 - **Suíte completa no fim da onda.** Em cada item, rode os testes dele e os vizinhos; a suíte completa roda uma vez, com tudo integrado.
 - **Teste que oscila.** Repita o teste isolado algumas vezes antes de concluir que algo regrediu. Se passar nas repetições, registre a oscilação em vez de esconder.
 - **Peças certas, junção errada.** Partes que passam sozinhas falham juntas: um formulário embutido dentro de outro formulário envia o de fora, um botão do contrato fica sem ninguém que o ligue, um tipo muda de forma entre duas entregas. Depois de integrar, teste o fluxo inteiro na tela e olhe a tela a olho nas larguras de uso; teste que só procura texto não vê estilo faltando.
