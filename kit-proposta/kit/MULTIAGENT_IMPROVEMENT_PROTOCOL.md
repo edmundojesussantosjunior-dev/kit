@@ -5,6 +5,17 @@ description: Protocolo de execução multiagente com melhoria iterativa. Subagen
 
 # Protocolo Multiagente de Melhoria Iterativa
 
+## Consulta rápida
+
+Resumo para consulta; o detalhe está nas seções indicadas.
+
+- **Fases** (§4): A entrega inicial → B Discovery (só lê) → C triagem pela coordenadora → D execução das melhorias → E revisão independente → F próxima iteração (até 3, §5.2) ou encerramento (§6).
+- **Status de finding** (§3.1): `IDENTIFIED`, `APPROVED`, `IN_PROGRESS`, `REVIEW_PENDING`, `VERIFIED`, `REOPENED`, `REJECTED`, `DEFERRED`. Só vira `VERIFIED` com `PASS` de revisor independente.
+- **Estado de atribuição** (§4): `ATRIBUÍDA`, `ENTREGUE`, `DEVOLVIDA`, `CONCLUÍDA`, `VERIFICADA`, `PARCIAL`, `ABORTADA`, `SUBSTITUÍDA`, `ÓRFÃ`.
+- **Estado da execução**: `EM_ANDAMENTO`, `PAUSADA`, `CONCLUÍDA`, `CONCLUÍDA_COM_DEFERRED`.
+- **Quem edita**: só a coordenadora escreve Ledger, `STATE.md`, `PLAN.md` e `CONSTRAINTS.md`; subagentes devolvem relatório. Autor ≠ executor ≠ revisor, sempre instâncias novas, nunca `fork` (§1).
+- **Comandos obrigatórios**: `python tools/checar_estado.py` em todo checkpoint (até `OK`); `python tools/checar_mudancas.py` antes de dar código como feito. Timebox de 15 minutos por delegação (§4).
+
 ## 0. Acionamento
 
 Todos os caminhos deste protocolo são relativos à **raiz do projeto**.
@@ -132,9 +143,7 @@ Um checkpoint atualiza três coisas: o `Resumo` do Ledger, a seção da execuç�
 - antes de qualquer operação longa ou arriscada;
 - antes de encerrar ou pausar a sessão (§8).
 
-O teste é: **uma sessão nova, lendo só `STATE.md`, sabe qual é a próxima ação concreta?** Se não sabe, o checkpoint está incompleto.
-
-Todo checkpoint termina com `python tools/checar_estado.py`, que deve sair `OK`. O script confere a coerência entre os três arquivos, detecta histórico apagado e, quando sai OK, guarda em `.checkpoint/` a cópia de referência.
+O teste de completude e a checagem com `python tools/checar_estado.py` são os de "Durante o trabalho" no `AGENTS.md`.
 
 ---
 
@@ -340,5 +349,4 @@ Quando a sessão vai acabar e a execução não terminou (o usuário encerra, o 
 3. **Faça o checkpoint completo** (§3.2):
    - execução com `Estado: PAUSADA` (ou mantida `EM_ANDAMENTO`, se outra sessão continua logo);
    - `STATE.md` com a próxima ação concreta, o que está em andamento (com arquivos, worktree e branch), a pergunta pendente e o que não foi verificado.
-4. **Acrescente uma entrada ao Diário** de `PLAN.md`: o que foi feito, verificado e decidido, e o que ficou para a próxima.
-5. **Diga ao usuário**, em uma linha, que o estado foi salvo e qual é a próxima ação quando ele retomar.
+4. **Diário e aviso**: siga o "Fim da sessão" do `AGENTS.md` (sem o passo de evoluir o kit) e diga ao usuário, em uma linha, que o estado foi salvo e qual é a próxima ação quando ele retomar.

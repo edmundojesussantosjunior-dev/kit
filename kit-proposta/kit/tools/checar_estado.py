@@ -401,6 +401,37 @@ if git("rev-parse", "--is-inside-work-tree") == 0:
         elif git("ls-files", "--error-unmatch", nome) != 0:
             aviso(nome, "ainda não está no git. Inclua-o no próximo commit, junto com o trabalho que ele descreve.")
 
+# ----------------------------------------------------------------- commit e push declarados
+# "Tudo commitado" e "enviado" no STATE são afirmações sobre o git: conferidas aqui, não acreditadas.
+# Os próprios arquivos de controle ficam de fora: eles mudam justamente ao escrever o checkpoint.
+def git_saida(*args):
+    try:
+        r = subprocess.run(["git", "-C", RAIZ, "-c", "core.quotepath=off", *args],
+                           capture_output=True, timeout=20, encoding="utf-8")
+        return r.stdout if r.returncode == 0 else None
+    except Exception:
+        return None
+
+if git_saida("rev-parse", "--is-inside-work-tree") is not None:
+    # Avalia trecho a trecho: "Tudo commitado; sem push." afirma o commit e nega o push.
+    trechos = [t for t in re.split(r"[;.\n]", state) if not re.search(r"\b(sem|não|nao|falta)\b", t, re.I)]
+    if any(re.search(r"\btudo commitado\b", t, re.I) for t in trechos):
+        controle = set(ARQUIVOS + ["CONSTRAINTS.md"])
+        sujos = [l[3:].strip('"') for l in (git_saida("status", "--porcelain", "--", ".") or "").splitlines()]
+        sujos = [s for s in sujos if os.path.basename(s) not in controle and not s.startswith(".checkpoint")]
+        if sujos:
+            erro("STATE.md", f"diz 'tudo commitado', mas o git mostra {len(sujos)} arquivo(s) sem commit "
+                             f"(ex.: {sujos[0]}). Faça o commit ou corrija o STATE.")
+    if any(re.search(r"\bpush feito\b", t, re.I) or (re.search(r"\benviad[oa]s?\b", t, re.I)
+           and re.search(r"github|origin|remoto|push|gitlab", t, re.I)) for t in trechos):
+        frente = git_saida("rev-list", "--count", "@{u}..HEAD")
+        if frente is None:
+            erro("STATE.md", "diz que o trabalho foi enviado, mas o branch não tem remoto (upstream). "
+                             "Corrija o STATE ou configure o remoto.")
+        elif frente.strip() != "0":
+            erro("STATE.md", f"diz que o trabalho foi enviado, mas há {frente.strip()} commit(s) sem push. "
+                             "Faça o push ou corrija o STATE.")
+
 # ----------------------------------------------------------------- caminhos citados no STATE
 # Todo arquivo listado em "Arquivos do projeto" precisa existir: arquivo movido ou apagado
 # deixa a próxima sessão procurando o que não está lá.
@@ -418,26 +449,30 @@ for linha in sec_state.get("Arquivos do projeto", "").splitlines():
 # O kit cresce a cada fechamento; sem teto, o custo de toda sessão só aumenta.
 # Passou do teto: para entrar uma regra, junte duas ou tire a menos útil. Subir o teto é decisão do usuário.
 ORCAMENTO = {  # caracteres
-    "AGENTS.md": 24000,
+    "AGENTS.md": 20000,
+    "EVOLUIR_KIT.md": 5000,
     "MULTIAGENT_IMPROVEMENT_PROTOCOL.md": 35000,
     "templates/delegation-prompts.md": 22000,
 }
-for nome, teto in ORCAMENTO.items():
-    p = os.path.join(RAIZ, nome)
-    if os.path.exists(p):
-        n = len(open(p, encoding="utf-8").read())
-        if n > teto:
-            erro(nome, f"tem {n} caracteres; o orçamento é {teto}. Junte ou tire regras antes de acrescentar.")
-skills = os.path.join(RAIZ, ".claude", "skills")
-if os.path.isdir(skills):
-    for base, _, arqs in os.walk(skills):
-        if "SKILL.md" in arqs:
-            p = os.path.join(base, "SKILL.md")
-            teto = 50000 if "padrao-design" in base else 15000
+# Na oficina do kit, o pacote fica em kit/: mede os dois lugares.
+for base in [RAIZ, os.path.join(RAIZ, "kit")]:
+    for nome, teto in ORCAMENTO.items():
+        p = os.path.join(base, nome)
+        if os.path.exists(p):
             n = len(open(p, encoding="utf-8").read())
             if n > teto:
                 erro(os.path.relpath(p, RAIZ), f"tem {n} caracteres; o orçamento é {teto}. "
                                                "Junte ou tire regras antes de acrescentar.")
+    skills = os.path.join(base, ".claude", "skills")
+    if os.path.isdir(skills):
+        for pasta, _, arqs in os.walk(skills):
+            if "SKILL.md" in arqs:
+                p = os.path.join(pasta, "SKILL.md")
+                teto = 50000 if "padrao-design" in pasta else 15000
+                n = len(open(p, encoding="utf-8").read())
+                if n > teto:
+                    erro(os.path.relpath(p, RAIZ), f"tem {n} caracteres; o orçamento é {teto}. "
+                                                   "Junte ou tire regras antes de acrescentar.")
 
 # ----------------------------------------------------------------- saída
 for linha in erros + avisos:

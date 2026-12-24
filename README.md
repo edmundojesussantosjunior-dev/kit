@@ -7,7 +7,7 @@ Este repositório guarda duas versões do kit.
 | Versão | Onde está | Tag | Situação |
 |---|---|---|---|
 | **1.0** | raiz do repositório | `v1.0` | Congelada. Não recebe mais mudanças. |
-| **2.0** | pasta [`kit-proposta/`](kit-proposta/) | `v2.0` | Atual. É a única versão que evolui. |
+| **2.0** | pasta [`kit-proposta/`](kit-proposta/): pacote em `kit/` | `v2.1` (`v2.0` = layout antigo, sem `kit/`) | Atual. É a única versão que evolui. |
 
 **Para um projeto novo, use a 2.0.** A 1.0 fica aqui como referência histórica.
 
@@ -38,9 +38,29 @@ Mantém a base da 1.0 e acrescenta:
 - **Evolução no fechamento**: a cada fim de sessão, o que se aprendeu e serve para qualquer projeto entra nas skills e nos checadores, com teto de tamanho para o kit não engordar.
 - **Protocolo multiagente revisado**: micro-tarefas de até 15 minutos, contrato definido antes de delegar, revisão independente e modelos externos chamados por linha de comando.
 
+- **Modo curto**: uma alteração trivial (um arquivo, sem lógica nova, fora de tela, segurança e kit) dispensa o PLAN, mas não o checador.
+- **Consulta rápida** no topo do protocolo multiagente, e a evolução do kit num arquivo próprio (`EVOLUIR_KIT.md`), lido só no fechamento.
+
+### Organização da pasta `kit-proposta/`
+
+| Pasta ou arquivo | O que é |
+|---|---|
+| `kit/` | **O pacote**: tudo o que se copia para um projeto. |
+| `exemplo/` | Um projeto mínimo feito com o kit, do pedido à entrega (comece por `exemplo/LEIA.md`). Não se copia. |
+| `AGENTS.md`, `CLAUDE.md`, `STATE.md`, `PLAN.md`, `CONSTRAINTS.md` | A oficina: as regras e a memória do trabalho de evoluir o próprio kit. Não se copiam. |
+
+## O que os checadores garantem
+
+| Checador | Garante | Não garante |
+|---|---|---|
+| `checar_estado.py` | `STATE`, `PLAN` e Ledger coerentes entre si (sessão, estado, datas reais, status dos findings, atribuições). Também: histórico não apagado, arquivos de controle no git, arquivos citados existentes, "commitado/enviado" confirmado pelo git e arquivos do kit dentro do orçamento de tamanho. | Que o conteúdo esteja certo ou completo. Que a próxima ação seja a melhor. |
+| `checar_mudancas.py` | O diff não esconde atalho conhecido: teste pulado ou com menos asserções, verificador silenciado, trecho inacabado, segredo em formato conhecido, regra ou limite de `CONSTRAINTS.md` afrouxado. | Que o código funcione. Ele busca padrões; não roda os comandos dos limites nem substitui a revisão. |
+
+`OK` quer dizer que nenhum problema conhecido apareceu, não que o trabalho está certo.
+
 ## Como usar (2.0)
 
-1. Copie para a raiz do seu projeto o conteúdo de `kit-proposta/`, **exceto** `STATE.md`, `PLAN.md` e `CONSTRAINTS.md`. Esses três descrevem o trabalho feito no próprio kit; o projeto cria os seus a partir de `templates/`.
+1. Copie o conteúdo de `kit-proposta/kit/` para a raiz do seu projeto. Os arquivos de controle (`STATE.md`, `PLAN.md`, `CONSTRAINTS.md`) o projeto cria a partir de `templates/`.
 2. Abra o agente na pasta do projeto e descreva o que quer construir. O agente lê o `AGENTS.md` (ou o `CLAUDE.md`, no Claude Code) e segue a rotina.
 3. Para retomar outro dia, peça "veja onde paramos". O agente roda `python tools/checar_estado.py --resumo` e continua de onde parou.
 
@@ -57,5 +77,5 @@ git checkout v1.0
 ```
 
 ```powershell
-git checkout v2.0
+git checkout v2.1
 ```

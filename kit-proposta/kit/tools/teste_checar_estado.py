@@ -159,14 +159,75 @@ class Testes(unittest.TestCase):
         cod, saida = self.rodar(state=s)
         self.assertEqual(cod, 0, saida)
 
+    def _git(self, *a, cwd=None):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t.invalid", *a],
+                       cwd=cwd or self.dir, check=True, capture_output=True)
+
+    def _repo_com_remoto(self):
+        remoto = tempfile.mkdtemp(prefix="remoto-")
+        self.addCleanup(shutil.rmtree, remoto, ignore_errors=True)
+        self._git("init", "-q", "--bare", remoto, cwd=remoto)
+        self._git("init", "-q")
+        self.rodar()
+        self._git("add", "-A")
+        self._git("commit", "-qm", "base")
+        self._git("remote", "add", "origin", remoto)
+        self._git("push", "-q", "-u", "origin", "HEAD:main")
+        return remoto
+
+    def test_tudo_commitado_com_arquivo_sem_commit(self):
+        subprocess.run(["git", "init", "-q", self.dir], check=True)
+        open(os.path.join(self.dir, "app.py"), "w").close()
+        self.acusa("diz 'tudo commitado'", state=STATE.replace("## Não confiar sem checar\n\nnada",
+                                                                "## Não confiar sem checar\n\n- Tudo commitado."))
+
+    def test_tudo_commitado_verdadeiro_passa(self):
+        subprocess.run(["git", "init", "-q", self.dir], check=True)
+        cod, saida = self.rodar(state=STATE.replace("## Não confiar sem checar\n\nnada",
+                                                     "## Não confiar sem checar\n\n- Tudo commitado."))
+        self.assertEqual(cod, 0, saida)
+
+    def test_enviado_com_commit_sem_push(self):
+        self._repo_com_remoto()
+        with open(os.path.join(self.dir, "app.py"), "w") as f:
+            f.write("x")
+        self._git("add", "app.py")
+        self._git("commit", "-qm", "novo")
+        self.acusa("commit(s) sem push", state=STATE.replace("## Não confiar sem checar\n\nnada",
+                                                             "## Não confiar sem checar\n\n- Enviado ao GitHub."))
+
+    def test_enviado_verdadeiro_passa(self):
+        self._repo_com_remoto()
+        cod, saida = self.rodar(state=STATE.replace("## Não confiar sem checar\n\nnada",
+                                                     "## Não confiar sem checar\n\n- Enviado ao GitHub."))
+        self.assertEqual(cod, 0, saida)
+
+    def test_enviado_sem_contexto_de_git_nao_acusa(self):
+        subprocess.run(["git", "init", "-q", self.dir], check=True)
+        cod, saida = self.rodar(state=STATE.replace("## Não confiar sem checar\n\nnada",
+                                                     "## Não confiar sem checar\n\n- Formulário enviado pelo usuário."))
+        self.assertEqual(cod, 0, saida)
+
+    def test_commitado_e_sem_push_na_mesma_linha(self):
+        subprocess.run(["git", "init", "-q", self.dir], check=True)
+        open(os.path.join(self.dir, "app.py"), "w").close()
+        self.acusa("diz 'tudo commitado'", state=STATE.replace("## Não confiar sem checar\n\nnada",
+                                                                "## Não confiar sem checar\n\n- Tudo commitado no main local; sem push."))
+
+    def test_agents_da_oficina_em_kit_acima_do_orcamento(self):
+        os.makedirs(os.path.join(self.dir, "kit"))
+        with open(os.path.join(self.dir, "kit", "AGENTS.md"), "w", encoding="utf-8") as f:
+            f.write("x" * 20001)
+        self.acusa("o orçamento é 20000")
+
     def test_agents_acima_do_orcamento(self):
         with open(os.path.join(self.dir, "AGENTS.md"), "w", encoding="utf-8") as f:
-            f.write("x" * 24001)
-        self.acusa("o orçamento é 24000")
+            f.write("x" * 20001)
+        self.acusa("o orçamento é 20000")
 
     def test_agents_dentro_do_orcamento_passa(self):
         with open(os.path.join(self.dir, "AGENTS.md"), "w", encoding="utf-8") as f:
-            f.write("x" * 24000)
+            f.write("x" * 20000)
         cod, saida = self.rodar()
         self.assertEqual(cod, 0, saida)
 

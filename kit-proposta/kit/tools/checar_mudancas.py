@@ -29,6 +29,10 @@ for fluxo in (sys.stdout, sys.stderr):
         pass
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Na oficina do kit, os checadores ficam em kit/tools e o CONSTRAINTS.md uma pasta acima.
+if not os.path.exists(os.path.join(RAIZ, "CONSTRAINTS.md")) and \
+        os.path.exists(os.path.join(os.path.dirname(RAIZ), "CONSTRAINTS.md")):
+    RAIZ = os.path.dirname(RAIZ)
 LIMITES = "CONSTRAINTS.md"
 # Contêm os próprios padrões procurados.
 IGNORADOS = {"tools/checar_mudancas.py", "tools/teste_checar_mudancas.py"}
@@ -194,7 +198,12 @@ def achados_no_codigo(novas, removidas, apagados):
 def main():
     ap = argparse.ArgumentParser(description="Acusa mudanças que baixam a régua de qualidade.")
     ap.add_argument("--base", default="HEAD", help="commit ou branch de comparação (padrão: último commit)")
-    pedido = ap.parse_args().base
+    ap.add_argument("--raiz", help="pasta com o CONSTRAINTS.md (padrão: a pasta acima de tools/)")
+    opcoes = ap.parse_args()
+    if opcoes.raiz:
+        global RAIZ
+        RAIZ = os.path.abspath(opcoes.raiz)
+    pedido = opcoes.base
 
     base = git("merge-base", pedido, "HEAD").strip()
     novas, removidas, apagados = ler_diff(git(

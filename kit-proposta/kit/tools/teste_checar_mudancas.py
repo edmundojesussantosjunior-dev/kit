@@ -201,6 +201,15 @@ class Limites(Base):
         self.mudar("<= 2500 ms", "<= 4000 ms")
         self.acusa("limite-afrouxado", "CONSTRAINTS.md L2")
 
+    def test_oficina_com_checador_em_kit_tools(self):
+        os.makedirs(os.path.join(self.dir, "kit", "tools"))
+        shutil.move(os.path.join(self.dir, "tools", "checar_mudancas.py"), os.path.join(self.dir, "kit", "tools"))
+        self.commit()
+        self.mudar(">= 80%", ">= 60%")
+        r = subprocess.run([sys.executable, os.path.join(self.dir, "kit", "tools", "checar_mudancas.py")],
+                           cwd=self.dir, capture_output=True, encoding="utf-8")
+        self.assertIn("ERRO [limite-afrouxado] CONSTRAINTS.md L1", r.stdout + r.stderr)
+
     def test_limite_apertado_passa(self):
         self.commit()
         self.mudar(">= 80%", ">= 80,5%")

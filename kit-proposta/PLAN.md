@@ -38,6 +38,11 @@
 | C19 | Pedido só de leitura ou pergunta segue um modo leve, sem a rotina completa | leitura do AGENTS.md | ATENDIDO | AGENTS.md "Modo leve" em Contexto barato; título do Início ajustado |
 | C20 | O checador acusa arquivo citado em "Arquivos do projeto" que não existe | teste_checar_estado | ATENDIDO | 2 testes novos; no próprio projeto acusou o `validacao-tema.html` movido |
 | C21 | Arquivos do kit têm teto de tamanho conferido pelo checador | teste_checar_estado | ATENDIDO | ORCAMENTO em checar_estado.py (AGENTS 24k, protocolo 35k, delegação 22k, SKILL 15k, padrão 50k); 2 testes; 12/12 OK |
+| C22 | `checar_estado` confere "tudo commitado" e "enviado" do STATE contra o git, trecho a trecho | teste_checar_estado | ATENDIDO | 6 testes novos; acusou o STATE real |
+| C23 | Pacote em `kit/` funciona sozinho; oficina e exemplo fora dele | cópia de `kit/` numa pasta vazia; testes; checadores | ATENDIDO | prova no scratchpad: testes OK, checar_mudancas OK; checadores acham a oficina (2 testes) |
+| C24 | AGENTS.md enxuto (teto 20 mil) e protocolo com consulta rápida no topo, sem regra perdida | contagem + mapa regra → destino | ATENDIDO | AGENTS 23,0k → 19,2k; evolução em `kit/EVOLUIR_KIT.md`; micro-tarefas no planejar-tarefa; protocolo 34,2k |
+| C25 | Modo curto com critério objetivo, sem contradizer o modo leve | leitura do AGENTS.md | ATENDIDO | "Modo curto" em Contexto barato |
+| C26 | Exemplo ponta a ponta e tabela "garante / não garante" dos checadores | rodar o exemplo + leitura do README | ATENDIDO | `exemplo/`: 5 testes, checar_estado OK; README da raiz |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -51,6 +56,7 @@
 | D6 | O kit-proposta é a versão 2.0 do C:\Prompts: o que falta vem do Prompts para o kit-proposta, e não o contrário | pedido do usuário | usuário | 2026-12-24 | não |
 | D7 | D5 corrigida: a raiz NÃO ignora PLAN/STATE (li a listagem de `.checkpoint/` como se fosse o `.gitignore`). Os arquivos de controle do kit-proposta passam a ser commitados | pilar do controle multiagente (usuário) | usuário | 2026-12-24 | não |
 | D8 | Substitui D3: `C:\Prompts` é a versão 1.0 e não recebe mudanças; o kit-proposta é a versão 2.0 e é o único kit evoluído. No fim de sessão, a evolução do kit para no kit-proposta | usuário | usuário | 2026-12-24 | não |
+| D9 | O pacote copiável fica em `kit/`; a raiz do kit-proposta é a oficina (regras curtas, STATE/PLAN/CONSTRAINTS do kit) e `exemplo/` mostra um uso real. Os checadores acham a oficina sozinhos | avaliação do Codex (ponto 3): quem copiava a pasta levava a memória do kit | usuário (pediu a implementação) | 2026-12-24 | sim |
 | D4 | Telas sem modelo no Kan (tabela, erros, banner) são derivadas das regras existentes da skill, sem estilo novo | §16 da skill | sessão | 2026-12-24 | sim |
 
 ## 4. Etapas (micro-tarefas)
@@ -168,3 +174,10 @@
 - **Decidido:** tetos com folga sobre o tamanho de hoje; subir o teto é decisão do usuário.
 - **Ficou para a próxima:** levar ao kit de origem `C:\Prompts`; commit e push aguardam o usuário.
 - **Versões (16:52):** a pedido do usuário, tags no GitHub: `v1.0` no commit a6f78bf (raiz de `C:\Prompts`, intocada desde então, congelada por D8) e `v2.0` no kit-proposta. Nada vai mais ao kit de origem.
+
+### 2026-12-24 — S02 (avaliação do Codex)
+- **Feito:** os cinco itens priorizados da avaliação do Codex: checagem de commit/push declarados; pacote em `kit/` separado da oficina e do `exemplo/`; AGENTS.md enxuto, evolução do kit em `kit/EVOLUIR_KIT.md` e consulta rápida no protocolo; modo curto; exemplo e tabela dos checadores no README.
+- **Verificado:** C22–C26; teste_checar_estado 19/19, teste_checar_mudancas 40/40; pacote provado numa pasta vazia.
+- **Decidido:** D9; tetos do AGENTS (20 mil) e do EVOLUIR_KIT (5 mil).
+- **Não verificado:** plugins instalados a partir do caminho antigo `kit-proposta/.claude/skills` (a leitura da pasta de plugins foi bloqueada).
+- **Ficou para a próxima:** commit, push e tag `v2.1` (a `v2.0` aponta para o layout antigo) aguardam o usuário.
