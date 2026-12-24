@@ -13,7 +13,7 @@ Todos os caminhos deste protocolo são relativos à **raiz do projeto**.
 - Se `STATE.md` ou `IMPROVEMENT_LEDGER.md` já existirem, leia-os primeiro. Se houver uma execução com `Estado: EM_ANDAMENTO` ou `PAUSADA`, **retome-a pelo §0.1**: não reinicie etapas concluídas nem apague histórico.
 - Arquivos usados por este protocolo:
 
-| Arquivo | Papel | Modelo |
+| Arquivo | Papel | Arquivo de partida |
 |---|---|---|
 | `STATE.md` | Onde a execução está agora e qual é a próxima ação (reescrito a cada checkpoint) | `templates/state.md` |
 | `PLAN.md` | Objetivo, critérios gerais de aceitação, decisões, etapas e diário de sessões | `templates/plan.md` |
@@ -25,13 +25,11 @@ Ler este arquivo não é executar o protocolo. Ele só foi executado quando há 
 
 ### 0.1. Retomada em uma sessão nova
 
-Uma sessão nova não tem memória da anterior. Tudo o que importa precisa estar em disco, e o que está em disco precisa ser conferido. Ao retomar:
+Uma sessão nova não tem memória da anterior. A rotina é a de "Início de toda sessão", em `AGENTS.md`, do passo 1 ao 8; ela não se repete aqui. No modo multiagente, faça também:
 
-1. **Data real** (`Get-Date` / `date`). Atribua à sessão o próximo número (`S<NN>`) e registre-o em `STATE.md` e em "Sessões que trabalharam" da execução.
-2. **Leia, nesta ordem:** a saída de `python tools/checar_estado.py --resumo`; `STATE.md` inteiro; `PLAN.md` §1–§3 e as duas últimas entradas do Diário; o `Resumo` do Ledger e a seção da execução ativa (atribuições, log de iterações, perguntas e os findings que não estão em status terminal).
-3. **Refaça a verificação dos mecanismos de delegação** (§2.4) e acrescente a linha desta sessão à tabela da execução. O que existia na sessão anterior pode não existir agora.
-4. **Confira o disco contra a realidade.** Se o projeto usa git: `git status`, `git log --oneline -10`, `git worktree list`. Abra os arquivos citados em "Em andamento". Quando arquivo e realidade divergem, vale a realidade: corrija `STATE.md` e registre a divergência no Histórico dos itens afetados.
-5. **Trate os itens órfãos.** IDs de instâncias de outra sessão estão mortos e não podem ser continuados. Para cada item:
+1. **Leia no Ledger** o `Resumo` e a seção da execução ativa: atribuições, log de iterações, perguntas e os findings que não estão em status terminal. Confirme a fase e a iteração por eles, e não só pelo que `STATE.md` diz.
+2. **Refaça a verificação dos mecanismos de delegação** (§2.4) e acrescente a linha desta sessão à tabela da execução. O que existia na sessão anterior pode não existir agora.
+3. **Trate os itens órfãos.** IDs de instâncias de outra sessão estão mortos e não podem ser continuados. Para cada item:
 
 | Status ao retomar | O que fazer |
 |---|---|
@@ -43,19 +41,7 @@ Uma sessão nova não tem memória da anterior. Tudo o que importa precisa estar
 | `APPROVED` (ou outro status) cujo bloco já registra execução e revisão `PASS` | Status desatualizado, não trabalho pendente. Confira no código que a mudança está lá e rode a verificação barata; se bater, reconcilie para `VERIFIED` com uma linha no Histórico citando a revisão original. Não reexecute. Se não bater, trate como `APPROVED` comum. |
 | Worktree com mudanças não integradas | Não apague nem integre às cegas. Registre em `STATE.md` → "Não confiar sem checar" e trate na revisão. |
 
-6. **Confirme a fase e a iteração** pelo Log de iterações e pelos status dos findings, e não só pelo que `STATE.md` diz.
-7. **Faça o checkpoint de retomada** (§3.2), conferindo item a item o checklist do passo 7 de `AGENTS.md`, e termine com `python tools/checar_estado.py` até sair `OK`. Os pontos em que os testes de retomada mais falharam:
-   - reescrever `STATE.md` por inteiro, sem acrescentar uma seção "Checkpoint S<NN>";
-   - usar um único valor no campo `Estado`;
-   - tirar os órfãos tratados de "Em andamento";
-   - registrar, em cada finding que mudou, o `Status` **e** a linha do Histórico;
-   - acrescentar a sessão em "Sessões que trabalharam";
-   - escrever a entrada no Diário de `PLAN.md`;
-   - marcar como `ÓRFÃ` toda atribuição `ATRIBUÍDA` sem relatório, inclusive revisões que o `STATE.md` não cita;
-   - nunca alterar linhas de histórico (veja a tabela "Muda no lugar / Só acrescenta" em `AGENTS.md`).
-8. Diga ao usuário, em até 5 linhas: onde parou, o que confirmou, o que reabriu e qual é a próxima ação. Depois siga o fluxo da fase atual.
-
-Se o contexto for compactado ou resumido no meio da execução, trate isso como uma retomada: refaça os passos 2, 4, 5, 6 e 7.
+Se o contexto for compactado ou resumido no meio da execução, trate isso como uma retomada com o mesmo número de sessão: refaça os passos 2 a 7 de `AGENTS.md` e os passos 1 e 3 acima.
 
 ---
 
@@ -206,6 +192,7 @@ Estados de uma atribuição: `ATRIBUÍDA` → `ENTREGUE` → `VERIFICADA` (revis
   - **permissão:** o comando liberado rodou e um não liberado foi recusado? O arquivo de configuração pode ser ignorado sem aviso;
   - **custo:** a chamada veio como cobrável? "Gratuito" no nome não prova nada;
   - **quem respondeu:** um roteador troca de modelo entre chamadas. Serve para tarefa solta, não para comparar executores.
+- **Depois da chamada curta, uma entrega pequena e real.** Quem lê um arquivo e copia uma linha ainda pode perder o pedido no meio do trabalho. Antes de mandar um lote, dê uma micro-tarefa com edição e teste e confira o diff e o teste oculto. Diff vazio, relatório sobre outro assunto ou "não há tarefa" reprovam o executor, por mais que a chamada curta tenha passado. Se ele falhar igual com e sem uma opção, a causa não é a opção.
 - **Permissão e custo.** Libere por chamada só as ferramentas e os comandos necessários; nunca use a opção que pula todas as permissões. Numa chamada não interativa ninguém aprova na hora: o que não foi liberado é negado. Libere a forma exata de cada comando em todos os shells que a CLI oferece e escreva essa mesma forma no prompt, porque compostos como `cd pasta && comando` costumam ser barrados. Se a CLI gasta saldo ou créditos do usuário, ou pode usar os dados para treino, peça o OK antes.
 - **Compare com a mesma régua.** Ao experimentar executores, registre em "Mecanismos de delegação verificados" o tempo, se a entrega veio completa e quanto ajuste exigiu. Uma tarefa só não define um modelo: o mesmo executor pode ir bem numa rodada e falhar na seguinte.
 - **Modelo indisponível** (cota esgotada, 429, timeouts repetidos): avise o usuário e use o modelo alternativo que ele indicar, ou instâncias do próprio harness. Registre a troca em "Mecanismos de delegação verificados".
@@ -273,13 +260,13 @@ Para cada finding:
 
 Em etapa de front (trilha F), o revisor confere a tela renderizada contra o `DESIGN.md` (tokens, catálogo de componentes, tamanhos e estados), e não só o código. Sem navegador ou screenshot disponível, registre essa limitação como "não verificado".
 
-1. Acione um revisor (instância nova, diferente do executor e, se possível, do autor) com o **prompt de Revisão**. O revisor verifica conforme o tipo de resultado, como no Passo 1 da skill `verificar-e-entregar`. Ele também confere a régua de `CONSTRAINTS.md`, inclusive o que o checador não vê (segredos no código e exceções sem autorização). Entregue a ele o que os critérios exigem: o script de medida que eles citam e, se o critério é de tela, acesso ao navegador. Sem isso a revisão volta `INCONCLUSIVE`.
+1. Acione um revisor (instância nova, diferente do executor e, se possível, do autor) com o **prompt de Revisão**. O revisor verifica conforme o tipo de resultado, como no Passo 1 da skill `verificar-e-entregar`. Ele também confere a régua de `CONSTRAINTS.md`, inclusive o que o checador não vê (segredos no código e exceções sem autorização). Preencha o campo MEIOS do prompt com o que cada critério exige: comando, script de medida, navegador. Critério sem meio volta `INCONCLUSIVE`.
 2. **Ordem anti-viés:** o revisor recebe primeiro o finding, os critérios e o diff ou os arquivos (etapa 1, cega). Ele forma a sua conclusão inspecionando e testando por conta própria. Só depois recebe a evidência declarada pelo executor e compara (etapa 2, enviada à mesma instância revisora). Se a ferramenta não permitir continuar a instância, registre no Ledger que a ordem foi parcial.
 3. Resultado por finding:
    - `PASS` → `VERIFIED`.
    - `FAIL` ou `INCONCLUSIVE` → `REOPENED`, com motivo preciso. Volta para a Fase D: a correção pode ficar com o mesmo executor (nunca com o autor do finding), e a nova revisão é feita por uma instância diferente desse executor. Para `CRITICAL`, use um segundo revisor quando possível.
 4. O revisor pode devolver até 3 findings novos, que entram na Fase C.
-5. **Parecer não é ordem.** Antes de corrigir, a coordenadora confirma cada achado: reproduza-o com um teste que falha, ou compare-o com o contrato. Achado que contraria o contrato ou não se reproduz é descartado, com o motivo no Histórico. O mesmo vale para os ajustes da própria coordenadora: se o teste já passa sem o ajuste, desfaça-o.
+5. **Parecer não é ordem.** Antes de corrigir, a coordenadora confirma cada achado: reproduza-o com um teste que falha, ou compare-o com o contrato. O achado marcado como "só lido" também: ele pode ser falso ou mais grave do que o revisor disse. Achado que contraria o contrato ou não se reproduz é descartado, com o motivo no Histórico. O mesmo vale para os ajustes da própria coordenadora: se o teste já passa sem o ajuste, desfaça-o.
 
 ### Fase F — Próxima iteração ou encerramento
 

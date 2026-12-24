@@ -181,6 +181,9 @@ ITENS A REVISAR:
 
 O QUE MUDOU: <diff, lista de arquivos ou branch/worktree, SEM o relatório do executor>
 
+MEIOS (obrigatório; confira um por critério antes de enviar): <C1 → comando de teste | C2 → navegador, em URL e porta de teste | C3 → script de medida em …>
+Se um critério não tem meio aqui ou o meio não funciona, marque INCONCLUSIVE e diga o que faltou; não o substitua por leitura.
+
 Para cada critério, verifique de forma independente: rode o teste, reproduza o cenário, leia o código. "Parece certo" não é evidência.
 Aponte só defeitos reais. Para cada um: arquivo:linha, cenário passo a passo e a menor correção. Se o teste existente não pega o defeito, diga por quê.
 Régua de qualidade: rode `python tools/checar_mudancas.py <--base commit do início, se houve commits>`. Cada ERRO é FAIL; copie cada AVISO para o relatório. Confira você mesmo se há segredo no código (senha, token, chave) e aponte só o local, nunca o valor.
@@ -214,7 +217,7 @@ Agora compare a sua conclusão com a evidência DECLARADA pelo executor:
 
 ## 4. Prompt de Revisão final integrada
 
-Usado no **§6.5** do protocolo, antes de encerrar. A instância precisa ser nova e independente de todos os executores.
+Usado no **item 5 do §6** do protocolo, antes de encerrar. A instância precisa ser nova e independente de todos os executores.
 
 ```text
 <BLOCO COMUM>
@@ -222,6 +225,7 @@ Usado no **§6.5** do protocolo, antes de encerrar. A instância precisa ser nov
 PAPEL: Revisor final da entrega INTEGRADA, não de mudanças isoladas. Somente leitura, mais a execução de testes e comandos.
 
 ENTREGA: <caminhos, branch final, como rodar>
+MEIOS (obrigatório): <um por critério geral: comando, navegador com URL de teste, script de medida>
 FINDINGS JÁ VERIFICADOS: <IDs e títulos, só para contexto; não refaça a revisão deles item a item>
 
 Verifique cada critério geral (C1…Cn) contra a entrega como um todo e procure problemas de integração entre as partes.
