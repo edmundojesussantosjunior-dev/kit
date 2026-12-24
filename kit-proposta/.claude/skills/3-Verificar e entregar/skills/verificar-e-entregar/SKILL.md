@@ -28,7 +28,7 @@ Confere o trabalho e monta a resposta final. Nada é entregue sem checagem: quem
 | Código com dados de fora, login, dados pessoais ou segredos | Tente o abuso numa cópia de teste, conforme o Passo 3 de `/proteger-sistema` |
 | Documento ou planilha | Abra o arquivo final e leia como o usuário leria |
 | Página ou visual | Olhe o resultado renderizado |
-| Tela de sistema (trilha F) | Abra a tela renderizada (navegador ou screenshot) e compare com o `DESIGN.md`: só cores e tamanhos dos tokens, componentes do catálogo, alvos de 44 px, foco visível e estados de carregando, vazio e erro |
+| Tela de sistema (trilha F) | Abra a tela renderizada (navegador ou screenshot) e compare com o `DESIGN.md`: só cores e tamanhos dos tokens, componentes do catálogo, alvos de 44 px, foco visível e estados de carregando, vazio e erro. Meça, não só olhe: base de cada botão igual à da caixa do campo ao lado (até 1 px) e nenhum campo ou botão mais largo que o seu conteúdo pede |
 
 ## Passo 2 — Conferir critérios e pedido
 

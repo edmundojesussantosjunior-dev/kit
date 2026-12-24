@@ -95,6 +95,8 @@ Transforme o pedido em um objetivo verificável e em etapas, cada uma com a sua 
   - `PRODUCT.md`: para quem é, quais tarefas a pessoa faz, o tom, o que não fazer;
   - `DESIGN.md`: tokens (cores, tipografia, espaçamento, raios) e um **catálogo de componentes** com variantes, tamanhos mínimos (alvo de toque de 44 px) e estados (normal, foco, desabilitado, carregando, erro, vazio).
   
+  **Sem direção do usuário, a etapa não some.** Pergunte uma vez se há um sistema ou biblioteca de componentes que ele quer seguir e registre a resposta em `PLAN.md` §3. Sem resposta, o `DESIGN.md` parte deste piso: largura de campo pelo conteúdo esperado (um e-mail não ocupa a tela; formulário com cerca de 40 caracteres de largura), botão do tamanho do rótulo, uma escala de espaçamento só, e botão ao lado de campo alinhado pela base da caixa do campo, não pelo bloco rótulo + campo. Tela feita sem essa etapa volta como pedido de ajuste do usuário, um de cada vez.
+
   Se esses arquivos já existem, a etapa é conferir se ainda valem. Cada etapa de tela seguinte cita os componentes do `DESIGN.md` que usa e não inventa cor nem tamanho fora dele.
 - **Skills de design, se o ambiente tiver.** Use uma skill de direção de arte e auditoria para gerar o `PRODUCT.md`, o `DESIGN.md` e auditar as telas; em sistemas, prefira o modo voltado a aplicações. Use uma skill de acabamento de interação só depois que a direção existe. Skills feitas para landing pages ou sites de marketing servem para essas páginas, não para as telas do sistema. Sem skills de design, siga o checklist acima à mão.
 - Tela que surgir durante a trilha B (por exemplo, para testar um fluxo) é provisória: registre-a como etapa da trilha F para alinhar ao `DESIGN.md` depois.
