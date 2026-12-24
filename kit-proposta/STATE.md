@@ -22,7 +22,7 @@ Cobrir login/banner, tabela de dados e erros na skill `padrao-design-sistemas` e
 
 ## Próxima ação
 
-Perguntar ao usuário se leva o kit-proposta ao kit de origem `C:\Prompts` (D3); se não, completar a regra de "formulário de página inteira" (§15, parcial) na skill e na tela.
+Completar a regra de "formulário de página inteira" (§15, parcial) na skill e na tela.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,7 +32,6 @@ Perguntar ao usuário se leva o kit-proposta ao kit de origem `C:\Prompts` (D3);
 
 ## Aguardando o usuário
 
-- Levar o kit-proposta ao kit de origem `C:\Prompts`? (D3)
 - Push do main?
 
 ## Bloqueios e riscos ativos

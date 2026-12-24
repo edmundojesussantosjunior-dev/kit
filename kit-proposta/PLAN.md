@@ -44,6 +44,7 @@
 | D5 | Commit no branch `kit-proposta-padrao-design` com o autor dos commits anteriores; PLAN/STATE/CONSTRAINTS ficam fora | regra de não commitar no branch padrão; a raiz do repositório também não versiona o estado | sessão (usuário pediu commit) | 2026-12-24 | sim |
 | D6 | O kit-proposta é a versão 2.0 do C:\Prompts: o que falta vem do Prompts para o kit-proposta, e não o contrário | pedido do usuário | usuário | 2026-12-24 | não |
 | D7 | D5 corrigida: a raiz NÃO ignora PLAN/STATE (li a listagem de `.checkpoint/` como se fosse o `.gitignore`). Os arquivos de controle do kit-proposta passam a ser commitados | pilar do controle multiagente (usuário) | usuário | 2026-12-24 | não |
+| D8 | Substitui D3: `C:\Prompts` é a versão 1.0 e não recebe mudanças; o kit-proposta é a versão 2.0 e é o único kit evoluído. No fim de sessão, a evolução do kit para no kit-proposta | usuário | usuário | 2026-12-24 | não |
 | D4 | Telas sem modelo no Kan (tabela, erros, banner) são derivadas das regras existentes da skill, sem estilo novo | §16 da skill | sessão | 2026-12-24 | sim |
 
 ## 4. Etapas (micro-tarefas)
