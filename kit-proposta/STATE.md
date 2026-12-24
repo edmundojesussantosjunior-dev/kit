@@ -4,25 +4,25 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 17:53
+- **Atualizado em:** 2026-12-24 18:07
 - **Sessão:** S02
 - **Modo:** SIMPLES
-- **Estado:** EXECUTANDO
+- **Estado:** CONCLUÍDO
 
 ## Objetivo
 
-Quarta revisão: kit mais leve (AGENTS e skill de design), CI de exemplo e instalador de skills por ferramenta.
+Quarta revisão: kit mais leve (AGENTS e skill de design), CI de exemplo, instalador de skills por ferramenta e aviso de regra duplicada.
 
 ## Onde parei
 
-- **Etapa ou fase atual:** C34–C37 verificados
+- **Etapa ou fase atual:** C34–C38 verificados
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** teste_checar_estado 35/35 e revisão independente do AGENTS
+- **Última coisa concluída *e verificada*:** teste_checar_estado 40/40, teste_checar_mudancas 40/40 e revisão independente do AGENTS
 
 ## Próxima ação
 
-Checador de regra duplicada entre arquivos do kit, com testes.
+Nenhuma pendente no kit. Próximo uso: copiar `kit/` para um projeto novo e rodar `python tools/iniciar_projeto.py`; nele, medir o efeito real do kit.
 
 ## Em andamento (pode estar incompleto)
 
@@ -41,7 +41,7 @@ Nada.
 ## Não confiar sem checar
 
 - Quarta revisão commitada e enviada ao GitHub (origin/main). Hook de pre-commit instalado na oficina.
-- Plugins instalados a partir do caminho antigo das skills nunca foram conferidos (leitura bloqueada).
+- `kit/templates/ci-github.yml` só foi simulado localmente; nunca rodou no GitHub Actions.
 - Teto do AGENTS.md subiu para 24 mil (D11).
 
 ## Arquivos do projeto

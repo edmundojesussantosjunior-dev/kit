@@ -548,6 +548,47 @@ for base in [RAIZ, os.path.join(RAIZ, "kit")]:
                     erro(os.path.relpath(p, RAIZ), f"tem {n} caracteres; o orçamento é {teto}. "
                                                    "Junte ou tire regras antes de acrescentar.")
 
+# ----------------------------------------------------------------- regra duplicada no kit
+# A mesma regra em dois lugares engorda o kit e, quando só um é editado, vira contradição.
+# Compara só o que o mesmo leitor lê junto: skills e prompts de delegação são lidos sozinhos e
+# repetem algumas regras de propósito. É AVISO: acha frase parecida, não regra igual dita de outro jeito.
+def frases(caminho):
+    """[(linha, texto, palavras)] das frases com 8 palavras distintas ou mais, sem código nem metadados."""
+    achadas, em_codigo, em_meta = [], False, False
+    with open(caminho, encoding="utf-8") as f:
+        for n, linha in enumerate(f, 1):
+            if linha.strip() == "---" and (n == 1 or em_meta):  # frontmatter: a descrição repete o corpo
+                em_meta = n == 1
+                continue
+            if linha.lstrip().startswith("```"):
+                em_codigo = not em_codigo
+            if em_codigo or em_meta:
+                continue
+            for frase in re.split(r"(?<=[.!?:;])\s+", re.sub(r"`[^`]*`", " ", linha)):
+                palavras = set(re.findall(r"[^\W\d_]{3,}", frase.lower()))
+                if len(palavras) >= 8:
+                    achadas.append((n, frase.strip(" -*|\n"), palavras))
+    return achadas
+
+
+def duplicadas(caminhos):
+    todas = [(os.path.relpath(c, RAIZ), *f) for c in caminhos for f in frases(c)]
+    for i, (arq, n, texto, pal) in enumerate(todas):
+        for arq2, n2, _, pal2 in todas[i + 1:]:
+            if len(pal & pal2) >= 0.75 * len(pal | pal2):
+                aviso(f"{arq2}:{n2}", f"regra parecida com {arq}:{n} (\"{texto[:60]}\"). "
+                                      "Deixe em um lugar só e aponte para ele.")
+
+
+for base in [RAIZ, os.path.join(RAIZ, "kit")]:
+    nucleo = [os.path.join(base, n) for n in ("AGENTS.md", "EVOLUIR_KIT.md", "MULTIAGENT_IMPROVEMENT_PROTOCOL.md")]
+    duplicadas([c for c in nucleo if os.path.exists(c)])
+    for pasta, _, arqs in os.walk(os.path.join(base, ".claude", "skills")):
+        if "SKILL.md" in arqs and ".copia-do-kit" not in arqs:
+            ref = os.path.join(pasta, "references")
+            extras = sorted(os.listdir(ref)) if os.path.isdir(ref) else []
+            duplicadas([os.path.join(pasta, "SKILL.md")] + [os.path.join(ref, a) for a in extras if a.endswith(".md")])
+
 # ----------------------------------------------------------------- métrica: histórico das checagens
 # Cada checagem vira uma linha em .checkpoint/historico.csv (local, fora do git). O --resumo e o
 # fechamento usam isso para medir se o kit funciona: quantas checagens, quantas com erro, quantas barradas.

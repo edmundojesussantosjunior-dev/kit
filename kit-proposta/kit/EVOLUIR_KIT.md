@@ -15,5 +15,6 @@ Este arquivo é o passo 4 do "Fim da sessão" do `AGENTS.md`. Numa pausa, pule-o
 - **`padrao-design-sistemas` é conferida em todo encerramento que tocou tela.** Pergunte: que tela ou componente novo surgiu, que decisão de design a skill não cobria, que regra falhou na prática (ilegível, quebrou no escuro ou no celular)? Faça a rodada da §16 dela: regra concreta (classe + medida, claro e escuro) na seção certa, status no catálogo §15, tela de validação atualizada e, se servir para qualquer sistema, uma linha em "O que a prática mostrou" (máximo 10).
 - **Skill mudou?** Se o projeto usa cópias (`.agents/skills`, `.cursor/skills` etc.), rode `python tools/instalar_skills.py` e confira com `--conferir`: cópia velha ensina a regra antiga.
 - Registre o resultado no Diário de `PLAN.md`, em uma linha por skill: o que entrou, ou "nada novo" e por quê.
+- **Regra repetida?** `python tools/checar_estado.py` avisa "regra parecida com…": deixe a regra num lugar só e aponte para ele. Ele acha frase parecida; a mesma regra dita com outras palavras só se acha lendo.
 - Diga ao usuário o que mudou no kit.
 - Se mudar um checador, comece por um caso ruim que hoje passa e um caso bom que precisa continuar passando, em `tools/teste_checar_mudancas.py` ou `tools/teste_checar_estado.py`, e rode os dois.

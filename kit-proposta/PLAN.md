@@ -54,6 +54,7 @@
 | C35 | AGENTS.md só com o núcleo, detalhe nas skills e no protocolo, sem regra perdida | contagem + revisão independente regra a regra | ATENDIDO | 20,0k → 11,0k; revisor sem item sumido; 3 mudanças de sentido e 1 regra de volta ao núcleo corrigidas; protocolo dentro do teto (35k) |
 | C36 | CI de exemplo roda os checadores e os testes em PR e push | teste + simulação dos passos numa cópia | ATENDIDO | `kit/templates/ci-github.yml`; checagem de push pulada no CI (sem upstream); 2 testes; simulação OK |
 | C37 | `instalar_skills.py` copia as skills para as pastas de cada ferramenta, sem sobrescrever pasta alheia, e acusa cópia velha | teste_checar_estado | ATENDIDO | pastas conferidas nas documentações de Codex, Gemini CLI, Cursor e opencode; 3 testes; 35/35 |
+| C38 | O checador avisa regra duplicada entre arquivos do kit que o mesmo leitor lê junto, sem reprovar | teste_checar_estado + duplicata plantada no kit real | ATENDIDO | 5 testes; 40/40; a duplicata plantada no EVOLUIR_KIT foi apontada com arquivo e linha; kit sem avisos |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -219,3 +220,10 @@
 - **Achados no caminho:** checagem de push dava ERRO falso no CI (sem upstream); `instalar_skills.py` escrevia em cp1252 no Windows (pego pelo teste).
 - **Não adotado da revisão:** checador que escreve o estado (julgamento, não automação); instalador `npx`/marketplace e tradução (fora do público atual).
 - **Ficou para a próxima:** medir o efeito real num projeto (trabalho à parte); checador de regra duplicada entre arquivos do kit; conferir os plugins instalados do caminho antigo; commit e push aguardam o usuário.
+
+### 2026-12-24 — S02 (checador de regra duplicada)
+- **Feito:** aviso de regra duplicada no `checar_estado.py`; EVOLUIR_KIT e README citam a checagem; repetição no topo das duas referências de design removida.
+- **Verificado:** C38; teste_checar_estado 40/40, teste_checar_mudancas 40/40.
+- **Decidido:** compara só o que se lê junto (núcleo entre si; cada skill com as suas referências), porque skills e prompts de delegação repetem regras de propósito; é AVISO e só pega frase parecida, não a mesma regra com outras palavras.
+- **Ficou para a próxima:** medir o efeito real num projeto (trabalho à parte); conferir os plugins instalados do caminho antigo (leitura bloqueada); rodar o CI de exemplo no GitHub Actions de verdade.
+- **Métrica:** 31 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).

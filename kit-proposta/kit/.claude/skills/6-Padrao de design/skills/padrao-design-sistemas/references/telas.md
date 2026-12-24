@@ -1,6 +1,6 @@
 # Telas específicas
 
-Referência da skill `padrao-design-sistemas` (§7). Leia só a seção da tela ou do componente que vai fazer; as regras gerais (cores, tipografia, espaçamento, claro e escuro) estão no `SKILL.md`.
+Referência da skill `padrao-design-sistemas` (§7). Leia o `SKILL.md` antes e, daqui, só a seção que vai usar.
 
 ## Alternador de visão (Listas / Calendário)
 

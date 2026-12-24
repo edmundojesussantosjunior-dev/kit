@@ -373,6 +373,42 @@ class Testes(unittest.TestCase):
         r = subprocess.run([sys.executable, SCRIPT, self.dir, "--metrica"], capture_output=True, encoding="utf-8")
         self.assertIn("1 finding(s), 1 VERIFIED, 1 reabertura(s) antes do PASS", r.stdout)
 
+    def _escrever(self, caminho, texto):
+        p = os.path.join(self.dir, caminho)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(texto)
+
+    REGRA = "Antes de apagar qualquer arquivo do projeto, confirme com o usuário e registre a decisão no plano.\n"
+
+    def test_regra_duplicada_no_nucleo_avisa_sem_reprovar(self):
+        self._escrever("AGENTS.md", self.REGRA)
+        self._escrever("EVOLUIR_KIT.md", "# Título\n\n" + self.REGRA.replace("qualquer", "algum"))
+        cod, saida = self.rodar()
+        self.assertEqual(cod, 0, saida)
+        self.assertIn("AVISO [EVOLUIR_KIT.md:3] regra parecida com AGENTS.md:1", saida)
+
+    def test_regra_duplicada_entre_skill_e_referencia_avisa(self):
+        self._escrever(".claude/skills/1-X/skills/x/SKILL.md", self.REGRA)
+        self._escrever(".claude/skills/1-X/skills/x/references/a.md", self.REGRA)
+        self.assertIn("regra parecida", self.rodar()[1])
+
+    def test_regra_repetida_onde_o_leitor_e_outro_passa(self):
+        self._escrever("AGENTS.md", self.REGRA)
+        self._escrever(".claude/skills/1-X/skills/x/SKILL.md", self.REGRA)  # skill é lida sozinha
+        self._escrever(".claude/skills/x/SKILL.md", self.REGRA)
+        self._escrever(".claude/skills/x/.copia-do-kit", "")
+        self._escrever("templates/delegation-prompts.md", self.REGRA)
+        self.assertNotIn("regra parecida", self.rodar()[1])
+
+    def test_metadados_da_skill_nao_sao_regra_duplicada(self):
+        self._escrever(".claude/skills/1-X/skills/x/SKILL.md", "---\ndescription: " + self.REGRA + "---\n" + self.REGRA)
+        self.assertNotIn("regra parecida", self.rodar()[1])
+
+    def test_codigo_parecido_nao_e_regra_duplicada(self):
+        self._escrever("AGENTS.md", "```\n" + self.REGRA + "```\n- `" + self.REGRA.strip() + "`\n" + self.REGRA)
+        self.assertNotIn("regra parecida", self.rodar()[1])
+
     def test_agents_acima_do_orcamento(self):
         with open(os.path.join(self.dir, "AGENTS.md"), "w", encoding="utf-8") as f:
             f.write("x" * 24001)
