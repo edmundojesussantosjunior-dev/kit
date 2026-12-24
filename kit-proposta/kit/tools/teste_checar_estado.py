@@ -12,6 +12,8 @@ import sys
 import tempfile
 import unittest
 
+os.environ.pop("CI", None)  # os testes simulam a máquina local, mesmo rodando no CI
+
 SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checar_estado.py")
 HOJE = datetime.date.today()
 
@@ -202,6 +204,19 @@ class Testes(unittest.TestCase):
                                                      "## Não confiar sem checar\n\n- Enviado ao GitHub."))
         self.assertEqual(cod, 0, saida)
 
+    def test_enviado_no_ci_sem_upstream_passa(self):
+        subprocess.run(["git", "init", "-q", self.dir], check=True)
+        os.environ["CI"] = "true"
+        self.addCleanup(os.environ.pop, "CI", None)
+        cod, saida = self.rodar(state=STATE.replace("## Não confiar sem checar\n\nnada",
+                                                     "## Não confiar sem checar\n\n- Enviado ao GitHub."))
+        self.assertEqual(cod, 0, saida)
+
+    def test_ci_de_exemplo_roda_os_checadores(self):
+        ci = open(os.path.join(os.path.dirname(SCRIPT), "..", "templates", "ci-github.yml"), encoding="utf-8").read()
+        for trecho in ("tools/checar_estado.py", "tools/checar_mudancas.py --base", "fetch-depth: 0", "tools/teste_"):
+            self.assertIn(trecho, ci)
+
     def test_enviado_sem_contexto_de_git_nao_acusa(self):
         subprocess.run(["git", "init", "-q", self.dir], check=True)
         cod, saida = self.rodar(state=STATE.replace("## Não confiar sem checar\n\nnada",
@@ -311,6 +326,43 @@ class Testes(unittest.TestCase):
         self.assertIn("já existe, não mexi: PLAN.md", r.stdout)
         with open(os.path.join(self.dir, "PLAN.md"), encoding="utf-8") as f:
             self.assertEqual(f.read(), "meu plano")
+
+    def _skills(self, *extra):
+        aqui = os.path.dirname(SCRIPT)
+        if not os.path.isdir(os.path.join(self.dir, "tools")):
+            os.makedirs(os.path.join(self.dir, "tools"))
+            shutil.copy2(os.path.join(aqui, "instalar_skills.py"), os.path.join(self.dir, "tools"))
+            os.makedirs(os.path.join(self.dir, ".claude", "skills", "1-X", "skills", "fazer-x"))
+            with open(os.path.join(self.dir, ".claude", "skills", "1-X", "skills", "fazer-x", "SKILL.md"), "w") as f:
+                f.write("---\nname: fazer-x\n---\nv1\n")
+        return subprocess.run([sys.executable, "tools/instalar_skills.py", *extra],
+                              cwd=self.dir, capture_output=True, encoding="utf-8")
+
+    def test_instalar_skills_copia_para_as_pastas_padrao(self):
+        r = self._skills()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for base in (".agents", ".claude"):
+            self.assertTrue(os.path.isfile(os.path.join(self.dir, base, "skills", "fazer-x", "SKILL.md")))
+
+    def test_instalar_skills_nao_sobrescreve_pasta_alheia(self):
+        self._skills()
+        alheia = os.path.join(self.dir, ".cursor", "skills", "fazer-x")
+        os.makedirs(alheia)
+        with open(os.path.join(alheia, "SKILL.md"), "w") as f:
+            f.write("minha")
+        r = self._skills("--para", "cursor")
+        self.assertIn("não é cópia do kit", r.stdout)
+        with open(os.path.join(alheia, "SKILL.md")) as f:
+            self.assertEqual(f.read(), "minha")
+
+    def test_instalar_skills_conferir_acusa_copia_velha(self):
+        self._skills()
+        self.assertEqual(self._skills("--conferir").returncode, 0)
+        with open(os.path.join(self.dir, ".claude", "skills", "1-X", "skills", "fazer-x", "SKILL.md"), "a") as f:
+            f.write("v2\n")
+        r = self._skills("--conferir")
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("diferente da fonte", r.stdout)
 
     def test_metrica_conta_reaberturas_do_ledger(self):
         bloco = finding("VERIFIED").replace(

@@ -14,7 +14,7 @@ Resumo para consulta; o detalhe está nas seções indicadas.
 - **Estado de atribuição** (§4): `ATRIBUÍDA`, `ENTREGUE`, `DEVOLVIDA`, `CONCLUÍDA`, `VERIFICADA`, `PARCIAL`, `ABORTADA`, `SUBSTITUÍDA`, `ÓRFÃ`.
 - **Estado da execução**: `EM_ANDAMENTO`, `PAUSADA`, `CONCLUÍDA`, `CONCLUÍDA_COM_DEFERRED`.
 - **Quem edita**: só a coordenadora escreve Ledger, `STATE.md`, `PLAN.md` e `CONSTRAINTS.md`; subagentes devolvem relatório. Autor ≠ executor ≠ revisor, sempre instâncias novas, nunca `fork` (§1).
-- **Comandos obrigatórios**: `python tools/checar_estado.py` em todo checkpoint (até `OK`); `python tools/checar_mudancas.py` antes de dar código como feito. Timebox de 15 minutos por delegação (§4).
+- **Timebox**: 15 minutos por delegação (§4).
 
 ## 0. Acionamento
 
@@ -22,25 +22,17 @@ Todos os caminhos deste protocolo são relativos à **raiz do projeto**.
 
 - A tarefa-alvo é a que o usuário descreveu na mensagem de acionamento (ou a tarefa inequívoca imediatamente anterior). Se não houver uma, **pergunte**; não escolha por suposição.
 - Se `STATE.md` ou `IMPROVEMENT_LEDGER.md` já existirem, leia-os primeiro. Se houver uma execução com `Estado: EM_ANDAMENTO` ou `PAUSADA`, **retome-a pelo §0.1**: não reinicie etapas concluídas nem apague histórico.
-- Arquivos usados por este protocolo:
-
-| Arquivo | Papel | Arquivo de partida |
-|---|---|---|
-| `STATE.md` | Onde a execução está agora e qual é a próxima ação (reescrito a cada checkpoint) | `templates/state.md` |
-| `PLAN.md` | Objetivo, critérios gerais de aceitação, decisões, etapas e diário de sessões | `templates/plan.md` |
-| `IMPROVEMENT_LEDGER.md` | Execuções, atribuições e findings (só acrescenta) | `templates/ledger.md` |
-| `CONSTRAINTS.md` | Régua de qualidade que vale para toda mudança | `templates/constraints.md` |
-| `templates/delegation-prompts.md` | Prompts de Execução, Discovery, Revisão e Revisão final, com o formato de relatório obrigatório | — |
+- Arquivos: `STATE.md`, `PLAN.md`, `IMPROVEMENT_LEDGER.md` e `CONSTRAINTS.md` (papéis em "Quem escreve o quê" do `AGENTS.md`; partida em `templates/`), e os prompts de Execução, Discovery, Revisão e Revisão final, com o formato de relatório obrigatório, em `templates/delegation-prompts.md`.
 
 Ler este arquivo não é executar o protocolo. Ele só foi executado quando há trabalho e evidências reais no Ledger.
 
 ### 0.1. Retomada em uma sessão nova
 
-Uma sessão nova não tem memória da anterior. A rotina é a de "Início de toda sessão", em `AGENTS.md`, do passo 1 ao 8; ela não se repete aqui. No modo multiagente, faça também:
+Uma sessão nova não tem memória da anterior. A rotina é a de "Início de toda sessão", em `AGENTS.md`, do passo 1 ao 7; ela não se repete aqui. No modo multiagente, faça também:
 
 1. **Leia no Ledger** o `Resumo` e a seção da execução ativa: atribuições, log de iterações, perguntas e os findings que não estão em status terminal. Confirme a fase e a iteração por eles, e não só pelo que `STATE.md` diz.
 2. **Refaça a verificação dos mecanismos de delegação** (§2.4) e acrescente a linha desta sessão à tabela da execução. O que existia na sessão anterior pode não existir agora.
-3. **Trate os itens órfãos.** IDs de instâncias de outra sessão estão mortos e não podem ser continuados. Para cada item:
+3. **Trate os itens órfãos.** IDs de instâncias de outra sessão estão mortos e não podem ser continuados. É órfão o que está em "Em andamento" no `STATE.md` **e** toda Atribuição `ATRIBUÍDA`, inclusive revisões (o `STATE.md` desatualizado costuma omiti-las). Só é órfão o que tinha executor ou revisor atribuído; finding `APPROVED` sem executor só entra na "Próxima ação". Para cada item:
 
 | Status ao retomar | O que fazer |
 |---|---|
@@ -52,7 +44,9 @@ Uma sessão nova não tem memória da anterior. A rotina é a de "Início de tod
 | `APPROVED` (ou outro status) cujo bloco já registra execução e revisão `PASS` | Status desatualizado, não trabalho pendente. Confira no código que a mudança está lá e rode a verificação barata; se bater, reconcilie para `VERIFIED` com uma linha no Histórico citando a revisão original. Não reexecute. Se não bater, trate como `APPROVED` comum. |
 | Worktree com mudanças não integradas | Não apague nem integre às cegas. Registre em `STATE.md` → "Não confiar sem checar" e trate na revisão. |
 
-Se o contexto for compactado ou resumido no meio da execução, trate isso como uma retomada com o mesmo número de sessão: refaça os passos 2 a 7 de `AGENTS.md` e os passos 1 e 3 acima.
+4. **Feche o checkpoint de retomada no Ledger:** `Resumo` atualizado (uma linha por status, sem duplicar; mova o ID para a linha do status novo); `Status` do bloco **e** linha nova no Histórico de cada finding que mudou; a sessão acrescentada em "Sessões que trabalharam"; linha nova em "Mecanismos de delegação verificados"; atribuições órfãs marcadas `ÓRFÃ`, com o motivo citando a sessão **que fez a atribuição** ("órfão da sessão S01").
+
+Se o contexto for compactado ou resumido no meio da execução, trate isso como uma retomada com o mesmo número de sessão: refaça os passos 2 a 6 de `AGENTS.md` e os passos 1 e 3 acima.
 
 ---
 
@@ -105,6 +99,7 @@ No Ledger, use apenas edições pontuais (trocar um campo, acrescentar uma linha
 - Datas e horas vêm de um comando real (`date` / `Get-Date`), nunca estimadas.
 - Atualize durante o trabalho, não só no final. Nunca apague nem resuma execuções anteriores.
 - **Exceção:** o bloco `Resumo` no topo do Ledger é um índice (execução ativa, fase, iteração, IDs por status, próximo ID livre). Ele é reescrito a cada checkpoint para que a retomada não precise ler o arquivo inteiro. O histórico abaixo dele nunca é editado para encurtar.
+- **Muda no lugar** (valor atual): o `Resumo`; o `Status` de cada finding; a coluna `Estado` das Atribuições; o `Estado` da execução; "Sessões que trabalharam" (uma linha, com a sessão nova no fim). **Só acrescenta** (histórico): Histórico de cada finding, Mecanismos de delegação, Log de iterações, Perguntas ao usuário. Cada mudança de valor atual ganha uma linha no histórico correspondente.
 - Registre o ID da instância **assim que a ferramenta devolvê-lo**, antes mesmo do relatório. Se a sessão cair durante a delegação, a próxima sessão sabe que aquele item ficou órfão.
 
 ### 3.1. Máquina de estados (campo `Status`, único)
@@ -344,11 +339,11 @@ Não declare sucesso sem evidência.
 
 ## 8. Pausa ou fim de sessão no meio da execução
 
-Quando a sessão vai acabar e a execução não terminou (o usuário encerra, o orçamento acaba, você espera uma resposta ou o contexto está perto do limite):
+Sessão acabando com a execução em curso:
 
 1. **Não deixe delegação "no ar" sem registro.** Se um subagente ainda não devolveu o relatório, registre a atribuição como pendente, com o ID e a hora. A próxima sessão vai tratá-la como órfã (§0.1).
 2. **Feche o que já voltou.** Transcreva no Ledger todo relatório recebido, com as transições de status correspondentes.
 3. **Faça o checkpoint completo** (§3.2):
    - execução com `Estado: PAUSADA` (ou mantida `EM_ANDAMENTO`, se outra sessão continua logo);
-   - `STATE.md` com a próxima ação concreta, o que está em andamento (com arquivos, worktree e branch), a pergunta pendente e o que não foi verificado.
+   - `STATE.md` com a próxima ação, o que está em andamento (arquivos, worktree, branch), a pergunta pendente e o não verificado.
 4. **Diário e aviso**: siga o "Fim da sessão" do `AGENTS.md` (sem o passo de evoluir o kit) e diga ao usuário, em uma linha, que o estado foi salvo e qual é a próxima ação quando ele retomar.

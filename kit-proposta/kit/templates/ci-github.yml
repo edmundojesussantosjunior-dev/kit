@@ -1,0 +1,41 @@
+# Exemplo de CI do kit para GitHub Actions.
+# Copie para .github/workflows/kit.yml na raiz do repositório. Se o projeto (a pasta com
+# STATE.md e tools/) não for a raiz do repositório, ajuste PROJETO abaixo.
+# Roda os mesmos checadores do hook de pre-commit, mas no servidor: ninguém pula com --no-verify.
+name: kit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checadores:
+    runs-on: ubuntu-latest
+    env:
+      PROJETO: .
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # checar_mudancas compara com a base do PR
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Coerência de STATE, PLAN e Ledger
+        working-directory: ${{ env.PROJETO }}
+        run: |
+          if [ -f STATE.md ]; then python tools/checar_estado.py; else echo "sem STATE.md: pulado"; fi
+      - name: Régua de qualidade (nada afrouxado)
+        working-directory: ${{ env.PROJETO }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="origin/${{ github.base_ref }}"
+          else
+            BASE="${{ github.event.before }}"
+            git cat-file -e "$BASE" 2>/dev/null || BASE="HEAD~1"
+          fi
+          python tools/checar_mudancas.py --base "$BASE"
+      - name: Testes dos checadores
+        working-directory: ${{ env.PROJETO }}
+        run: |
+          for t in tools/teste_*.py; do python "$t"; done   # bash -e: o primeiro que falhar barra o job

@@ -50,6 +50,10 @@
 | C31 | `iniciar_projeto.py` cria STATE, PLAN e CONSTRAINTS preenchidos, que passam no checador, e nunca sobrescreve | teste_checar_estado | ATENDIDO | 2 testes; prova numa cópia do pacote sem marcador sobrando |
 | C32 | Conselheiro e Discovery em somente leitura por meio técnico, com reserva por snapshot | leitura do protocolo | ATENDIDO | protocolo §4 "Subagentes externos e conselheiro" |
 | C33 | `--metrica` inclui o Ledger: findings, reaberturas antes do PASS, atribuições abortadas e substituídas | teste_checar_estado | ATENDIDO | 1 teste; 30/30 |
+| C34 | Skill de design em núcleo + `references/`, sem linha perdida; teto 30 mil no núcleo e 20 mil por referência | script: toda linha antiga presente nos três arquivos; checar_estado | ATENDIDO | 0 linhas faltando; núcleo 29,1k, telas 14,0k, componentes 5,2k |
+| C35 | AGENTS.md só com o núcleo, detalhe nas skills e no protocolo, sem regra perdida | contagem + revisão independente regra a regra | ATENDIDO | 20,0k → 11,0k; revisor sem item sumido; 3 mudanças de sentido e 1 regra de volta ao núcleo corrigidas; protocolo dentro do teto (35k) |
+| C36 | CI de exemplo roda os checadores e os testes em PR e push | teste + simulação dos passos numa cópia | ATENDIDO | `kit/templates/ci-github.yml`; checagem de push pulada no CI (sem upstream); 2 testes; simulação OK |
+| C37 | `instalar_skills.py` copia as skills para as pastas de cada ferramenta, sem sobrescrever pasta alheia, e acusa cópia velha | teste_checar_estado | ATENDIDO | pastas conferidas nas documentações de Codex, Gemini CLI, Cursor e opencode; 3 testes; 35/35 |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -208,3 +212,10 @@
 - **Atenção:** AGENTS.md com 19.997 de 20.000 caracteres; a próxima regra exige juntar ou tirar outra.
 - **Ficou para a próxima:** commit e push aguardam o usuário.
 - **Teto:** o usuário autorizou subir o orçamento do AGENTS.md para 24 mil (D11).
+
+### 2026-12-24 — S02 (quarta revisão: mercado)
+- **Feito:** skill de design dividida em núcleo e `references/`; AGENTS.md enxuto (detalhe para planejar, executar, verificar e protocolo §0.1/§3); `templates/ci-github.yml`; `tools/instalar_skills.py`; README, EVOLUIR_KIT e delegação atualizados.
+- **Verificado:** C34–C37; teste_checar_estado 35/35, teste_checar_mudancas 40/40; revisão independente do enxugamento (subagente novo, só leitura).
+- **Achados no caminho:** checagem de push dava ERRO falso no CI (sem upstream); `instalar_skills.py` escrevia em cp1252 no Windows (pego pelo teste).
+- **Não adotado da revisão:** checador que escreve o estado (julgamento, não automação); instalador `npx`/marketplace e tradução (fora do público atual).
+- **Ficou para a próxima:** medir o efeito real num projeto (trabalho à parte); checador de regra duplicada entre arquivos do kit; conferir os plugins instalados do caminho antigo; commit e push aguardam o usuário.

@@ -467,7 +467,8 @@ if git_saida("rev-parse", "--is-inside-work-tree") is not None:
             erro("STATE.md", f"diz 'tudo commitado', mas o git mostra {len(sujos)} arquivo(s) sem commit "
                              f"(ex.: {sujos[0]}). Faça o commit ou corrija o STATE.")
     if any(re.search(r"\bpush feito\b", t, re.I) or (re.search(r"\benviad[oa]s?\b", t, re.I)
-           and re.search(r"github|origin|remoto|push|gitlab", t, re.I)) for t in trechos):
+           and re.search(r"github|origin|remoto|push|gitlab", t, re.I)) for t in trechos) \
+            and not os.environ.get("CI"):  # no CI o commit testado já está no servidor e não há upstream
         frente = git_saida("rev-list", "--count", "@{u}..HEAD")
         if frente is None:
             erro("STATE.md", "diz que o trabalho foi enviado, mas o branch não tem remoto (upstream). "
@@ -532,9 +533,16 @@ for base in [RAIZ, os.path.join(RAIZ, "kit")]:
     skills = os.path.join(base, ".claude", "skills")
     if os.path.isdir(skills):
         for pasta, _, arqs in os.walk(skills):
+            if os.path.basename(pasta) == "references":  # lidas sob demanda: teto por arquivo
+                for a in arqs:
+                    p = os.path.join(pasta, a)
+                    n = len(open(p, encoding="utf-8").read()) if a.endswith(".md") else 0
+                    if n > 20000:
+                        erro(os.path.relpath(p, RAIZ), f"tem {n} caracteres; o orçamento de uma referência é 20000. "
+                                                       "Divida por tela ou componente.")
             if "SKILL.md" in arqs:
                 p = os.path.join(pasta, "SKILL.md")
-                teto = 50000 if "padrao-design" in pasta else 15000
+                teto = 30000 if "padrao-design" in pasta else 15000
                 n = len(open(p, encoding="utf-8").read())
                 if n > teto:
                     erro(os.path.relpath(p, RAIZ), f"tem {n} caracteres; o orçamento é {teto}. "

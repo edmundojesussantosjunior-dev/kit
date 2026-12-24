@@ -79,7 +79,7 @@ PRONTO QUANDO: o pedido está feito, cada arquivo listado foi alterado (se o ped
 RELATÓRIO (até 8 linhas): FEITO ou PARCIAL; o que fez; saída real da checagem; o que não verificou.
 ```
 
-Para telas, cole no pedido as regras da skill `padrao-design-sistemas` que a tarefa toca (classes e medidas da seção do componente, não a skill inteira) e o item do `DESIGN.md`; o subagente não lê a skill sozinho. Acrescente aos requisitos os defeitos que mais voltaram nas revisões, só os que a tarefa toca: **foco** depois de salvar, cancelar, excluir, desfazer e fechar menu; **erro** junto do campo e anunciado; **largura de 375 px** sem rolagem lateral nem aviso cobrindo botão; **resposta antiga** de busca descartada; **classe CSS** reaproveitada só se o papel for o mesmo.
+Para telas, cole no pedido as regras da skill `padrao-design-sistemas` que a tarefa toca (classes e medidas da seção do componente, no `SKILL.md` ou em `references/`, não a skill inteira) e o item do `DESIGN.md`; o subagente não lê a skill sozinho. Acrescente aos requisitos os defeitos que mais voltaram nas revisões, só os que a tarefa toca: **foco** depois de salvar, cancelar, excluir, desfazer e fechar menu; **erro** junto do campo e anunciado; **largura de 375 px** sem rolagem lateral nem aviso cobrindo botão; **resposta antiga** de busca descartada; **classe CSS** reaproveitada só se o papel for o mesmo.
 
 ## 1. Prompt de Execução
 

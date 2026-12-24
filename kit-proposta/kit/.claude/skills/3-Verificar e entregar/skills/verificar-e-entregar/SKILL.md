@@ -82,6 +82,8 @@ Se você é um subagente em um protocolo multiagente, não edite esses arquivos:
 
 ## Passo 3 — Entregar
 
+Se houver `PLAN.md`, preencha antes o §6 Entregas: o que foi entregue, onde está, como usar ou rodar, o que foi verificado e o que não foi.
+
 A entrega começa pelo resultado, não pelo relato do esforço. Monte a resposta final nesta ordem:
 
 1. **O resultado**: o arquivo ou a resposta, com uma linha de contexto.

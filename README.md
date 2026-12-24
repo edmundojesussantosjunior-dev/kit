@@ -62,6 +62,8 @@ Mantém a base da 1.0 e acrescenta:
 
 **Do pedido à imposição.** Sem hook, rodar os checadores depende de o agente lembrar. Com `python tools/instalar_hook.py`, rodado uma vez no projeto, o git passa a barrar qualquer commit com `ERRO`, seja qual for o agente. O instalador não substitui um hook que já exista. Pular o hook com `git commit --no-verify` é decisão do usuário.
 
+**No servidor.** O hook roda só na máquina de quem o instalou e pode ser pulado com `--no-verify`. `templates/ci-github.yml`, copiado para `.github/workflows/kit.yml`, roda os mesmos checadores e os testes em todo PR e push no GitHub Actions.
+
 ## Quando não usar o kit
 
 - Pergunta avulsa, script de uso único ou experimento que vai para o lixo: o kit custa mais do que ajuda.
@@ -70,7 +72,7 @@ Mantém a base da 1.0 e acrescenta:
 
 ## Sobre as skills
 
-Cada skill fica em `.claude/skills/<n>-<nome>/`. O conteúdo canônico é o `SKILL.md`; o `.claude-plugin/plugin.json` ao lado é só o manifesto para instalar a skill como plugin no Claude Code.
+Cada skill fica em `.claude/skills/<n>-<nome>/`. O conteúdo canônico é o `SKILL.md`; o `.claude-plugin/plugin.json` ao lado é só o manifesto para instalar a skill como plugin no Claude Code. Para outras ferramentas, `python tools/instalar_skills.py` copia cada skill para `.agents/skills/<nome>/` (lida por Codex, Gemini CLI, opencode e Cursor) e `.claude/skills/<nome>/`; `--para cursor|gemini|opencode|todos` escolhe outras pastas. A fonte continua sendo `.claude/skills/<n>-<nome>/`: as cópias se regeneram e `--conferir` acusa cópia velha. A skill de design tem um núcleo (`SKILL.md`) e telas e componentes específicos em `references/`, lidos só quando a tela pede.
 
 ## Como usar (2.0)
 

@@ -142,4 +142,6 @@ Pedido: "analise este CSV de vendas e diga quais produtos estão caindo".
 
 ## Depois do plano
 
+Em projeto novo com o kit: crie os arquivos de controle com `python tools/iniciar_projeto.py --nome "<nome>" --pedido "<pedido>"` (nunca sobrescreve); ofereça na mesma mensagem das perguntas no máximo dois ou três limites com número para a régua e, havendo git, o hook (`python tools/instalar_hook.py`, só com o sim do usuário); escolha o modo (`MULTIAGENTE` só com pedido do usuário e delegação real; senão `SIMPLES`, dito em uma linha) e registre-o no `STATE.md`.
+
 Diga ao usuário, em uma frase, o que vai fazer, e comece pela primeira etapa, sem esperar aprovação quando o pedido é claro. A execução segue `/executar-tarefa`; a checagem final e a resposta seguem `/verificar-e-entregar`.

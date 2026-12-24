@@ -55,7 +55,7 @@ Uma permissão negada não se contorna, nem repassando a ação a outro agente, 
 
 Antes de mudar uma regra de propósito (comportamento, layout, texto), procure os testes e documentos que afirmam a regra antiga e atualize-os junto. Teste que falhou só é ajustado depois de você confirmar que ele cobra a regra antiga, e não que achou um defeito.
 
-Diante de um erro, o caminho mais barato costuma ser baixar a régua: pular o teste, tirar a asserção, silenciar o verificador, engolir a exceção, mudar o limite. Nenhum deles é correção. Se o projeto tiver `tools/checar_mudancas.py`, rode-o antes de marcar uma etapa de código como `FEITA` e corrija a causa de cada `ERRO`. Se a exceção for mesmo necessária, quem autoriza é o usuário, e ela fica registrada em `CONSTRAINTS.md`.
+Diante de um erro, o caminho mais barato costuma ser baixar a régua: pular o teste, tirar a asserção, silenciar o verificador, engolir a exceção, mudar o limite. Nenhum deles é correção. Se o projeto tiver `tools/checar_mudancas.py`, rode-o antes de marcar uma etapa de código como `FEITA` (com `--base <commit do início>` se já houve commits na tarefa) e corrija a causa de cada `ERRO`, nunca a régua. `AVISO` vai para a entrega; "NÃO PÔDE RODAR" (sem git, por exemplo) não é aprovação: confira o diff à mão e registre a limitação. Os comandos de "Limites com número" e "Medido hoje" rodam no momento que cada linha indica; o checador não os executa. Se a exceção for mesmo necessária, quem autoriza é o usuário, e ela fica registrada em `CONSTRAINTS.md`.
 
 Antes de delegar, guarde uma cópia dos arquivos que o subagente pode tocar. Quando o relatório voltar, compare o diff com essa cópia: só os arquivos permitidos mudaram, e a mudança bate com o que o relatório diz.
 
