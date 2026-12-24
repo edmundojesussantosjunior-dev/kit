@@ -4,25 +4,25 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 16:18
-- **Sessão:** S01
+- **Atualizado em:** 2026-12-24 16:36
+- **Sessão:** S02
 - **Modo:** SIMPLES
-- **Estado:** CONCLUÍDO
+- **Estado:** AGUARDANDO_USUÁRIO
 
 ## Objetivo
 
-Cobrir login/banner, tabela de dados e erros na skill `padrao-design-sistemas` e ligar a skill ao ciclo do kit (planejar, verificar, evoluir).
+Deixar o kit mais leve e autoconferido: modo leve, checagem de caminhos citados e orçamento de tamanho.
 
 ## Onde parei
 
-- **Etapa ou fase atual:** todas as etapas de PLAN.md §4 verificadas; fechamento feito
+- **Etapa ou fase atual:** C19–C21 verificados
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** C1–C18 ATENDIDO (PLAN.md §2): kit sem partes soltas; formulário longo e calendário do Kan cobertos
+- **Última coisa concluída *e verificada*:** teste_checar_estado 12/12 e checar_estado OK
 
 ## Próxima ação
 
-Nenhuma pendente no kit. Próximo uso: copiar o kit-proposta para um projeto novo e seguir a rotina de início.
+Com o aval do usuário: commit das mudanças (inclui a mudança do `validacao-tema.html` para `Exemplo/`) e push do main.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,7 +32,8 @@ Nenhuma pendente no kit. Próximo uso: copiar o kit-proposta para um projeto nov
 
 ## Aguardando o usuário
 
-- Push do main?
+- Commit e push do main?
+- Levar as mudanças ao kit de origem `C:\Prompts`?
 
 ## Bloqueios e riscos ativos
 
@@ -40,13 +41,12 @@ Nada.
 
 ## Não confiar sem checar
 
-- Tudo commitado no main local; sem push.
+- Sem commit: AGENTS.md, tools/checar_estado.py, tools/teste_checar_estado.py, PLAN.md, STATE.md e a mudança de `validacao-tema.html` para `Exemplo/`.
 - Painel, notificações, 500/403 e extras da tabela seguem derivados (sem modelo no Kan).
-- A fonte Plus Jakarta Sans não carregou na prévia sem rede.
 
 ## Arquivos do projeto
 
 - `PLAN.md` — objetivo, critérios, decisões, etapas e diário
 - `CONSTRAINTS.md` — régua de qualidade: piso, limites e exceções
 - `.claude/skills/6-Padrao de design/skills/padrao-design-sistemas/SKILL.md` — a skill de padrão
-- `.claude/skills/6-Padrao de design/skills/padrao-design-sistemas/validacao-tema.html` — tela de validação
+- `.claude/skills/6-Padrao de design/skills/padrao-design-sistemas/Exemplo/validacao-tema.html` — tela de validação

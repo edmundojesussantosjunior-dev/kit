@@ -35,6 +35,9 @@
 | C16 | Nenhuma parte do kit solta: a skill de padrão fica em `.claude/skills/` com plugin.json e é citada no CLAUDE.md, no protocolo (revisão de tela), no pedido de delegação e em executar-tarefa | leitura + grep | ATENDIDO | grep de referências; teste_checar_estado OK |
 | C17 | Formulário de página inteira com regra e exemplo (seções, largura, rodapé fixo, erros, alterações não salvas) | leitura + navegador | ATENDIDO | SKILL.md §7 e §15 "coberta (derivada)"; tela claro/escuro, 686 px sem rolagem lateral |
 | C18 | Calendário do Kan coberto: alternador de visão e grade do mês (cabeçalho, dias, hoje, itens, +N, celular) | leitura + navegador | ATENDIDO | SKILL.md §7 e §15 "coberta (Kan)"; tela claro/escuro, navegação de mês; 375 px sem rolagem lateral |
+| C19 | Pedido só de leitura ou pergunta segue um modo leve, sem a rotina completa | leitura do AGENTS.md | ATENDIDO | AGENTS.md "Modo leve" em Contexto barato; título do Início ajustado |
+| C20 | O checador acusa arquivo citado em "Arquivos do projeto" que não existe | teste_checar_estado | ATENDIDO | 2 testes novos; no próprio projeto acusou o `validacao-tema.html` movido |
+| C21 | Arquivos do kit têm teto de tamanho conferido pelo checador | teste_checar_estado | ATENDIDO | ORCAMENTO em checar_estado.py (AGENTS 24k, protocolo 35k, delegação 22k, SKILL 15k, padrão 50k); 2 testes; 12/12 OK |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -158,3 +161,9 @@
 - **Feito:** abaixo de 1024 px o calendário da tela de validação agora tem dia selecionável (clique, Enter ou Espaço), um ponto por item e o painel da lista do dia (data por extenso, "Adicionar", itens ou "Nenhum item nesta data"). Achado no caminho: o quadro da visão de listas aparecia junto com o calendário porque `display:flex` vencia o atributo `hidden` — corrigido com `[hidden]{display:none!important}`.
 - **Verificado:** navegador claro/escuro em 686 px; seleção de dia com e sem itens; 375 px sem rolagem lateral; em 1280 px o painel some e os itens voltam para dentro do dia.
 - **Aprendizado levado ao kit:** padrao-design-sistemas: a linha de CSS à mão passou a citar `hidden` vencido por `display` e `sr-only` escapando de área rolável (as duas causas desta rodada); depurar-falha e proteger-sistema: nada novo.
+
+### 2026-12-24 — S02 (modo leve, caminhos citados, orçamento)
+- **Feito:** a pedido do usuário, as três mudanças de maior retorno da avaliação do kit: modo leve para pedidos só de leitura (AGENTS.md); checador acusa arquivo citado em "Arquivos do projeto" que não existe; orçamento de tamanho dos arquivos do kit conferido pelo checador.
+- **Verificado:** C19, C20, C21; teste_checar_estado 12/12; checar_estado OK.
+- **Decidido:** tetos com folga sobre o tamanho de hoje; subir o teto é decisão do usuário.
+- **Ficou para a próxima:** levar ao kit de origem `C:\Prompts`; commit e push aguardam o usuário.

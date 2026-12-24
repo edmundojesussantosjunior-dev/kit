@@ -401,6 +401,44 @@ if git("rev-parse", "--is-inside-work-tree") == 0:
         elif git("ls-files", "--error-unmatch", nome) != 0:
             aviso(nome, "ainda não está no git. Inclua-o no próximo commit, junto com o trabalho que ele descreve.")
 
+# ----------------------------------------------------------------- caminhos citados no STATE
+# Todo arquivo listado em "Arquivos do projeto" precisa existir: arquivo movido ou apagado
+# deixa a próxima sessão procurando o que não está lá.
+for linha in sec_state.get("Arquivos do projeto", "").splitlines():
+    if "a criar" in linha.lower():
+        continue
+    for cam in re.findall(r"`([^`<>]+\.[A-Za-z0-9]{1,5})`", linha):
+        if cam == "IMPROVEMENT_LEDGER.md" and "MULTI" not in modo:
+            continue
+        if not os.path.exists(os.path.join(RAIZ, cam)):
+            erro("STATE.md", f"'Arquivos do projeto' cita `{cam}`, que não existe. Corrija o caminho, "
+                             "tire a linha ou escreva 'a criar' nela.")
+
+# ----------------------------------------------------------------- orçamento do kit
+# O kit cresce a cada fechamento; sem teto, o custo de toda sessão só aumenta.
+# Passou do teto: para entrar uma regra, junte duas ou tire a menos útil. Subir o teto é decisão do usuário.
+ORCAMENTO = {  # caracteres
+    "AGENTS.md": 24000,
+    "MULTIAGENT_IMPROVEMENT_PROTOCOL.md": 35000,
+    "templates/delegation-prompts.md": 22000,
+}
+for nome, teto in ORCAMENTO.items():
+    p = os.path.join(RAIZ, nome)
+    if os.path.exists(p):
+        n = len(open(p, encoding="utf-8").read())
+        if n > teto:
+            erro(nome, f"tem {n} caracteres; o orçamento é {teto}. Junte ou tire regras antes de acrescentar.")
+skills = os.path.join(RAIZ, ".claude", "skills")
+if os.path.isdir(skills):
+    for base, _, arqs in os.walk(skills):
+        if "SKILL.md" in arqs:
+            p = os.path.join(base, "SKILL.md")
+            teto = 50000 if "padrao-design" in base else 15000
+            n = len(open(p, encoding="utf-8").read())
+            if n > teto:
+                erro(os.path.relpath(p, RAIZ), f"tem {n} caracteres; o orçamento é {teto}. "
+                                               "Junte ou tire regras antes de acrescentar.")
+
 # ----------------------------------------------------------------- saída
 for linha in erros + avisos:
     print(linha)

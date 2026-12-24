@@ -149,6 +149,27 @@ class Testes(unittest.TestCase):
         self.assertEqual(cod, 0, saida)
         self.assertIn("ainda não está no git", saida)
 
+    def test_arquivo_citado_que_nao_existe(self):
+        self.acusa("`sumiu.html`, que não existe",
+                   state=STATE.replace("## Arquivos do projeto\n\nnada", "## Arquivos do projeto\n\n- `sumiu.html` — tela"))
+
+    def test_arquivo_citado_que_existe_ou_a_criar_passa(self):
+        s = STATE.replace("## Arquivos do projeto\n\nnada",
+                          "## Arquivos do projeto\n\n- `PLAN.md` — plano\n- `novo.py` — a criar\n- <entregáveis>")
+        cod, saida = self.rodar(state=s)
+        self.assertEqual(cod, 0, saida)
+
+    def test_agents_acima_do_orcamento(self):
+        with open(os.path.join(self.dir, "AGENTS.md"), "w", encoding="utf-8") as f:
+            f.write("x" * 24001)
+        self.acusa("o orçamento é 24000")
+
+    def test_agents_dentro_do_orcamento_passa(self):
+        with open(os.path.join(self.dir, "AGENTS.md"), "w", encoding="utf-8") as f:
+            f.write("x" * 24000)
+        cod, saida = self.rodar()
+        self.assertEqual(cod, 0, saida)
+
 
 if __name__ == "__main__":
     unittest.main()

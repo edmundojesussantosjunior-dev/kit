@@ -24,7 +24,9 @@ Estas regras valem para qualquer harness (Claude Code, Codex, opencode, Cursor e
 
 Um pedido como "busque o contexto do projeto" ou "veja onde paramos" segue a **mesma rotina de início abaixo**. Não leia o projeto inteiro. Comece por `python tools/checar_estado.py --resumo`: em poucas linhas, ele dá a sessão anterior, o estado, a próxima ação, os findings abertos, as atribuições sem relatório e as perguntas pendentes. Depois leia só as seções de que precisar (um bloco de finding, a §2 do `PLAN.md`). Não leia o Ledger inteiro, o protocolo inteiro nem as skills, a menos que a tarefa exija.
 
-## Início de toda sessão (obrigatório, antes de qualquer outra ação)
+**Modo leve.** Pedido que só pergunta, explica ou lê (nenhum arquivo será editado e nada será executado além de leitura) não passa pela rotina completa: rode o `--resumo`, leia o necessário e responda, sem checkpoint, sem nova sessão no Diário e sem mexer nos arquivos de controle. A rotina de início inteira (passos 1 a 8) começa na primeira edição ou comando que muda algo.
+
+## Início de toda sessão (obrigatório antes de qualquer mudança; veja o modo leve acima)
 
 1. Pegue a data e a hora reais com o shell disponível (`Get-Date` no PowerShell, `date` no bash). Nunca estime datas. Esta sessão é a `S<NN>` seguinte à que está em `STATE.md`.
 2. Rode `python tools/checar_estado.py --resumo` (ou `py`/`python3`). Sem Python, leia `STATE.md` inteiro.
@@ -90,7 +92,7 @@ O teste é: **uma sessão nova, só com `STATE.md`, sabe qual é a próxima aç�
 3. Se houver mudanças sem commit, liste-as em `STATE.md` → "Não confiar sem checar". Faça commit só se o usuário tiver pedido, e então inclua os arquivos de controle (veja "Regra de ouro").
 4. **No fechamento da sessão, evolua o kit** (numa pausa, pule este passo). Só entra o que vale para qualquer projeto; o que é deste projeto fica no `PLAN.md`.
    - Escolha os aprendizados que mudariam a próxima sessão, com evidência do que aconteceu. Se não houver, diga isso e siga.
-   - Escreva-os **primeiro no kit deste projeto** (`AGENTS.md`, `MULTIAGENT_IMPROVEMENT_PROTOCOL.md`, `templates/`, as skills em `.claude/skills/` e o checador em `tools/`): edições pontuais, sem citar projeto, dado pessoal, caminho absoluto nem nome ou preferência de modelo: descreva o que a função exige, não quem a ocupa. Melhore uma regra existente antes de criar outra.
+   - Escreva-os **primeiro no kit deste projeto** (`AGENTS.md`, `MULTIAGENT_IMPROVEMENT_PROTOCOL.md`, `templates/`, as skills em `.claude/skills/` e o checador em `tools/`): edições pontuais, sem citar projeto, dado pessoal, caminho absoluto nem nome ou preferência de modelo: descreva o que a função exige, não quem a ocupa. Melhore uma regra existente antes de criar outra. Os arquivos do kit têm orçamento de tamanho, conferido por `checar_estado.py`: acima do teto, junte ou tire regras; subir o teto é decisão do usuário.
    - Depois leve-os **ao kit de origem**, a pasta de onde este kit foi copiado (registrada em `PLAN.md` §3; se não estiver, pergunte uma vez e registre). Compare os arquivos antes: se a origem tiver mudanças que este projeto não tem, junte as duas, nunca sobrescreva.
    - As skills recebem também a **forma de raciocinar** que funcionou (desconfiar do relatório, olhar a evidência, separar erro do teste de erro da entrega), não só regras. O checador recebe toda regra nova que dá para conferir no arquivo (um estado novo numa tabela, um campo obrigatório); teste-o neste projeto antes de levá-lo à origem.
    - **`depurar-falha` e `proteger-sistema` são conferidas em todo encerramento.** Pergunte: que causa foi provada ou que brecha apareceu nesta sessão, e a skill teria levado até ela mais rápido? Se não teria, melhore a skill:
