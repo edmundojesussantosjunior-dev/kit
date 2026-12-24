@@ -1,0 +1,45 @@
+# CI deste repositório: kit-proposta/kit/templates/ci-github.yml com PROJETO e o caminho de tools/ ajustados.
+# A versão 1.0, na raiz, está congelada e não é conferida aqui.
+name: kit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checadores:
+    runs-on: ubuntu-latest
+    env:
+      PROJETO: kit-proposta
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0          # checar_mudancas compara com a base do PR
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Coerência de STATE, PLAN e Ledger
+        working-directory: ${{ env.PROJETO }}
+        run: |
+          if [ -f STATE.md ]; then python kit/tools/checar_estado.py; else echo "sem STATE.md: pulado"; fi
+      - name: Régua de qualidade (nada afrouxado)
+        working-directory: ${{ env.PROJETO }}
+        env:                      # por variável, nunca direto no script: nome de branch é texto de fora
+          BASE_PR: ${{ github.base_ref }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          if [ -n "$BASE_PR" ]; then
+            BASE="origin/$BASE_PR"
+          else
+            BASE="$ANTES"
+            git cat-file -e "$BASE" 2>/dev/null || BASE="HEAD~1"
+          fi
+          python kit/tools/checar_mudancas.py --base "$BASE"
+      - name: Testes dos checadores
+        working-directory: ${{ env.PROJETO }}
+        run: |
+          for t in kit/tools/teste_*.py; do python "$t"; done   # bash -e: o primeiro que falhar barra o job

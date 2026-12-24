@@ -4,10 +4,10 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 18:07
+- **Atualizado em:** 2026-12-24 18:19
 - **Sessão:** S02
 - **Modo:** SIMPLES
-- **Estado:** CONCLUÍDO
+- **Estado:** EXECUTANDO
 
 ## Objetivo
 
@@ -22,7 +22,7 @@ Quarta revisão: kit mais leve (AGENTS e skill de design), CI de exemplo, instal
 
 ## Próxima ação
 
-Nenhuma pendente no kit. Próximo uso: copiar `kit/` para um projeto novo e rodar `python tools/iniciar_projeto.py`; nele, medir o efeito real do kit.
+Ver o CI (`.github/workflows/kit.yml`, na raiz do repositório) rodar no GitHub Actions; corrigir o que ele acusar; com ele verde, criar a tag `v2.4`.
 
 ## Em andamento (pode estar incompleto)
 
@@ -41,7 +41,7 @@ Nada.
 ## Não confiar sem checar
 
 - Quarta revisão commitada e enviada ao GitHub (origin/main). Hook de pre-commit instalado na oficina.
-- `kit/templates/ci-github.yml` só foi simulado localmente; nunca rodou no GitHub Actions.
+- CI ligado neste repositório, resultado no GitHub Actions ainda não visto.
 - Teto do AGENTS.md subiu para 24 mil (D11).
 
 ## Arquivos do projeto
