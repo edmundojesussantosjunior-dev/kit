@@ -14,7 +14,7 @@
 | P2 | Nenhum comentário novo que silencie verificador (`@ts-ignore`, `eslint-disable`, `# noqa`…) | checador |
 | P3 | Nenhum trecho inacabado (`TODO:`, "not implemented", `catch` vazio) | checador |
 | P4 | Nenhuma regra ou limite deste arquivo afrouxado | checador |
-| P5 | Nenhum segredo no código (senha, token, chave) | revisor |
+| P5 | Nenhum segredo no código (senha, token, chave) | checador, nos formatos conhecidos; revisor, no resto |
 
 ## Limites com número
 

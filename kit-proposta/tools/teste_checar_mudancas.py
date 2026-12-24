@@ -311,6 +311,33 @@ class Execucao(Base):
         shutil.copy2(os.path.abspath(__file__), os.path.join(self.dir, "tools"))
         self.limpo()
 
+    # Os segredos falsos são montados em partes para este arquivo não ser confundido com um vazamento.
+    def test_segredo_com_formato_conhecido(self):
+        self.commit()
+        falsos = {"a.mjs": "sk-" + "x1" * 16, "b.py": "AKIA" + "ABCDEFGH12345678", "c.json": "ghp_" + "a1" * 18,
+                  "d.md": "-----BEGIN RSA " + "PRIVATE KEY-----", ".env": "xoxb-" + "123456789012-abcdefabcdef",
+                  "e.yml": "eyJ" + "hbGciOiJIUzI1NiJ9.eyJ" + "zdWIiOiIxMjM0NTY3ODkwIn0." + "s" * 43}
+        for nome, falso in falsos.items():
+            self.gravar(nome, f'x\nchave = "{falso}"\n')
+        cod, saida = self.rodar()
+        self.assertEqual(cod, 1, saida)
+        for nome, falso in falsos.items():
+            self.assertIn(f"ERRO [segredo-no-codigo] {nome}:2", saida)
+            self.assertNotIn(falso, saida)
+
+    def test_segredo_em_arquivo_que_ja_existia(self):
+        self.gravar("config.json", "{}\n")
+        self.commit()
+        self.gravar("config.json", '{"chave": "' + "sk-" + "x1" * 16 + '"}\n')
+        self.acusa("segredo-no-codigo", "config.json:1")
+
+    def test_o_que_so_parece_segredo_passa(self):
+        self.commit()
+        self.gravar("src/a.mjs", "const chave = process.env.CHAVE_API;\nconst classe = 'task-list-item-with-a-long-name-here';\n"
+                                 "const id = 'risk-assessment-for-the-new-project';\nconst senha = form.senha.value;\n")
+        self.gravar("docs/uso.md", "Use `sk-...` ou `ghp_<sua chave>` no arquivo `.env`.\n")
+        self.limpo()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Acusa mudanças que baixam a régua de qualidade: teste pulado, verificador silenciado, limite afrouxado.
+"""Acusa mudanças que baixam a régua de qualidade: teste pulado, verificador silenciado, limite afrouxado, segredo.
 
 Uso (de qualquer pasta do projeto):
     python tools/checar_mudancas.py                # o que mudou desde o último commit
@@ -37,6 +37,7 @@ NAO_CODIGO = {".md", ".txt", ".rst", ".json", ".csv", ".lock", ".log"}
 O_QUE_FAZER = {
     "verificador-silenciado": "corrija a causa e tire o comentário que silencia o verificador",
     "trabalho-inacabado": "termine o trecho ou trate o erro",
+    "segredo-no-codigo": "tire o segredo do arquivo e troque-o no serviço que o emitiu: apagar a linha não basta",
     "teste-pulado": "reative o teste (um 'only' também pula os outros)",
     "teste-apagado": "restaure o arquivo; se ele só mudou de lugar, diga isso no relatório",
     "assercao-removida": "o arquivo tem menos asserções que antes; reponha a verificação",
@@ -56,6 +57,11 @@ INACABADO = re.compile(
 PULADO = re.compile(
     r"\b(it|test|describe|context|suite)\.(skip|todo|only)\b|\bx(it|test|describe)\(|"
     r"@pytest\.mark\.(skip|xfail)|\bpytest\.skip\(|@unittest\.skip|\.skipTest\(|\bt\.Skip\(|@Disabled\b|@Ignore\b")
+# Só formatos inconfundíveis, em qualquer arquivo. Senha escrita à mão não tem formato: essa é do revisor.
+SEGREDO = re.compile(
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36}|\bgithub_pat_\w{40}|"
+    r"(?<![\w-])sk-(?=[\w-]*\d)[\w-]{24}|\bxox[abprs]-[\w-]{16}|\bAIza[\w-]{35}|"
+    r"\beyJ[\w-]{12,}\.eyJ[\w-]{12,}\.[\w-]{20}")
 ASSERCAO = re.compile(r"\b(expect|assert\w*|should)\b", re.I)
 ARQUIVO_TESTE = re.compile(r"(^|/)(tests?|testes|__tests__)/|\.(test|spec)\.|_test\.|(^|/)teste?_")
 LIMITE = re.compile(r"^(>=|<=)\s*(\d+(?:[.,]\d+)?)(.*)$")
@@ -160,6 +166,8 @@ def excecao_valida(celulas):
 def achados_no_codigo(novas, removidas, apagados):
     anterior = None
     for l in novas:
+        if l.arquivo not in IGNORADOS and SEGREDO.search(l.texto):
+            yield Achado("segredo-no-codigo", l.arquivo, f":{l.numero}")
         if e_codigo(l.arquivo):
             onde = f":{l.numero}"
             if SILENCIADORES.search(l.texto):
@@ -193,7 +201,7 @@ def main():
         "diff", "--relative", "--unified=0", "-M", "--no-color", "--no-ext-diff", "--no-textconv",
         "--src-prefix=a/", "--dst-prefix=b/", base, "--"))
     for nome in filter(None, git("ls-files", "-z", "--others", "--exclude-standard").split("\0")):
-        texto = ler_arquivo(nome) if e_codigo(nome) else None
+        texto = ler_arquivo(nome)
         novas += [Linha(nome, i, t) for i, t in enumerate((texto or "").split("\n"), 1)]
 
     achados = list(achados_no_codigo(novas, removidas, apagados))

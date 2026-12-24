@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** <saída real de Get-Date / date>
+- **Atualizado em:** <AAAA-MM-DD HH:MM, do relógio: Get-Date -Format "yyyy-MM-dd HH:mm" ou date "+%Y-%m-%d %H:%M">
 - **Sessão:** S<NN> <!-- incremente a cada sessão nova: S01, S02… -->
 - **Modo:** SIMPLES | MULTIAGENTE
 - **Estado:** NÃO_INICIADO | PLANEJANDO | EXECUTANDO | VERIFICANDO | AGUARDANDO_USUÁRIO | BLOQUEADO | PAUSADO | CONCLUÍDO <!-- PAUSADO = sessão encerrada no meio; a próxima retoma pela "Próxima ação" -->

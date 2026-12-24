@@ -15,6 +15,7 @@ Corrija e rode de novo até sair "OK". Quando sai OK, uma cópia dos três arqui
 Só usa a biblioteca padrão (Python 3.8+).
 Saída: código 0 = OK, 1 = há erros, 2 = arquivo essencial ausente.
 """
+import datetime
 import os
 import re
 import shutil
@@ -124,8 +125,15 @@ if not re.fullmatch(r"S\d{2,}", sessao):
 if estado not in ESTADOS_STATE:
     erro("STATE.md", f"campo 'Estado' deve ter UM valor de {sorted(ESTADOS_STATE)}; está '{estado}'. "
                      "Nuances vão em 'Onde parei'.")
-if not campo(state, "Atualizado em"):
-    erro("STATE.md", "falta o campo 'Atualizado em' com a data real.")
+try:
+    atualizado = datetime.date.fromisoformat((campo(state, "Atualizado em") or "")[:10])
+    # Um dia de folga: a máquina que gravou pode estar em outro fuso.
+    data_ok = atualizado <= datetime.date.today() + datetime.timedelta(days=1)
+except ValueError:
+    data_ok = False
+if not data_ok:
+    erro("STATE.md", "'Atualizado em' deve ser a data e a hora reais, no formato AAAA-MM-DD HH:MM, e não pode estar "
+                     "no futuro. Pegue do relógio: Get-Date -Format \"yyyy-MM-dd HH:mm\" ou date \"+%Y-%m-%d %H:%M\".")
 
 sec_state = secoes(state, 2)
 for s in SECOES_STATE:
@@ -167,6 +175,10 @@ else:
 
     # --- findings (blocos ####)
     findings = {}
+    cabecalhos = re.findall(r"^#### (IMP-\d+)", ledger, re.M)
+    for fid in sorted({c for c in cabecalhos if cabecalhos.count(c) > 1}):
+        erro("IMPROVEMENT_LEDGER.md", f"{fid} aparece em {cabecalhos.count(fid)} blocos; um esconde o outro. "
+                                      "Junte os históricos num bloco só ou dê um ID novo ao segundo.")
     for titulo, corpo in secoes(ledger, 4).items():
         m = re.match(r"(IMP-\d+)", titulo)
         if not m:

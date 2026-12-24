@@ -80,7 +80,7 @@ O teste é: **uma sessão nova, só com `STATE.md`, sabe qual é a próxima aç�
 - **Os comandos de "Limites com número" e "Medido hoje"** rodam no momento indicado em cada linha. O checador não os executa.
 - **Afrouxar é decisão do usuário.** Com a autorização dele, registre a exceção em `CONSTRAINTS.md` e a decisão em `PLAN.md` §3.
 - `OK` quer dizer que nenhum atalho conhecido apareceu, não que o código está certo. A revisão continua necessária.
-- Se mudar `tools/checar_mudancas.py` na evolução do kit, rode `python tools/teste_checar_mudancas.py`.
+- Se mudar um checador na evolução do kit, comece por um caso ruim que hoje passa e um caso bom que precisa continuar passando, em `tools/teste_checar_mudancas.py` ou `tools/teste_checar_estado.py`, e rode os dois.
 
 ## Fim da sessão (ou pausa)
 
