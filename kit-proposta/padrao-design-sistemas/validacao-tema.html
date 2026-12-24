@@ -181,6 +181,18 @@ html.dark ::-webkit-scrollbar-thumb{background:#27282b}
   .hide-sm{display:none}
 }
 
+/* §9 upload */
+.drop{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:8px;border:1px dashed var(--input);background:var(--surface);padding:32px 24px;text-align:center;font-size:.8rem;transition:background-color .15s,border-color .15s}
+.drop svg.big{width:24px;height:24px;color:var(--t3)}
+.drop.over{border-color:var(--l800);background:var(--l100)}
+html.dark .drop.over{border-color:#7c8088;background:#141416}
+.drop u{font-weight:600}.drop .help{font-size:.75rem;color:var(--t2)}
+.files{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.file{display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:.8rem}
+.file .fn{min-width:0;flex:1}.file .fn b{display:block;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .fs{font-size:.75rem;color:var(--t2)}
+.prog{width:96px;height:4px;border-radius:9999px;background:var(--l300);overflow:hidden}.prog i{display:block;height:100%;background:var(--l1000)}
+html.dark .prog{background:#202123}html.dark .prog i{background:#f7f8f8}
 /* §7 painel */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
 .kpi,.chartc{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:16px}
@@ -271,6 +283,8 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
   <symbol id="i-logout" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></symbol>
   <symbol id="i-tup" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"/></symbol>
   <symbol id="i-tdown" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6 9 12.75l4.286-4.286a11.948 11.948 0 0 1 4.306 6.43l.776 2.898m0 0 3.182-5.511m-3.182 5.51-5.511-3.181"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></symbol>
   <symbol id="i-err" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/></symbol>
@@ -396,6 +410,16 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
         </div>
       </section>
 
+      <section class="sect"><h2>Upload de arquivo</h2>
+        <button type="button" class="drop" id="drop" onclick="fin.click()"><svg class="big" aria-hidden="true"><use href="#i-upload"/></svg><span>Arraste arquivos ou <u>escolha no computador</u></span><span class="help">PDF, PNG ou JPG até 10 MB</span></button>
+        <input type="file" id="fin" class="sr-only" multiple accept=".pdf,.png,.jpg,.jpeg" tabindex="-1" aria-hidden="true">
+        <div class="files" id="files">
+          <div class="file"><svg aria-hidden="true" style="color:var(--t2)"><use href="#i-doc"/></svg><div class="fn"><b>contrato-assinado-versao-final-revisada.pdf</b><span class="fs">2,4 MB</span></div><div class="prog" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Enviando"><i style="width:60%"></i></div><span class="xs" style="font-variant-numeric:tabular-nums">60%</span><button class="ib" style="padding:2px"><svg aria-hidden="true" style="width:14px;height:14px"><use href="#i-x"/></svg><span class="sr-only">Cancelar envio</span></button></div>
+          <div class="file"><svg aria-hidden="true" style="color:var(--t2)"><use href="#i-doc"/></svg><div class="fn"><b>logo.png</b><span class="fs">184 KB</span></div><svg class="c-ok" aria-hidden="true"><use href="#i-ok"/></svg><span class="sr-only">Enviado</span><button class="ib" style="padding:2px"><svg aria-hidden="true" style="width:14px;height:14px"><use href="#i-x"/></svg><span class="sr-only">Remover</span></button></div>
+          <div class="file"><svg aria-hidden="true" style="color:var(--t2)"><use href="#i-doc"/></svg><div class="fn"><b>apresentacao.pptx</b><span class="em">Tipo não aceito. Envie PDF, PNG ou JPG.</span></div><button class="ib" style="padding:2px"><svg aria-hidden="true" style="width:14px;height:14px"><use href="#i-x"/></svg><span class="sr-only">Remover</span></button></div>
+        </div>
+      </section>
+
       <section class="sect"><h2>Alertas em linha (banner)</h2>
         <div style="display:flex;flex-direction:column;gap:8px">
           <div class="banner" role="status"><svg class="c-info" aria-hidden="true"><use href="#i-info"/></svg><div><div class="bt">Modo somente leitura</div><div class="bd">Você pode ver os quadros, mas não editar.</div></div></div>
@@ -487,6 +511,14 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
 </div>
 
 <script>
+(function(){const d=drop,MAX=10*1024*1024,OK=/\.(pdf|png|jpe?g)$/i;
+ ['dragenter','dragover'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add('over')}));
+ ['dragleave','drop'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.remove('over')}));
+ function add(f){const el=document.createElement('div');el.className='file';const bad=!OK.test(f.name)?'Tipo não aceito. Envie PDF, PNG ou JPG.':f.size>MAX?'Maior que 10 MB.':'';
+  el.innerHTML='<svg aria-hidden="true" style="color:var(--t2)"><use href="#i-doc"/></svg><div class="fn"><b></b><span></span></div>'+(bad?'':'<svg class="c-ok" aria-hidden="true"><use href="#i-ok"/></svg>')+'<button class="ib" style="padding:2px"><svg aria-hidden="true" style="width:14px;height:14px"><use href="#i-x"/></svg><span class="sr-only">Remover</span></button>';
+  el.querySelector('b').textContent=f.name;const s=el.querySelector('.fn span');s.className=bad?'em':'fs';s.textContent=bad||Math.max(1,Math.round(f.size/1024))+' KB';
+  el.querySelector('button').onclick=()=>el.remove();files.prepend(el);}
+ d.addEventListener('drop',ev=>[...ev.dataTransfer.files].forEach(add));fin.addEventListener('change',()=>{[...fin.files].forEach(add);fin.value='';});})();
 const CD=[['Seg',112],['Ter',148],['Qua',131],['Qui',176],['Sex',159],['Sáb',64],['Dom',157]];
 function drawChart(){if(!chart.clientWidth)return;const W=chart.clientWidth,H=180,pl=28,pb=20,pt=16,max=200,bw=(W-pl)/CD.length,y=v=>pt+(H-pt-pb)*(1-v/max);
  let g='';[0,50,100,150,200].forEach(v=>g+=`<line class="grid" x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`);

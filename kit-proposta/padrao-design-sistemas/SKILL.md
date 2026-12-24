@@ -230,6 +230,16 @@ Ordem fixa, de cima para baixo:
 - Cor **só no ícone** 16 px: info `HiOutlineInformationCircle` `text-light-900`, sucesso `HiOutlineCheckCircle` `green-400`, aviso `HiOutlineExclamationTriangle` `amber-500`, erro `HiOutlineExclamationCircle` `red-400`. Superfície e texto continuam cinza.
 - Texto: título `text-sm font-medium` + descrição `text-xs text-light-900 dark:text-dark-900`; ação opcional à direita (botão `xs` secundário) e X 14 px se puder ser dispensado. Erro usa `role="alert"`; os demais `role="status"`.
 
+**Upload de arquivo** — *derivada: estado vazio + itens de lista*
+- Zona de soltar: `flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-light-600 bg-light-50 px-6 py-8 text-center` (escuro `border-dark-600 bg-dark-50`); ícone `HiOutlineArrowUpTray` 24 px `text-light-800`; texto `text-sm` "Arraste arquivos ou **escolha no computador**" (trecho em `font-semibold underline`); ajuda `text-xs text-light-900` com tipos e tamanho máximo ("PDF, PNG ou JPG até 10 MB").
+- Arrastando por cima: `border-light-800 bg-light-100` (escuro `border-dark-800 bg-dark-100`). A zona é um botão focável (Enter/Espaço abre o seletor); o `input type=file` fica `sr-only`.
+- Lista abaixo `mt-3 space-y-2`; item `flex items-center gap-3 rounded-md border border-light-300 px-3 py-2 text-sm` (escuro `border-dark-300`): `HiOutlineDocument` 16 px, nome com `truncate` + tamanho `text-xs text-light-900`, e à direita o estado:
+  - enviando: barra `h-1 w-24 rounded-full bg-light-300` com preenchimento `bg-light-1000` (escuro `bg-dark-300` / `bg-dark-1000`) + porcentagem `text-xs tabular-nums`, botão X para cancelar;
+  - concluído: `HiOutlineCheckCircle` 16 px `green-400` + X para remover;
+  - erro: mensagem `text-xs text-red-500` que diz o motivo ("Maior que 10 MB") + botão `xs` "Tentar de novo" quando fizer sentido.
+- Tipo e tamanho são conferidos antes de enviar e de novo no servidor (skill `proteger-sistema`); o nome do arquivo é mostrado como texto, nunca como HTML.
+- Em formulário ou modal, a mesma zona ocupa a largura do campo, com rótulo acima como qualquer campo.
+
 **Tooltip** — `rounded-md border border-light-600 bg-white px-2 py-1 text-sm shadow-lg`, seta da mesma cor da borda.
 
 **Badge** — `rounded-full px-2 py-1 text-[10px] font-medium ring-1 ring-inset ring-light-600 text-neutral-600 gap-x-1.5` (escuro `dark:text-dark-1000 dark:ring-dark-800`).
@@ -304,7 +314,7 @@ O objetivo é cobrir toda tela comum de sistema. Status: **coberta** (regras com
 | Alerta em linha / banner (aviso, erro, info) | coberta (derivada) | §9 Alerta em linha |
 | Erro 404 / 500 / sem permissão | coberta (derivada) | §7 Páginas de erro |
 | Painel inicial com indicadores (dashboard) | coberta (derivada) | §7 Painel inicial |
-| Upload de arquivo | a definir | |
+| Upload de arquivo | coberta (derivada) | §9 Upload de arquivo |
 | Assistente em etapas (wizard) | a definir | |
 | Lista de notificações | a definir | |
 
