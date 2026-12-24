@@ -247,3 +247,4 @@
 - **Ficou para a próxima:** medir o efeito real num projeto (trabalho à parte); instalar na conta do usuário as 3 skills que faltam; testar o CI com um PR aberto; commit aguarda o usuário.
 - **Métrica:** 38 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
 - **Depois:** o usuário pediu commit e push das três lições; sem tag nova.
+- **Versão:** o usuário pediu a `v2.5`, com as três lições; o README passou a apontar para ela. CI verde no `66040b7` (execução 51680200189).
