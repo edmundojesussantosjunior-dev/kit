@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 15:20
+- **Atualizado em:** 2026-12-24 15:46
 - **Sessão:** S01
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -18,11 +18,11 @@ Cobrir login/banner, tabela de dados e erros na skill `padrao-design-sistemas` e
 - **Etapa ou fase atual:** todas as etapas de PLAN.md §4 verificadas; fechamento feito
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** C1–C13 ATENDIDO (PLAN.md §2): regras derivadas confrontadas com o código do Kan; piso de 11 px
+- **Última coisa concluída *e verificada*:** C1–C15 ATENDIDO (PLAN.md §2): regras confrontadas com o código do Kan (telas, Button, Input); piso de 11 px; fechamento feito
 
 ## Próxima ação
 
-Pedir ao usuário o commit das mudanças de C12/C13; depois conferir Button e Input do Kan (`apps/web/src/components`).
+Perguntar ao usuário se leva o kit-proposta ao kit de origem `C:\Prompts` (D3); se não, completar a regra de "formulário de página inteira" (§15, parcial) na skill e na tela.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,7 +32,8 @@ Pedir ao usuário o commit das mudanças de C12/C13; depois conferir Button e In
 
 ## Aguardando o usuário
 
-Nada.
+- Levar o kit-proposta ao kit de origem `C:\Prompts`? (D3)
+- Push do main?
 
 ## Bloqueios e riscos ativos
 
@@ -40,7 +41,7 @@ Nada.
 
 ## Não confiar sem checar
 
-- Mudanças de C12/C13 (SKILL.md, validacao-tema.html, PLAN.md, STATE.md) sem commit; main sem push.
+- Tudo commitado no main local; sem push.
 - Painel, notificações, 500/403 e extras da tabela seguem derivados (sem modelo no Kan).
 - A fonte Plus Jakarta Sans não carregou na prévia sem rede.
 

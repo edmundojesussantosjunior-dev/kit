@@ -357,7 +357,8 @@ Máximo de 10 linhas; para entrar outra, junte duas ou tire a menos útil.
 - Em CSS à mão, seletor genérico vaza para o componente novo sem erro no console (`.sel` do select virou a linha da tabela; `svg{stroke}` dos ícones contornou o gráfico): prefixe estados (`is-sel`), isole o componente (`#chart svg *{stroke:none}`) e confira posição e captura.
 - Indicador: seta vermelha aponta para baixo e 0% leva traço, não seta; métrica em que subir é ruim gera seta verde para cima com sentido de alerta — troque a métrica pelo seu oposto.
 - Gráfico de painel: valide a cor contra as duas superfícies antes de usar e mantenha cor só na marca e no ícone de variação; o número fica na cor de texto.
-- Derivar sem ler o código da referência erra o detalhe: ao conferir com o Kan, 404 era à esquerda e sem ícone, erro de login ficava abaixo do campo e a tabela não tinha caixa. Marque "derivada" e confronte com o código-fonte assim que puder.
+- Derivar sem ler o código da referência erra o detalhe: ao conferir com o Kan, 404 era à esquerda e sem ícone, erro de login ficava abaixo do campo e a tabela não tinha caixa. Marque "derivada" e confronte com o código-fonte assim que puder; ao confrontar, procure também na tela de validação o que a própria skill proíbe (havia botão vermelho com a regra "não existe botão vermelho").
+- Quando o usuário decide diferente da referência (status com ponto de cor, código do erro como fundo), registre na regra "decisão do usuário, diferente do Kan" para a próxima conferência não desfazer a escolha.
 
 ## Fonte
 

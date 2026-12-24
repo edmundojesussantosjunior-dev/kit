@@ -30,6 +30,8 @@
 | C11 | Setas dos indicadores: queda com seta para baixo vermelha; 0% com traço, sem seta | navegador | ATENDIDO | pedido do usuário; tela e SKILL.md §7 Painel |
 | C12 | Regras "derivadas" de login, erros, tabela, banner, upload e wizard confrontadas com o código do Kan (GitHub kanbn/kan) | leitura + navegador | ATENDIDO | SKILL.md §7/§9/§15 marcam "conferida com o Kan"; tela claro/escuro, console limpo |
 | C13 | Nenhum texto funcional abaixo de 11 px | grep + hook | ATENDIDO | SKILL.md §2 piso; tela sem 10px/.75rem; hook de design caiu de 34 para 2 avisos (justificados) |
+| C14 | Status com ponto de cor e código do erro como fundo centralizado | navegador | ATENDIDO | pedido do usuário; SKILL.md §7/tabela; claro e escuro |
+| C15 | Button e Input conferidos com o código do Kan; tela sem botão vermelho | leitura + navegador | ATENDIDO | SKILL.md §8/§9 "conferido com o Kan"; `.dan` removido |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -60,6 +62,8 @@
 | 11 | F: setas dos indicadores | idem | C11 | 6 | não | VERIFICADA | sessão | C11 |
 | 12 | F: confronto com o código do Kan | idem | C12 | — | não | VERIFICADA | sessão | C12 |
 | 13 | F: piso de 11 px | idem | C13 | — | não | VERIFICADA | sessão | C13 |
+| 14 | F: status com cor e código do erro como fundo (pedido do usuário) | idem | C14 | — | não | VERIFICADA | sessão | C14 |
+| 15 | F: Button e Input confrontados com o Kan | idem | C15 | — | não | VERIFICADA | sessão | C15 |
 | 5 | Verificação final contra os critérios da §2 | — | Todos os C* em ATENDIDO | todas | não | VERIFICADA | sessão | C1–C5 ATENDIDO; checar_mudancas OK |
 
 ## 5. Riscos
@@ -124,3 +128,10 @@
 - **Verificado:** C12, C13 no navegador (claro e escuro), console limpo.
 - **Decidido:** a fonte de verdade é o código do Kan no GitHub, não o container (pedido do usuário).
 - **Ficou para a próxima:** conferir no Kan os componentes Button e Input e o painel inicial (sem modelo no Kan).
+
+### S01 (status, erros, Button/Input e fechamento) — 2026-12-24 15:46
+- **Feito:** status da tabela com ponto de cor e código do erro como fundo centralizado (pedidos do usuário, marcados como decisão diferente do Kan); Button e Input lidos no código do Kan e registrados na skill; botão vermelho removido da tela (contradizia a skill). Commits fe1690a e b46059e.
+- **Verificado:** navegador claro/escuro, console limpo; checar_estado e checar_mudancas OK.
+- **Decidido:** onde a skill vai além do Kan (erro com ring, desabilitado esmaecido, olho da senha no Tab), a regra diz "regra nossa".
+- **Aprendizado levado ao kit:** padrao-design-sistemas: duas linhas em "O que a prática mostrou" (procurar na tela o que a skill proíbe; registrar decisão do usuário diferente da referência). depurar-falha: nada novo (nenhuma falha de causa oculta). proteger-sistema: nada novo (a única brecha vista, olho da senha fora do Tab, é de acessibilidade e entrou na skill de padrão). Kit: nada novo além do que já entrou nesta sessão.
+- **Ficou para a próxima:** levar o kit-proposta ao kit de origem `C:\Prompts` (D3, aguarda o usuário); formulário de página inteira segue "parcial" no catálogo; painel, notificações, 500/403 e extras da tabela seguem derivados (sem modelo no Kan); push do main.
