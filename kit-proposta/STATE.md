@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 16:45
+- **Atualizado em:** 2026-12-24 16:52
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -32,7 +32,7 @@ Nenhuma pendente no kit. Próximo uso: copiar o kit-proposta para um projeto nov
 
 ## Aguardando o usuário
 
-- Levar as mudanças ao kit de origem `C:\Prompts`?
+Nada.
 
 ## Bloqueios e riscos ativos
 

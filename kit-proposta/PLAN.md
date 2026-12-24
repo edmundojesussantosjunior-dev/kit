@@ -167,3 +167,4 @@
 - **Verificado:** C19, C20, C21; teste_checar_estado 12/12; checar_estado OK.
 - **Decidido:** tetos com folga sobre o tamanho de hoje; subir o teto é decisão do usuário.
 - **Ficou para a próxima:** levar ao kit de origem `C:\Prompts`; commit e push aguardam o usuário.
+- **Versões (16:52):** a pedido do usuário, tags no GitHub: `v1.0` no commit a6f78bf (raiz de `C:\Prompts`, intocada desde então, congelada por D8) e `v2.0` no kit-proposta. Nada vai mais ao kit de origem.
