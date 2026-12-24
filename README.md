@@ -55,7 +55,7 @@ Mantém a base da 1.0 e acrescenta:
 
 | Checador | Garante | Não garante |
 |---|---|---|
-| `checar_estado.py` | `STATE`, `PLAN` e Ledger coerentes entre si (sessão, estado, datas reais, status dos findings, atribuições). Também: histórico não apagado, arquivos de controle no git, arquivos citados existentes, "commitado/enviado" confirmado pelo git, arquivos do kit dentro do orçamento de tamanho e nenhum texto corrompido por codificação errada (`Ã£` no lugar de `ã`). Registra cada checagem em `.checkpoint/historico.csv`, e o `--resumo` mostra a métrica. | Que o conteúdo esteja certo ou completo. Que a próxima ação seja a melhor. |
+| `checar_estado.py` | `STATE`, `PLAN` e Ledger coerentes entre si (sessão, estado, datas reais, status dos findings, atribuições). Também: histórico não apagado, arquivos de controle no git, arquivos citados existentes, "commitado/enviado" confirmado pelo git, arquivos do kit dentro do orçamento de tamanho e nenhum texto corrompido por codificação errada (`Ã£` no lugar de `ã`). Registra cada checagem em `.checkpoint/historico.csv`. O `--resumo` mostra o acumulado e o `--metrica` dá a linha da sessão para o Diário, com reaberturas de findings e atribuições abortadas por timebox no modo multiagente. | Que o conteúdo esteja certo ou completo. Que a próxima ação seja a melhor. |
 | `checar_mudancas.py` | O diff não esconde atalho conhecido: teste pulado ou com menos asserções, verificador silenciado, trecho inacabado, segredo em formato conhecido, regra ou limite de `CONSTRAINTS.md` afrouxado. | Que o código funcione. Ele busca padrões; não roda os comandos dos limites nem substitui a revisão. |
 
 `OK` quer dizer que nenhum problema conhecido apareceu, não que o trabalho está certo.
@@ -74,7 +74,7 @@ Cada skill fica em `.claude/skills/<n>-<nome>/`. O conteúdo canônico é o `SKI
 
 ## Como usar (2.0)
 
-1. Copie o conteúdo de `kit-proposta/kit/` para a raiz do seu projeto. Os arquivos de controle (`STATE.md`, `PLAN.md`, `CONSTRAINTS.md`) o projeto cria a partir de `templates/`.
+1. Copie o conteúdo de `kit-proposta/kit/` para a raiz do seu projeto e crie os arquivos de controle já preenchidos: `python tools/iniciar_projeto.py --nome "Meu projeto" --pedido "o que você quer"`. Ele nunca sobrescreve um arquivo que já existe.
 2. Abra o agente na pasta do projeto e descreva o que quer construir. O agente lê o `AGENTS.md` (ou o `CLAUDE.md`, no Claude Code) e segue a rotina.
 3. Para retomar outro dia, peça "veja onde paramos". O agente roda `python tools/checar_estado.py --resumo` e continua de onde parou.
 

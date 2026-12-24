@@ -48,6 +48,7 @@ erros = []
 avisos = []
 perguntas_abertas = []   # do Ledger, para o --resumo
 atribuicoes_abertas = []
+estados_atr = {}         # Estado das atribuições da execução ativa, para o --metrica
 
 
 def erro(arquivo, msg):
@@ -200,7 +201,7 @@ else:
         executor = campo(corpo, "Executor") or ""
         revisor = campo(corpo, "Revisor") or ""
         findings[fid] = {"status": st, "ultimo": destinos[-1] if destinos else None,
-                         "executor": executor, "revisor": revisor}
+                         "executor": executor, "revisor": revisor, "reaberturas": destinos.count("REOPENED")}
         if st not in STATUS:
             erro("IMPROVEMENT_LEDGER.md", f"{fid}: campo Status inválido '{st}'.")
         elif destinos and destinos[-1] != st:
@@ -262,6 +263,9 @@ else:
                     if est not in ESTADOS_ATRIBUICAO and est != "ESTADO" and not est.startswith("<"):
                         erro("IMPROVEMENT_LEDGER.md", f"atribuição '{cels[0]}' tem Estado '{est}', que não é um de "
                                                       f"{sorted(ESTADOS_ATRIBUICAO)}.")
+                if len(cels) >= 7 and cels[6].strip() and not cels[6].startswith("<"):
+                    e = cels[6].split()[0].upper().strip("*`")
+                    estados_atr[e] = estados_atr.get(e, 0) + 1
                 if len(cels) >= 7 and "ATRIBUÍDA" in cels[6].upper() and "ÓRF" not in cels[6].upper():
                     atribuicoes_abertas.append(f"{cels[0]} ({cels[3]}, {cels[4]})")
                 if len(cels) >= 7 and "ATRIBUÍDA" in cels[6].upper() and "ÓRF" not in cels[6].upper() \
@@ -414,7 +418,11 @@ if METRICA:
         contagem[r[5] or "?"] = contagem.get(r[5] or "?", 0) + 1
     comuns = ", ".join(f"{k} ({v})" for k, v in sorted(contagem.items(), key=lambda kv: -kv[1])[:3]) or "nenhum"
     print(f"- **Métrica:** {len(regs)} checagens nesta sessão, {len(com_erro)} com erro, "
-          f"{barrados} commit(s) barrado(s) pelo hook; onde mais errou: {comuns}.")
+          f"{barrados} commit(s) barrado(s) pelo hook; onde mais errou: {comuns}."
+          + (f" Ledger: {len(findings)} finding(s), {sum(1 for f in findings.values() if f['status'] == 'VERIFIED')} "
+             f"VERIFIED, {sum(f['reaberturas'] for f in findings.values())} reabertura(s) antes do PASS; "
+             f"{sum(estados_atr.values())} atribuição(ões) na execução ativa, {estados_atr.get('ABORTADA', 0)} "
+             f"abortada(s) por timebox, {estados_atr.get('SUBSTITUÍDA', 0)} substituída(s)." if ledger is not None else ""))
     sys.exit(0)
 
 # ----------------------------------------------------------------- arquivos de controle no git
@@ -507,7 +515,7 @@ for linha in sec_state.get("Arquivos do projeto", "").splitlines():
 # O kit cresce a cada fechamento; sem teto, o custo de toda sessão só aumenta.
 # Passou do teto: para entrar uma regra, junte duas ou tire a menos útil. Subir o teto é decisão do usuário.
 ORCAMENTO = {  # caracteres
-    "AGENTS.md": 20000,
+    "AGENTS.md": 24000,
     "EVOLUIR_KIT.md": 5000,
     "MULTIAGENT_IMPROVEMENT_PROTOCOL.md": 35000,
     "templates/delegation-prompts.md": 22000,

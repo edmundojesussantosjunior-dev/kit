@@ -4,25 +4,25 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 17:22
+- **Atualizado em:** 2026-12-24 17:27
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** AGUARDANDO_USUÁRIO
 
 ## Objetivo
 
-Disciplina imposta, não só pedida: hook de pre-commit, detecção de texto corrompido e métrica das checagens.
+Kit mais fácil de adotar e medir: iniciar_projeto.py, conselheiro só leitura e métrica do Ledger.
 
 ## Onde parei
 
-- **Etapa ou fase atual:** C27–C30 verificados
+- **Etapa ou fase atual:** C31–C33 verificados
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** teste_checar_estado 24/24
+- **Última coisa concluída *e verificada*:** teste_checar_estado 30/30
 
 ## Próxima ação
 
-Com o aval do usuário: commit e push do log de checagens no fechamento (`--metrica`).
+Com o aval do usuário: commit e push da terceira revisão.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,7 +32,7 @@ Com o aval do usuário: commit e push do log de checagens no fechamento (`--metr
 
 ## Aguardando o usuário
 
-- Commit e push do `--metrica`?
+- Commit e push da terceira revisão (iniciar_projeto, conselheiro, métrica do Ledger)?
 
 ## Bloqueios e riscos ativos
 
@@ -40,7 +40,8 @@ Com o aval do usuário: commit e push do log de checagens no fechamento (`--metr
 
 ## Não confiar sem checar
 
-- Sem commit: `--metrica` no checar_estado e testes, AGENTS, EVOLUIR_KIT, template do plano e PLAN. Hook de pre-commit instalado na oficina.
+- Sem commit: iniciar_projeto.py, protocolo, checar_estado e testes, AGENTS, PLAN e o README da raiz. Hook de pre-commit instalado na oficina.
+- Teto do AGENTS.md subiu para 24 mil (D11).
 
 ## Arquivos do projeto
 
@@ -48,4 +49,5 @@ Com o aval do usuário: commit e push do log de checagens no fechamento (`--metr
 - `CONSTRAINTS.md` — régua de qualidade: piso, limites e exceções
 - `kit/AGENTS.md` — regras do kit (o pacote)
 - `kit/tools/instalar_hook.py` — instala o hook de pre-commit
+- `kit/tools/iniciar_projeto.py` — cria os arquivos de controle de um projeto novo
 - `exemplo/LEIA.md` — uso ponta a ponta

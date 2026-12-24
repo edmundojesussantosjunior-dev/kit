@@ -104,7 +104,7 @@ O teste é: **uma sessão nova, só com `STATE.md`, sabe qual é a próxima aç�
 | `IMPROVEMENT_LEDGER.md` | Findings do protocolo multiagente | Só a coordenadora | Só acrescenta; o `Resumo` do topo é reescrito |
 | `CONSTRAINTS.md` | Régua de qualidade: piso, limites e exceções | Sessão principal ou coordenadora | Edições pontuais; afrouxar só com autorização do usuário |
 | `templates/` | Modelos | Ninguém durante o projeto; a sessão principal, no fechamento | Só leitura; evolução do kit no "Fim da sessão" |
-| `tools/` | Checadores: `checar_estado.py` (coerência dos três arquivos de estado) e `checar_mudancas.py` (régua de qualidade); `instalar_hook.py` liga os dois ao commit | Ninguém durante o projeto; a sessão principal, no fechamento | Só executar; evolução do kit no "Fim da sessão" |
+| `tools/` | Checadores: `checar_estado.py` (coerência dos três arquivos de estado) e `checar_mudancas.py` (régua de qualidade); `instalar_hook.py` liga os dois ao commit; `iniciar_projeto.py` cria os arquivos de controle | Ninguém durante o projeto; a sessão principal, no fechamento | Só executar; evolução do kit no "Fim da sessão" |
 
 Subagentes **nunca** editam os arquivos de estado nem `CONSTRAINTS.md`. Eles devolvem relatórios, e a coordenadora transcreve.
 
@@ -143,7 +143,7 @@ Se o seu harness tem skills instaladas com esses nomes (`planejar-tarefa`, `exec
 Use este roteiro quando o usuário disser o que quer construir e pedir para seguir estes prompts. Nesse caso, você é a **coordenadora**.
 
 1. **Rotina de início.** Sem `STATE.md`, `PLAN.md` nem Ledger, o projeto é novo.
-2. **Planejar** (procedimento `planejar-tarefa`). Crie `PLAN.md` a partir do template e preencha §1 (pedido, objetivo, definição de pronto, restrições, fora de escopo), §2 (critérios C1…Cn, cada um com "como verificar") e §3 (decisões e premissas). Pergunte ao usuário só o que for caro de errar, em uma única mensagem. O resto vira premissa registrada.
+2. **Planejar** (procedimento `planejar-tarefa`). Crie `STATE.md`, `PLAN.md` e `CONSTRAINTS.md` com `python tools/iniciar_projeto.py --nome "<nome>" --pedido "<pedido>"` (preenche data, sessão e pedido; nunca sobrescreve) ou, sem Python, a partir dos templates e preencha §1 (pedido, objetivo, definição de pronto, restrições, fora de escopo), §2 (critérios C1…Cn, cada um com "como verificar") e §3 (decisões e premissas). Pergunte ao usuário só o que for caro de errar, em uma única mensagem. O resto vira premissa registrada.
    Crie também `CONSTRAINTS.md` a partir de `templates/constraints.md` (veja "Régua de qualidade").
 3. **Quebrar em micro-tarefas** em `PLAN.md` §4, como manda `planejar-tarefa`: cada uma com um resultado verificável e checagem própria, de 1 a 3 arquivos permitidos, até 15 minutos de subagente, poucos requisitos e pedido curto. Contrato de interface decidido antes em §3 quando duas dependem dele. Marque as que podem rodar em paralelo; a última etapa é sempre a verificação final contra os critérios. Micro-tarefa que estoura o timebox é abortada e quebrada (§4 do protocolo).
 4. **Escolher o modo.** Verifique se o harness tem delegação real. Com delegação e pedido do usuário, use `MULTIAGENTE`. Sem delegação, use `SIMPLES` e diga isso ao usuário em uma linha. Crie `STATE.md` com o modo e a próxima ação, e rode `python tools/checar_estado.py`.

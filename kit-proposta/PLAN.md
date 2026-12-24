@@ -47,6 +47,9 @@
 | C28 | Texto corrompido por codificação (`Ã£`, `â€`) acusado nos arquivos de controle e do kit, com exemplo entre crases permitido | teste_checar_estado + oficina | ATENDIDO | 2 testes; checagem antiga (só controle, sem crases) unificada; kit atual sem ocorrência |
 | C29 | Cada checagem registrada em `.checkpoint/historico.csv` e resumida no `--resumo` | teste_checar_estado | ATENDIDO | 1 teste; EVOLUIR_KIT começa pela métrica |
 | C30 | README: aviso da 1.0 no topo, quando não usar o kit, o que é o plugin.json, hook e codificação na tabela | leitura | ATENDIDO | README da raiz |
+| C31 | `iniciar_projeto.py` cria STATE, PLAN e CONSTRAINTS preenchidos, que passam no checador, e nunca sobrescreve | teste_checar_estado | ATENDIDO | 2 testes; prova numa cópia do pacote sem marcador sobrando |
+| C32 | Conselheiro e Discovery em somente leitura por meio técnico, com reserva por snapshot | leitura do protocolo | ATENDIDO | protocolo §4 "Subagentes externos e conselheiro" |
+| C33 | `--metrica` inclui o Ledger: findings, reaberturas antes do PASS, atribuições abortadas e substituídas | teste_checar_estado | ATENDIDO | 1 teste; 30/30 |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -62,6 +65,7 @@
 | D8 | Substitui D3: `C:\Prompts` é a versão 1.0 e não recebe mudanças; o kit-proposta é a versão 2.0 e é o único kit evoluído. No fim de sessão, a evolução do kit para no kit-proposta | usuário | usuário | 2026-12-24 | não |
 | D9 | O pacote copiável fica em `kit/`; a raiz do kit-proposta é a oficina (regras curtas, STATE/PLAN/CONSTRAINTS do kit) e `exemplo/` mostra um uso real. Os checadores acham a oficina sozinhos | avaliação do Codex (ponto 3): quem copiava a pasta levava a memória do kit | usuário (pediu a implementação) | 2026-12-24 | sim |
 | D10 | O hook de pre-commit é instalado por comando (`instalar_hook.py`) e só com o sim do usuário; não substitui hook alheio; `--no-verify` é decisão do usuário | é configuração persistente do repositório | sessão (premissa) | 2026-12-24 | sim |
+| D11 | Teto do AGENTS.md sobe de 20 mil para 24 mil caracteres | estava em 19.997; subir o teto é decisão do usuário | usuário | 2026-12-24 | sim |
 | D4 | Telas sem modelo no Kan (tabela, erros, banner) são derivadas das regras existentes da skill, sem estilo novo | §16 da skill | sessão | 2026-12-24 | sim |
 
 ## 4. Etapas (micro-tarefas)
@@ -196,3 +200,11 @@
 - **Fechamento:** hook instalado na oficina a pedido do usuário; commit, push e tag `v2.2`.
 - **Log no fechamento:** `--metrica` no checar_estado, linha no Diário pedida pelo AGENTS e pelo template, aviso se a sessão fechar sem ela (3 testes; 27/27).
 - **Métrica:** 7 checagens nesta sessão, 3 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: PLAN.md (2), STATE.md (1).
+
+### 2026-12-24 — S02 (terceira revisão)
+- **Feito:** `kit/tools/iniciar_projeto.py` (sem perguntas interativas); conselheiro e Discovery em somente leitura por meio técnico; métrica do Ledger no `--metrica`; AGENTS e README atualizados.
+- **Verificado:** C31–C33; teste_checar_estado 30/30.
+- **Não adotado da revisão:** checkpoint semiautomático pelo hook (a próxima ação não sai do diff, e o checador confere mas não escreve); checador de contratos (depende da linguagem); painel HTML (o `--resumo` cobre).
+- **Atenção:** AGENTS.md com 19.997 de 20.000 caracteres; a próxima regra exige juntar ou tirar outra.
+- **Ficou para a próxima:** commit e push aguardam o usuário.
+- **Teto:** o usuário autorizou subir o orçamento do AGENTS.md para 24 mil (D11).

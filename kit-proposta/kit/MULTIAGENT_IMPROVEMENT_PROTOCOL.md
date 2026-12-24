@@ -234,7 +234,9 @@ O **conselheiro** é opcional e chamado **só para opinar**, em momentos definid
 - quando a mesma tarefa estourou o timebox duas vezes, antes de perguntar ao usuário;
 - opcionalmente, na revisão final integrada (§6), como segunda opinião.
 
-Chamada: como a de um subagente externo, em modo somente leitura quando a CLI permitir, com `timeout 600`, usando o prompt de Conselheiro de `templates/delegation-prompts.md`. O conselheiro não edita arquivos e não conta como revisor independente de finding. A opinião dele vai para o Log de iterações; a decisão continua com a coordenadora.
+Chamada: como a de um subagente externo, com `timeout 600`, usando o prompt de Conselheiro de `templates/delegation-prompts.md`. O conselheiro não edita arquivos e não conta como revisor independente de finding. A opinião dele vai para o Log de iterações; a decisão continua com a coordenadora.
+
+**Somente leitura por meio técnico, não só pelo pedido** (vale também para Discovery): instância do harness de um tipo sem ferramentas de edição, ou CLI externa no modo somente leitura (sandbox) dela. Sem nenhum dos dois, faça snapshot antes e confira `git status` depois: qualquer mudança é desfeita pelo snapshot e registrada no Log. Registre o meio usado em "Mecanismos de delegação verificados".
 
 ### Fase B — Discovery
 

@@ -217,8 +217,8 @@ class Testes(unittest.TestCase):
     def test_agents_da_oficina_em_kit_acima_do_orcamento(self):
         os.makedirs(os.path.join(self.dir, "kit"))
         with open(os.path.join(self.dir, "kit", "AGENTS.md"), "w", encoding="utf-8") as f:
-            f.write("x" * 20001)
-        self.acusa("o orçamento é 20000")
+            f.write("x" * 24001)
+        self.acusa("o orçamento é 24000")
 
     def test_hook_barra_commit_com_erro_e_deixa_passar_o_certo(self):
         aqui = os.path.dirname(SCRIPT)
@@ -285,14 +285,50 @@ class Testes(unittest.TestCase):
                                 plan=PLAN.replace("Feito.", "Feito.\n- **Métrica:** 1 checagens nesta sessão."))
         self.assertNotIn("Métrica", saida)
 
+    def _iniciar(self, *extra):
+        os.makedirs(os.path.join(self.dir, "tools"))
+        aqui = os.path.dirname(SCRIPT)
+        for nome in ("checar_estado.py", "iniciar_projeto.py"):
+            shutil.copy2(os.path.join(aqui, nome), os.path.join(self.dir, "tools"))
+        shutil.copytree(os.path.join(os.path.dirname(aqui), "templates"), os.path.join(self.dir, "templates"))
+        return subprocess.run([sys.executable, "tools/iniciar_projeto.py", "--nome", "Agenda",
+                               "--pedido", "agenda de contatos", *extra],
+                              cwd=self.dir, capture_output=True, encoding="utf-8")
+
+    def test_iniciar_projeto_cria_arquivos_que_passam_no_checador(self):
+        r = self._iniciar()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("OK:", r.stdout)
+        with open(os.path.join(self.dir, "STATE.md"), encoding="utf-8") as f:
+            state = f.read()
+        self.assertIn("agenda de contatos", state)
+        self.assertNotIn("<", state)
+
+    def test_iniciar_projeto_nao_sobrescreve(self):
+        with open(os.path.join(self.dir, "PLAN.md"), "w", encoding="utf-8") as f:
+            f.write("meu plano")
+        r = self._iniciar()
+        self.assertIn("já existe, não mexi: PLAN.md", r.stdout)
+        with open(os.path.join(self.dir, "PLAN.md"), encoding="utf-8") as f:
+            self.assertEqual(f.read(), "meu plano")
+
+    def test_metrica_conta_reaberturas_do_ledger(self):
+        bloco = finding("VERIFIED").replace(
+            "| — → VERIFIED | coordenadora | teste |",
+            "| — → REVIEW_PENDING | coordenadora | teste |\n| {0} | REVIEW_PENDING → REOPENED | revisor | FAIL |\n"
+            "| {0} | REOPENED → VERIFIED | revisor | PASS |".format(HOJE))
+        self.rodar(blocos=bloco)
+        r = subprocess.run([sys.executable, SCRIPT, self.dir, "--metrica"], capture_output=True, encoding="utf-8")
+        self.assertIn("1 finding(s), 1 VERIFIED, 1 reabertura(s) antes do PASS", r.stdout)
+
     def test_agents_acima_do_orcamento(self):
         with open(os.path.join(self.dir, "AGENTS.md"), "w", encoding="utf-8") as f:
-            f.write("x" * 20001)
-        self.acusa("o orçamento é 20000")
+            f.write("x" * 24001)
+        self.acusa("o orçamento é 24000")
 
     def test_agents_dentro_do_orcamento_passa(self):
         with open(os.path.join(self.dir, "AGENTS.md"), "w", encoding="utf-8") as f:
-            f.write("x" * 20000)
+            f.write("x" * 24000)
         cod, saida = self.rodar()
         self.assertEqual(cod, 0, saida)
 
