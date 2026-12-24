@@ -4,10 +4,10 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 16:36
+- **Atualizado em:** 2026-12-24 16:45
 - **Sessão:** S02
 - **Modo:** SIMPLES
-- **Estado:** AGUARDANDO_USUÁRIO
+- **Estado:** CONCLUÍDO
 
 ## Objetivo
 
@@ -22,7 +22,7 @@ Deixar o kit mais leve e autoconferido: modo leve, checagem de caminhos citados 
 
 ## Próxima ação
 
-Com o aval do usuário: commit das mudanças (inclui a mudança do `validacao-tema.html` para `Exemplo/`) e push do main.
+Nenhuma pendente no kit. Próximo uso: copiar o kit-proposta para um projeto novo e seguir a rotina de início.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,7 +32,6 @@ Com o aval do usuário: commit das mudanças (inclui a mudança do `validacao-te
 
 ## Aguardando o usuário
 
-- Commit e push do main?
 - Levar as mudanças ao kit de origem `C:\Prompts`?
 
 ## Bloqueios e riscos ativos
@@ -41,7 +40,7 @@ Nada.
 
 ## Não confiar sem checar
 
-- Sem commit: AGENTS.md, tools/checar_estado.py, tools/teste_checar_estado.py, PLAN.md, STATE.md e a mudança de `validacao-tema.html` para `Exemplo/`.
+- Tudo commitado e enviado ao GitHub (origin/main).
 - Painel, notificações, 500/403 e extras da tabela seguem derivados (sem modelo no Kan).
 
 ## Arquivos do projeto
