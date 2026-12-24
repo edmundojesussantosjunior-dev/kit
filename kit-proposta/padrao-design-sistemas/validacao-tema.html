@@ -181,6 +181,22 @@ html.dark ::-webkit-scrollbar-thumb{background:#27282b}
   .hide-sm{display:none}
 }
 
+/* §7 painel */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.kpi,.chartc{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:16px}
+.kpi .kl{font-size:.75rem;color:var(--t2)}
+.kpi .kv{margin-top:4px;font-size:20px;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.kpi .kd{margin-top:4px;font-size:.75rem;display:flex;gap:4px;align-items:center;font-variant-numeric:tabular-nums}
+.kpi .kd svg{width:14px;height:14px}.kpi .kd .vs{color:var(--t3)}
+.chh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+#chart{position:relative}#chart svg{width:100%;height:180px;display:block;overflow:visible;stroke:none;fill:none}#chart svg *{stroke:none}#chart svg .grid{stroke:var(--border)}
+#chart .grid{stroke:var(--border);stroke-width:1}
+#chart .bar{fill:#4f46e5}html.dark #chart .bar{fill:#818cf8}
+#chart .hit:hover+.bar,#chart .bar.hov{opacity:.75}
+#chart text{font-size:11px;fill:var(--t2);font-family:inherit}
+#chart .lbl{fill:var(--t1);font-weight:600}
+.ctip{position:absolute;pointer-events:none;border-radius:6px;border:1px solid var(--input);background:var(--menu);padding:4px 8px;font-size:.8rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1);white-space:nowrap;transform:translate(-50%,-100%);display:none}
+@media (max-width:767px){.kpis{grid-template-columns:repeat(2,1fr)}}
 /* §7 autenticação, erros, tabela; §9 banner */
 .frame{border:1px solid var(--border);border-radius:8px;background:var(--win);overflow:hidden}
 .auth{max-width:350px;margin:0 auto;padding:40px 20px;display:flex;flex-direction:column;gap:20px}
@@ -253,6 +269,8 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
   <symbol id="i-sidebar" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v16H4zM9 4v16"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/></symbol>
   <symbol id="i-logout" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></symbol>
+  <symbol id="i-tup" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"/></symbol>
+  <symbol id="i-tdown" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6 9 12.75l4.286-4.286a11.948 11.948 0 0 1 4.306 6.43l.776 2.898m0 0 3.182-5.511m-3.182 5.51-5.511-3.181"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></symbol>
   <symbol id="i-err" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/></symbol>
@@ -365,6 +383,19 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
           <div class="empty" style="flex:1;min-width:240px"><svg aria-hidden="true"><use href="#i-board"/></svg><p>Nenhum quadro ainda.</p><button class="btn pri" onclick="ov.classList.add('open')"><svg aria-hidden="true"><use href="#i-plus"/></svg>Novo quadro</button></div>
         </div>
       </section>
+      <section class="sect"><div class="ph" style="margin-bottom:12px"><h2>Painel inicial (dashboard)</h2><button class="sel" style="width:auto;gap:24px">Últimos 7 dias<svg aria-hidden="true" style="color:var(--t2)"><use href="#i-chev"/></svg></button></div>
+        <div class="kpis">
+          <div class="kpi"><div class="kl">Cards criados</div><div class="kv">1.284</div><div class="kd"><svg class="c-ok" aria-hidden="true"><use href="#i-tup"/></svg>+12%<span class="vs">vs. período anterior</span></div></div>
+          <div class="kpi"><div class="kl">Concluídos</div><div class="kv">947</div><div class="kd"><svg class="c-ok" aria-hidden="true"><use href="#i-tup"/></svg>+4%<span class="vs">vs. período anterior</span></div></div>
+          <div class="kpi"><div class="kl">Atrasados</div><div class="kv">38</div><div class="kd"><svg class="c-err" aria-hidden="true"><use href="#i-tup"/></svg>+9%<span class="vs">vs. período anterior</span></div></div>
+          <div class="kpi"><div class="kl">Membros ativos</div><div class="kv">23</div><div class="kd"><svg class="c-info" aria-hidden="true"><use href="#i-tup"/></svg>0%<span class="vs">vs. período anterior</span></div></div>
+        </div>
+        <div class="chartc"><div class="chh"><div><h2>Cards concluídos por dia</h2><div class="xs" style="color:var(--t2);margin-top:2px">Últimos 7 dias</div></div><button class="btn gho xsb" onclick="toggleTable(this)">Ver como tabela</button></div>
+          <div id="chart"></div>
+          <div class="tbox" id="ctable" style="display:none"><table><thead><tr><th>Dia</th><th class="num">Concluídos</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
       <section class="sect"><h2>Alertas em linha (banner)</h2>
         <div style="display:flex;flex-direction:column;gap:8px">
           <div class="banner" role="status"><svg class="c-info" aria-hidden="true"><use href="#i-info"/></svg><div><div class="bt">Modo somente leitura</div><div class="bd">Você pode ver os quadros, mas não editar.</div></div></div>
@@ -456,6 +487,23 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
 </div>
 
 <script>
+const CD=[['Seg',112],['Ter',148],['Qua',131],['Qui',176],['Sex',159],['Sáb',64],['Dom',157]];
+function drawChart(){if(!chart.clientWidth)return;const W=chart.clientWidth,H=180,pl=28,pb=20,pt=16,max=200,bw=(W-pl)/CD.length,y=v=>pt+(H-pt-pb)*(1-v/max);
+ let g='';[0,50,100,150,200].forEach(v=>g+=`<line class="grid" x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`);
+ const mi=CD.reduce((m,d,i)=>d[1]>CD[m][1]?i:m,0);
+ CD.forEach(([d,v],i)=>{const x=pl+i*bw+bw*.3,w=bw*.4,top=y(v),h=y(0)-top;
+  g+=`<rect class="hit" x="${pl+i*bw}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="transparent" data-i="${i}"/>`;
+  g+=`<path class="bar" d="M${x},${y(0)}V${top+4}q0,-4 4,-4h${w-8}q4,0 4,4V${y(0)}Z"/>`;
+  g+=`<text x="${x+w/2}" y="${H-4}" text-anchor="middle">${d}</text>`;
+  if(i===mi)g+=`<text class="lbl" x="${x+w/2}" y="${top-6}" text-anchor="middle">${v}</text>`;});
+ chart.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cards concluídos por dia, máximo ${CD[mi][1]} na ${CD[mi][0]}">${g}</svg><div class="ctip" id="ctip"></div>`;
+ chart.querySelectorAll('.hit').forEach(r=>{r.addEventListener('mousemove',()=>{const i=+r.dataset.i,b=r.getBoundingClientRect(),c=chart.getBoundingClientRect();
+   ctip.innerHTML=`${CD[i][0]} · <b>${CD[i][1]}</b> concluídos`;ctip.style.display='block';ctip.style.left=(b.left-c.left+b.width/2)+'px';ctip.style.top=(y(CD[i][1])/H*c.height-6)+'px';});
+  r.addEventListener('mouseleave',()=>ctip.style.display='none');});
+ }
+drawChart();addEventListener('resize',drawChart);
+ctable.querySelector('tbody').innerHTML=CD.map(([d,v])=>`<tr><td>${d}</td><td class="num">${v}</td></tr>`).join('');
+function toggleTable(b){const t=ctable.style.display==='none';ctable.style.display=t?'block':'none';chart.style.display=t?'none':'block';if(!t)drawChart();b.textContent=t?'Ver como gráfico':'Ver como tabela';}
 function selAll(v){document.querySelectorAll('#tb input[type=checkbox]').forEach(c=>c.checked=v);tall.checked=v;updSel();}
 function updSel(){const cs=[...document.querySelectorAll('#tb input[type=checkbox]')];let n=0;cs.forEach(c=>{c.closest('tr').classList.toggle('is-sel',c.checked);if(c.checked)n++});
   tall.checked=n===cs.length;tall.indeterminate=n>0&&n<cs.length;tbar.style.display=n?'none':'flex';tsel.style.display=n?'flex':'none';tcount.textContent=n+(n===1?' selecionado':' selecionados');}

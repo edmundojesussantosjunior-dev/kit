@@ -165,6 +165,16 @@ Ordem fixa, de cima para baixo:
 - Bloco centralizado `flex flex-col items-center text-center pt-[15vh]`: ícone outline 40 px `text-light-800` (404 `HiOutlineMagnifyingGlass`, 500 `HiOutlineExclamationTriangle`, 403 `HiOutlineLockClosed`); código `mt-3 text-[11px] font-medium text-light-900` ("Erro 404"); título `text-base font-bold tracking-tight`; frase `text-sm text-light-900 max-w-[360px]`; ações `mt-5 flex gap-2`.
 - Ações: 404 primário "Voltar ao início"; 500 secundário "Tentar de novo" + primário "Voltar ao início" e, abaixo, código de referência `text-xs font-mono text-light-800` para o suporte; 403 secundário "Voltar" + primário "Pedir acesso". Nunca mostrar pilha de erro ou detalhe técnico.
 
+**Painel inicial com indicadores (dashboard)** — *derivada: cards do Kan + regras de visualização*
+- Mesmo container de 1100 px. Cabeçalho: H1 à esquerda; à direita, **uma linha de filtros** (período em `Listbox`, ex.: "Últimos 30 dias") que vale para todos os blocos abaixo.
+- Linha de indicadores `grid grid-cols-2 md:grid-cols-4 gap-3 mb-6`. Cada um: `rounded-lg border border-light-300 bg-light-50 p-4` (escuro `border-dark-300 bg-dark-50`); rótulo `text-xs text-light-900`; valor `mt-1 text-[20px] font-bold tracking-tight tabular-nums`; variação `text-xs` com ícone 14 px (`HiArrowTrendingUp` / `HiArrowTrendingDown`) — a cor (`green-400` / `red-400`) fica **só no ícone**, o número continua na cor de texto — seguida de "vs. período anterior" em `text-light-800`.
+- Gráficos em card igual ao indicador, com título `text-sm font-medium` + frase `text-xs text-light-900` e, à direita, botão fantasma `xs` "Ver como tabela" (toda visualização tem a tabela equivalente).
+- Cor do gráfico: uma série = um tom só (`indigo-600`; escuro `indigo-400`), sem legenda. Várias séries: ordem categórica fixa, legenda e paleta validada (skill de visualização, se o ambiente tiver). Nunca dois eixos Y, nunca pizza com mais de 5 fatias, nunca arco-íris.
+- Marcas: barras finas com topo arredondado 4 px e 2 px de espaço; linhas 2 px; grade horizontal `stroke-light-300 dark:stroke-dark-300`, sem grade vertical; rótulos de eixo `text-[11px] text-light-900`. Rótulo direto só no ponto que importa (máximo, último).
+- Hover: tooltip do padrão (§9 Tooltip) com período e valor; alvo de hover maior que a barra (coluna inteira).
+- Abaixo dos gráficos: "Atividade recente" como lista ou tabela (§7 Tabela de dados), com link "Ver tudo".
+- Carregando: indicadores e gráfico em skeleton no formato final. Sem dados: estado vazio dentro do card, nunca gráfico zerado.
+
 **Tabela de dados** — *derivada: listas do Kan + componentes desta skill*
 - Barra acima `mb-3 flex items-center justify-between gap-2`: busca à esquerda (input com lupa 16 px dentro, `max-w-[280px]`), filtros como **botões pílula** com `HiOutlineFunnel`; ações à direita.
 - Com linhas selecionadas, a barra mostra "N selecionados" (`text-sm font-medium`) + ações em massa (secundário; excluir destrutivo) + "Limpar seleção" fantasma.
@@ -293,7 +303,7 @@ O objetivo é cobrir toda tela comum de sistema. Status: **coberta** (regras com
 | Tabela de dados (ordenar, filtrar, paginar, seleção em massa) | coberta (derivada) | §7 Tabela de dados |
 | Alerta em linha / banner (aviso, erro, info) | coberta (derivada) | §9 Alerta em linha |
 | Erro 404 / 500 / sem permissão | coberta (derivada) | §7 Páginas de erro |
-| Painel inicial com indicadores (dashboard) | a definir | |
+| Painel inicial com indicadores (dashboard) | coberta (derivada) | §7 Painel inicial |
 | Upload de arquivo | a definir | |
 | Assistente em etapas (wizard) | a definir | |
 | Lista de notificações | a definir | |
@@ -317,8 +327,9 @@ Máximo de 10 linhas; para entrar outra, junte duas ou tire a menos útil.
 - Gaveta mobile que só abre é o defeito mais comum: teste fechar pelo fundo, por Esc, pelo botão e ao clicar num item.
 - Tela de validação só prova o padrão se mostrar os dois temas e os estados lado a lado; o estado padrão sozinho esconde falhas.
 - Usar as classes da skill (Tailwind) diverge menos do padrão do que traduzir os valores para CSS à mão.
-- Em CSS à mão, nome de classe genérico repetido (`.sel` do select reaproveitado na linha selecionada da tabela) quebra o layout sem erro no console: prefixe estados (`is-sel`) e confira a posição dos elementos.
-- Telas sem modelo no Kan (login, banner, tabela, erros) saem consistentes quando derivadas de um componente já coberto (estado vazio → erro; toast → banner); marque-as "derivada" no catálogo.
+- Em CSS à mão, seletor genérico vaza para o componente novo sem erro no console (`.sel` do select virou a linha da tabela; `svg{stroke}` dos ícones contornou o gráfico): prefixe estados (`is-sel`), isole o componente (`#chart svg *{stroke:none}`) e confira posição e captura.
+- Gráfico de painel: valide a cor contra as duas superfícies antes de usar e mantenha cor só na marca e no ícone de variação; o número fica na cor de texto.
+- Telas sem modelo no Kan (login, banner, tabela, erros, painel) saem consistentes quando derivadas de um componente já coberto (estado vazio → erro; toast → banner); marque-as "derivada" no catálogo.
 
 ## Fonte
 
