@@ -89,7 +89,6 @@ h2{font-size:.8rem;font-weight:600;margin:0;letter-spacing:-.025em}
 .pri{background:var(--pBg);color:var(--pFg)}
 .sec{background:var(--sBg);border-color:var(--input);color:var(--t1)}
 .gho{background:none;box-shadow:none}.gho:hover{background:var(--hover2)}
-.dan{background:var(--red500);color:#fff}
 .btn:disabled{opacity:.6;cursor:default}
 
 /* abas */
@@ -107,7 +106,7 @@ h2{font-size:.8rem;font-weight:600;margin:0;letter-spacing:-.025em}
 label.lb{font-size:.8rem;font-weight:500}
 .inp{display:block;width:100%;border-radius:6px;border:0;background:transparent;padding:6px 10px;font:inherit;font-size:.8rem;line-height:1.5rem;color:var(--t1);box-shadow:inset 0 0 0 1px var(--input)}
 .inp:focus{outline:none;box-shadow:inset 0 0 0 2px var(--inputFocus)}
-.inp::placeholder{color:#9ca3af}
+.inp::placeholder{color:#6e7078}
 .inp.err{box-shadow:inset 0 0 0 1px var(--red500)}
 .em{font-size:11px;color:#dc2626;margin-top:4px}html.dark .em{color:#f87171}
 .sel{display:flex;justify-content:space-between;align-items:center;width:100%;border-radius:8px;background:var(--surface);padding:8px 10px 8px 12px;font-size:.8rem;border:0;box-shadow:0 0 0 1px var(--border),0 1px 2px rgba(0,0,0,.05)}
@@ -396,7 +395,7 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
       <section class="sect"><h2>Botões, badges e links</h2>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
           <button class="btn pri">Primário</button><button class="btn sec">Secundário</button><button class="btn gho">Fantasma</button>
-          <button class="btn dan"><svg aria-hidden="true"><use href="#i-trash"/></svg>Excluir</button><button class="btn pri" disabled>Desabilitado</button>
+          <button class="btn pri"><svg aria-hidden="true"><use href="#i-trash"/></svg>Excluir</button><button class="btn pri" disabled>Desabilitado</button>
           <button class="pill"><svg aria-hidden="true" style="width:14px;height:14px"><use href="#i-tag"/></svg>Etiquetas</button>
           <span class="badge">3 membros</span>
           <span class="tip ib" data-tip="Mais opções"><svg aria-hidden="true"><use href="#i-dots"/></svg></span>
@@ -526,7 +525,7 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
         </div>
         <div class="tbar" id="tsel" style="display:none">
           <span class="sm" style="font-weight:500" id="tcount">0 selecionados</span>
-          <div style="display:flex;gap:8px"><button class="btn gho" onclick="selAll(false)">Limpar seleção</button><button class="btn sec">Mover</button><button class="btn dan"><svg aria-hidden="true"><use href="#i-trash"/></svg>Excluir</button></div>
+          <div style="display:flex;gap:8px"><button class="btn gho" onclick="selAll(false)">Limpar seleção</button><button class="btn sec">Mover</button><button class="btn sec"><svg aria-hidden="true"><use href="#i-trash"/></svg>Excluir</button></div>
         </div>
         <div class="tbox plain"><table>
           <thead><tr><th class="ck-col"><input type="checkbox" id="tall" aria-label="Selecionar todos" onchange="selAll(this.checked)"></th>

@@ -195,23 +195,26 @@ Ordem fixa, de cima para baixo:
 ## 8. Formulários
 
 - **SettingsRow** (configuração): título `text-sm font-medium` + descrição `text-xs text-light-900 max-w-[440px]` à esquerda, controle à direita (`shrink-0`). Variante `stacked`: título em cima, campo embaixo. Salvamento por campo (sem botão "Salvar" global quando possível).
-- **Input:** `block w-full rounded-md border-0 bg-transparent py-1.5 text-sm ring-1 ring-inset ring-light-600 focus:ring-2 focus:ring-light-700` (escuro `ring-dark-600 / focus:ring-dark-700`). Prefixo opcional colado à esquerda (`rounded-l-md border border-r-0`). Senha com olho (`HiOutlineEye` / `HiOutlineEyeSlash`) à direita.
-- **Textarea:** `min-h-[70px] px-3 py-1.5 rounded-md ring-1 ring-inset ring-light-600`, foco `focus:ring-2 focus:ring-light-600` (escuro `dark:ring-dark-600 dark:focus:ring-dark-700`), `sm:text-sm sm:leading-6`.
+- **Input** — *conferido com o Kan (`components/Input.tsx`)*: `block w-full rounded-md border-0 bg-transparent py-1.5 text-sm ring-1 ring-inset ring-light-600 placeholder:text-dark-800 focus:ring-2 focus:ring-light-700 sm:leading-6` (escuro `text-dark-1000 ring-dark-600 focus:ring-dark-700`). Um tamanho só. Prefixo de texto colado à esquerda (`flex shrink-0 items-center rounded-l-md border border-r-0 border-light-600 px-3 text-sm`, e o campo ganha `rounded-l-none`). Ícone à direita `absolute top-1/2 right-3 -translate-y-1/2`.
+- **Senha:** campo com `pr-8`; botão do olho `HiOutlineEye`/`HiOutlineEyeSlash` 16 px `text-light-900` na mesma posição, `type="button"`; troca o tipo para texto. *Regra nossa:* o botão tem `aria-label` ("Mostrar senha") e fica no Tab — o Kan usa `tabIndex={-1}`, o que tira o controle do teclado.
+- **Textarea** (no Kan, `contentEditable`): `block min-h-[70px] w-full px-3 py-1.5 rounded-md ring-1 ring-inset ring-light-600 text-light-900`, foco `focus:ring-2 focus:ring-light-600` (escuro `dark:ring-dark-600 dark:focus:ring-dark-700`), `sm:text-sm sm:leading-6`.
 - Rótulo acima do campo em `text-sm font-medium text-neutral-900 dark:text-dark-1000`, erro abaixo em `mt-2 text-xs text-red-600 dark:text-red-400`, coluna `flex flex-col gap-1`.
 - **Select:** `Listbox` com botão `rounded-lg bg-light-50 py-2 pl-3 pr-10 text-sm ring-1 ring-light-300 shadow-xs` e `HiChevronDown` 16 px à direita (escuro `dark:bg-dark-50 dark:ring-dark-300 dark:text-dark-1000`); opções com estilo de item de dropdown e `HiCheck` na selecionada.
 - **Toggle:** pequeno, `h-4 w-6`, desligado `bg-light-800 dark:bg-dark-800`, transição 200 ms, ligado `bg-indigo-600`, bolinha 12 px branca; rótulo opcional `text-xs` antes ou depois.
 - **Checkbox:** 14×14 px, `rounded-[4px] border-light-500 dark:border-dark-500`, marcado `bg-indigo-600`.
-- **Estados obrigatórios de todo controle:** normal, hover, foco (ring 2 px), preenchido, erro (ring `red-500` + mensagem `red-600`/`red-400` abaixo), desabilitado (`opacity-60`, sem hover) e, quando houver, carregando. Toggle e checkbox: ligado, desligado e desabilitado. Ao validar o padrão, mostre os estados **lado a lado** (toggle ligado ao lado do desligado, campo normal ao lado do com erro), nunca só o estado padrão.
+- **Estados obrigatórios de todo controle:** normal, hover, foco (ring 2 px), preenchido, erro (mensagem `red-600`/`red-400` abaixo; *regra nossa, além do Kan:* ring `red-500` no campo e `aria-invalid`), desabilitado (`opacity-60`, sem hover; *regra nossa:* o Kan não estiliza campo desabilitado) e, quando houver, carregando. Toggle e checkbox: ligado, desligado e desabilitado. Ao validar o padrão, mostre os estados **lado a lado** (toggle ligado ao lado do desligado, campo normal ao lado do com erro), nunca só o estado padrão.
 - **Validação:** ao sair do campo ou ao enviar, nunca a cada tecla; a mensagem diz o que fazer ("Mínimo de 3 caracteres"), não só "inválido".
 - **Botões "pílula" de atributo** (dentro de formulários de criação): `rounded-md px-2 py-1 text-xs ring-1 ring-inset ring-light-500 text-light-900 hover:bg-light-200` (escuro `dark:ring-dark-600 dark:text-dark-950 dark:hover:bg-dark-300`).
 - Formulário de autenticação: ver §7 Autenticação.
 
 ## 9. Componentes
 
-**Botão** — base `inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-semibold shadow-xs whitespace-nowrap`.
-- Variantes: `primary` (preto/branco invertido), `secondary` (`border-light-600 bg-light-50 text-light-1000`; escuro `border-dark-600 bg-dark-300 text-dark-1000`), `ghost` (sem fundo, hover `bg-light-300` / `dark:bg-dark-200`). **Não existe botão vermelho:** nas confirmações de exclusão a ação é o botão `primary` com o verbo ("Excluir"), ao lado de Cancelar `secondary`, ambos `size="sm"`.
-- Tamanhos: `xs` (`text-xs px-2 py-1`), `sm` (`text-xs`), `md` (padrão), `lg` (`py-[0.65rem]`). Só ícone: 24/32/36/40 px quadrados.
-- Ícone à esquerda ou direita 16 px (`h-4 w-4`); loading = spinner centralizado sobre o texto invisível (o botão não muda de largura). Desabilitado `opacity-60`.
+**Botão** — *conferido com o Kan (`components/Button.tsx`)* — base `inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold text-light-50 shadow-xs focus-visible:outline-hidden`.
+- Variantes: `primary` (`bg-light-1000 text-light-50`; escuro `bg-dark-1000 text-dark-50`), `secondary` (`border-light-600 bg-light-50 text-light-1000`; escuro `border-dark-600 bg-dark-300 text-dark-1000`), `ghost` (`shadow-none text-light-1000`, hover `bg-light-300` / `dark:bg-dark-200`). **Não existe botão vermelho:** nas confirmações de exclusão a ação é o botão `primary` com o verbo ("Excluir"), ao lado de Cancelar `secondary`, ambos `size="sm"`.
+- Tamanhos: `xs` (`text-xs px-2 py-1`), `sm` (`text-xs`), `md` (padrão), `lg` (`py-[0.65rem]`). Só ícone (`p-0`): `h-6 w-6` / `h-8 w-8` / `h-9 w-9` / `h-10 w-10`.
+- Ícone 16 px (`h-4 w-4`): à esquerda com `mr-2`, à direita com `ml-1`. Botão `w-full`: grade `grid-cols-[auto_1fr_auto] gap-x-2`, rótulo centralizado na coluna do meio e ícones nas pontas.
+- Carregando: spinner `absolute` centralizado sobre o conteúdo `invisible` (o botão não muda de largura) e o botão fica `disabled`. Desabilitado: `opacity-60`, sem outro estilo.
+- Com `href`, vira link com a mesma aparência; abrir em nova aba leva `rel="noopener noreferrer"`.
 
 **Botão de ícone solto** (fechar, mais opções): `rounded-md p-1` (ou `p-1.5`), hover `bg-light-200`, ícone `text-light-900`.
 
