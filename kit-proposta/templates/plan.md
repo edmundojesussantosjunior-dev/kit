@@ -70,5 +70,5 @@ Status: `PENDENTE` · `EM_ANDAMENTO` · `FEITA` (não verificada) · `VERIFICADA
 - **Feito:**
 - **Verificado:**
 - **Decidido:** <IDs de §3>
-- **Aprendizado levado ao kit (só no encerramento):** depurar-falha: <linha ou "nada novo">; proteger-sistema: <linha ou "nada novo">
+- **Aprendizado levado ao kit (só no encerramento):** depurar-falha: <linha ou "nada novo">; proteger-sistema: <linha ou "nada novo">; padrao-design-sistemas: <telas/regras que entraram ou "não tocou tela">
 - **Ficou para a próxima:**
