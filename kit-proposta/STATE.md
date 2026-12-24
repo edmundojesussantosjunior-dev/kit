@@ -4,10 +4,10 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 17:27
+- **Atualizado em:** 2026-12-24 17:30
 - **Sessão:** S02
 - **Modo:** SIMPLES
-- **Estado:** AGUARDANDO_USUÁRIO
+- **Estado:** CONCLUÍDO
 
 ## Objetivo
 
@@ -22,7 +22,7 @@ Kit mais fácil de adotar e medir: iniciar_projeto.py, conselheiro só leitura e
 
 ## Próxima ação
 
-Com o aval do usuário: commit e push da terceira revisão.
+Nenhuma pendente no kit. Próximo uso: copiar `kit/` para um projeto novo e rodar `python tools/iniciar_projeto.py`.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,7 +32,7 @@ Com o aval do usuário: commit e push da terceira revisão.
 
 ## Aguardando o usuário
 
-- Commit e push da terceira revisão (iniciar_projeto, conselheiro, métrica do Ledger)?
+Nada.
 
 ## Bloqueios e riscos ativos
 
@@ -40,7 +40,7 @@ Com o aval do usuário: commit e push da terceira revisão.
 
 ## Não confiar sem checar
 
-- Sem commit: iniciar_projeto.py, protocolo, checar_estado e testes, AGENTS, PLAN e o README da raiz. Hook de pre-commit instalado na oficina.
+- Tudo commitado e enviado ao GitHub (origin/main). Hook de pre-commit instalado na oficina.
 - Teto do AGENTS.md subiu para 24 mil (D11).
 
 ## Arquivos do projeto
