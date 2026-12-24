@@ -55,6 +55,7 @@
 | C36 | CI de exemplo roda os checadores e os testes em PR e push | teste + simulação dos passos numa cópia | ATENDIDO | `kit/templates/ci-github.yml`; checagem de push pulada no CI (sem upstream); 2 testes; simulação OK |
 | C37 | `instalar_skills.py` copia as skills para as pastas de cada ferramenta, sem sobrescrever pasta alheia, e acusa cópia velha | teste_checar_estado | ATENDIDO | pastas conferidas nas documentações de Codex, Gemini CLI, Cursor e opencode; 3 testes; 35/35 |
 | C38 | O checador avisa regra duplicada entre arquivos do kit que o mesmo leitor lê junto, sem reprovar | teste_checar_estado + duplicata plantada no kit real | ATENDIDO | 5 testes; 40/40; a duplicata plantada no EVOLUIR_KIT foi apontada com arquivo e linha; kit sem avisos |
+| C39 | O CI roda no GitHub Actions de verdade, passa no que está certo e reprova o que está errado | execução no GitHub + passos do workflow num clone com erro plantado | ATENDIDO | execução 51668808674 verde em 11 s (commit 4e4e980); no clone, teste pulado reprova em push, PR e push sem commit anterior; STATE quebrado e teste falhando também reprovam |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -227,3 +228,10 @@
 - **Decidido:** compara só o que se lê junto (núcleo entre si; cada skill com as suas referências), porque skills e prompts de delegação repetem regras de propósito; é AVISO e só pega frase parecida, não a mesma regra com outras palavras.
 - **Ficou para a próxima:** medir o efeito real num projeto (trabalho à parte); conferir os plugins instalados do caminho antigo (leitura bloqueada); rodar o CI de exemplo no GitHub Actions de verdade.
 - **Métrica:** 31 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
+
+### 2026-12-24 — S02 (CI ligado e v2.4)
+- **Feito:** CI ligado neste repositório (`.github/workflows/kit.yml`, a pedido do usuário); modelo com permissão só de leitura, nome de branch passado por variável e ações na v7; README aponta para a `v2.4`.
+- **Verificado:** C39. O caminho de PR foi provado no clone, não com um PR aberto no GitHub.
+- **Achado no caminho:** a primeira versão da prova reprovava até o caso limpo (o extrator não gerava os passos); prova de reprovação precisa também do caso que passa.
+- **Ficou para a próxima:** medir o efeito real num projeto (trabalho à parte); conferir os plugins instalados do caminho antigo (leitura bloqueada).
+- **Métrica:** 35 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).

@@ -9,7 +9,7 @@ Este repositório guarda duas versões do kit.
 | Versão | Onde está | Tag | Situação |
 |---|---|---|---|
 | **1.0** | raiz do repositório | `v1.0` | Congelada. Não recebe mais mudanças. |
-| **2.0** | pasta [`kit-proposta/`](kit-proposta/): pacote em `kit/` | `v2.3` (`v2.0` = layout antigo, sem `kit/`) | Atual. É a única versão que evolui. |
+| **2.0** | pasta [`kit-proposta/`](kit-proposta/): pacote em `kit/` | `v2.4` (`v2.0` = layout antigo, sem `kit/`) | Atual. É a única versão que evolui. |
 
 **Para um projeto novo, use a 2.0.** A 1.0 fica aqui como referência histórica.
 
@@ -62,7 +62,7 @@ Mantém a base da 1.0 e acrescenta:
 
 **Do pedido à imposição.** Sem hook, rodar os checadores depende de o agente lembrar. Com `python tools/instalar_hook.py`, rodado uma vez no projeto, o git passa a barrar qualquer commit com `ERRO`, seja qual for o agente. O instalador não substitui um hook que já exista. Pular o hook com `git commit --no-verify` é decisão do usuário.
 
-**No servidor.** O hook roda só na máquina de quem o instalou e pode ser pulado com `--no-verify`. `templates/ci-github.yml`, copiado para `.github/workflows/kit.yml`, roda os mesmos checadores e os testes em todo PR e push no GitHub Actions.
+**No servidor.** O hook roda só na máquina de quem o instalou e pode ser pulado com `--no-verify`. `templates/ci-github.yml`, copiado para `.github/workflows/kit.yml`, roda os mesmos checadores e os testes em todo PR e push no GitHub Actions. Este repositório usa o próprio modelo, em [`.github/workflows/kit.yml`](.github/workflows/kit.yml).
 
 ## Quando não usar o kit
 
@@ -93,5 +93,5 @@ git checkout v1.0
 ```
 
 ```powershell
-git checkout v2.3
+git checkout v2.4
 ```
