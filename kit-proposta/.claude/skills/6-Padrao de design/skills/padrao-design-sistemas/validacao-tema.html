@@ -92,7 +92,7 @@ h2{font-size:.8rem;font-weight:600;margin:0;letter-spacing:-.025em}
 .btn:disabled{opacity:.6;cursor:default}
 
 /* abas */
-.tabs{display:flex;gap:24px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--border);margin-bottom:8px;overflow-x:auto}
 .tab{border:0;border-bottom:1px solid transparent;background:none;padding:8px 0 12px;font-size:11px;font-weight:500;color:var(--t2);display:flex;gap:6px;align-items:center}
 .tab.on{border-color:var(--t1);color:var(--t1)}
 
@@ -127,7 +127,7 @@ html.dark .pill{box-shadow:inset 0 0 0 1px #2d2e31}
 .link{color:#2563eb}html.dark .link{color:#93c5fd}
 
 /* colunas e cards */
-.board{display:flex;overflow-x:auto;padding-bottom:8px}
+.board{position:relative;display:flex;overflow-x:auto;padding-bottom:8px}
 .col{min-width:18rem;border-radius:8px;background:var(--col);padding:8px 4px 8px 8px;margin-right:20px}
 .colh{display:flex;align-items:center;gap:6px;padding:4px 4px 8px;font-size:.8rem;font-weight:500}
 .colh span{font-size:11px;color:var(--t2)}
@@ -223,6 +223,18 @@ html.dark .sysban{border-color:#7f1d1d;background:#450a0a;color:#fee2e2}
 .lf .bar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;border-top:1px solid var(--border);background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(8px);padding:12px 0}
 .lf .dirty{margin-right:auto;font-size:11px;color:var(--t2)}
 @media (max-width:767px){.lf .g{grid-template-columns:1fr}.lf .bar .btn{flex:1}}
+.vt{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--l600,#d4d4d4);border-radius:6px;background:var(--surface);padding:2px}
+.vt button{display:flex;align-items:center;gap:6px;border:0;background:none;border-radius:5px;padding:6px 12px;font:inherit;font-size:11px;font-weight:600;color:var(--t2);cursor:pointer}.vt button svg{width:16px;height:16px}
+.vt button:hover{color:var(--t1)}.vt button[aria-pressed=true]{background:var(--l200,#ececec);color:var(--t1)}html.dark .vt button[aria-pressed=true]{background:#1f2022}
+.calh{display:flex;align-items:center;justify-content:space-between;padding:0 0 16px;border-bottom:1px solid var(--border)}.calh h3{font-size:.8rem;font-weight:600;margin:0;text-transform:capitalize}
+.caln{display:flex;align-items:center;border:1px solid var(--border);border-radius:6px;background:var(--surface)}.caln button{display:flex;align-items:center;justify-content:center;height:32px;min-width:36px;border:0;background:none;color:var(--t2);cursor:pointer;font:inherit}.caln button:hover{background:var(--hover);color:var(--t1)}.caln button svg{width:16px;height:16px}.caln .td{padding:0 12px;font-size:11px;font-weight:600;color:var(--t1)}.caln i{width:1px;height:20px;background:var(--border)}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border)}.calw{border-bottom:1px solid var(--border);font-size:11px;font-weight:600;color:var(--t2);text-align:center}.calw div{background:var(--frame);padding:8px 0}
+.calg{grid-auto-rows:minmax(96px,1fr)}.cd{display:flex;flex-direction:column;overflow:hidden;padding:6px 8px;background:var(--surface);cursor:pointer;min-width:0}.cd.out{background:var(--frame)}
+.cd .n{display:flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:9999px;font-size:11px;color:var(--t1)}.cd.out .n{color:var(--t3)}.cd.today .n{background:var(--t1);color:var(--surface);font-weight:600}
+.cd ol{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:1px}.cd li a{display:flex;align-items:center;gap:6px;border-radius:4px;padding:2px 4px;font-size:11px;color:var(--t1);text-decoration:none}.cd li a:hover{background:var(--hover)}.cd li a span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd li .dot{flex:none}
+@media (max-width:1023px){.calg{grid-auto-rows:minmax(56px,1fr)}.cd{align-items:center;padding:6px 2px}.cd ol{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:3px}.cd li a{padding:0}.cd li .dot{width:6px;height:6px}.cd li a span:last-child,.cd .more{display:none}}
+.cd .more{border:0;background:none;padding:0 4px;font:inherit;font-size:11px;color:var(--t3);text-align:left;cursor:pointer}.cd .more:hover{color:var(--t1)}
 /* §7 painel */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
 .kpi,.chartc{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:16px}
@@ -329,7 +341,7 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
   <symbol id="i-funnel" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z"/></symbol>
   <symbol id="i-updown" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></symbol><symbol id="i-cols" viewBox="0 0 24 24"><path d="M9 4.5v15m6-15v15m-10.875 0h15.75c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125H4.125C3.504 4.5 3 5.004 3 5.625v12.75c0 .621.504 1.125 1.125 1.125Z"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></symbol>
 </svg>
 
@@ -423,6 +435,18 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
         </div>
       </section>
 
+      <section class="sect"><h2>Alternador Listas / Calendário e calendário do mês — conferidos com o Kan</h2>
+        <div style="margin-bottom:12px"><div class="vt" role="group" aria-label="Visão"><button type="button" aria-pressed="false" data-v="lst"><svg aria-hidden="true"><use href="#i-cols"/></svg><span class="hide-sm">Listas</span></button><button type="button" aria-pressed="true" data-v="cal"><svg aria-hidden="true"><use href="#i-cal"/></svg><span class="hide-sm">Calendário</span></button></div></div>
+        <div class="board" id="v-lst" hidden>
+          <div class="col"><div class="colh">A fazer <span>2</span></div><div class="card">Revisar contrato<div class="meta"><span class="dot" style="background:#6366f1"></span>3 dez</div></div><div class="card">Atualizar docs<div class="meta"><span class="dot" style="background:#6366f1"></span>24 dez</div></div></div>
+          <div class="col"><div class="colh">Em andamento <span>2</span></div><div class="card">Nova tela de login<div class="meta"><span class="dot" style="background:#0d9488"></span>10 dez</div></div><div class="card">Ideias sem data<div class="meta">Sem data (só aparece em Listas)</div></div></div>
+        </div>
+        <div class="frame" id="v-cal" style="padding:16px 0 0;overflow:hidden">
+          <div class="calh" style="padding:0 16px 16px"><h3><time id="calt" datetime="2026-12">dezembro 2026</time></h3>
+            <div class="caln"><button type="button" aria-label="Mês anterior" onclick="calGo(-1)"><svg aria-hidden="true"><use href="#i-left"/></svg></button><i></i><button type="button" class="td" onclick="calGo(0)">Hoje</button><i></i><button type="button" aria-label="Próximo mês" onclick="calGo(1)"><svg aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
+          <div class="calw" id="calw"></div><div class="calg" id="calg"></div>
+        </div>
+      </section>
       <section class="sect"><h2>Menu suspenso e estado vazio</h2>
         <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
           <div class="dd">
@@ -600,6 +624,36 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
   <button class="ib" style="align-self:flex-start;padding:2px" onclick="toast.classList.add('hide')"><svg aria-hidden="true" style="width:14px;height:14px"><use href="#i-x"/></svg><span class="sr-only">Fechar</span></button>
 </div>
 
+<script>
+(function(){
+  const today=new Date(2026,11,24);let cur=new Date(2026,11,1);
+  const items={'2026-12-3':[['#6366f1','Revisar contrato']],'2026-12-10':[['#0d9488','Nova tela de login'],['#6366f1','Ajustar filtros']],'2026-12-24':[['#f59e0b','Fechar sprint'],['#6366f1','Publicar versão'],['#0d9488','Revisar textos'],['#ef4444','Corrigir exportação'],['#6366f1','Atualizar docs']]};
+  const wd=['seg','ter','qua','qui','sex','sáb','dom'];
+  calw.innerHTML=wd.map(d=>'<div>'+d+'</div>').join('');
+  function draw(){
+    const y=cur.getFullYear(),m=cur.getMonth();
+    calt.textContent=cur.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(' de ',' ');
+    calt.setAttribute('datetime',y+'-'+String(m+1).padStart(2,'0'));
+    const first=new Date(y,m,1),off=(first.getDay()+6)%7,start=new Date(y,m,1-off);
+    const last=new Date(y,m+1,0),cells=Math.ceil((off+last.getDate())/7)*7;
+    calg.replaceChildren();
+    for(let i=0;i<cells;i++){
+      const d=new Date(start);d.setDate(start.getDate()+i);
+      const c=document.createElement('div');c.className='cd'+(d.getMonth()!==m?' out':'')+(+d===+today?' today':'');
+      const n=document.createElement('span');n.className='n';n.textContent=d.getDate();c.append(n);
+      const list=items[d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()]||[];
+      if(list.length){const ol=document.createElement('ol');
+        list.slice(0,3).forEach(([cor,t])=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#';
+          const dot=document.createElement('span');dot.className='dot';dot.style.background=cor;const tt=document.createElement('span');tt.textContent=t;a.append(dot,tt);li.append(a);ol.append(li)});
+        if(list.length>3){const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='more';b.textContent='+'+(list.length-3)+' mais';li.append(b);ol.append(li)}
+        c.append(ol)}
+      calg.append(c)}
+  }
+  window.calGo=k=>{cur=k===0?new Date(today.getFullYear(),today.getMonth(),1):new Date(cur.getFullYear(),cur.getMonth()+k,1);draw()};
+  document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vt button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('v-lst').hidden=b.dataset.v!=='lst';document.getElementById('v-cal').hidden=b.dataset.v!=='cal';const u=new URL(location.href);b.dataset.v==='cal'?u.searchParams.set('view','calendar'):u.searchParams.delete('view');try{history.replaceState(null,'',u)}catch(e){}});
+  draw();
+})();
+</script>
 <script>
 (function(){const d=drop,MAX=10*1024*1024,OK=/\.(pdf|png|jpe?g)$/i;
  ['dragenter','dragover'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add('over')}));

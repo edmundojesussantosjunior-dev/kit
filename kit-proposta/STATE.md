@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 16:00
+- **Atualizado em:** 2026-12-24 16:07
 - **Sessão:** S01
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -18,7 +18,7 @@ Cobrir login/banner, tabela de dados e erros na skill `padrao-design-sistemas` e
 - **Etapa ou fase atual:** todas as etapas de PLAN.md §4 verificadas; fechamento feito
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** C1–C17 ATENDIDO (PLAN.md §2): kit sem partes soltas; formulário de página inteira coberto
+- **Última coisa concluída *e verificada*:** C1–C18 ATENDIDO (PLAN.md §2): kit sem partes soltas; formulário longo e calendário do Kan cobertos
 
 ## Próxima ação
 
@@ -40,7 +40,8 @@ Nada.
 
 ## Não confiar sem checar
 
-- Auditoria e formulário longo sem commit; main sem push.
+- Calendário (skill e tela) sem commit; main sem push.
+- A tela não mostra o painel "lista do dia" do calendário no celular (a regra está na skill).
 - Painel, notificações, 500/403 e extras da tabela seguem derivados (sem modelo no Kan).
 - A fonte Plus Jakarta Sans não carregou na prévia sem rede.
 

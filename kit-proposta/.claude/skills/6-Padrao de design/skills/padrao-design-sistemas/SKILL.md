@@ -139,6 +139,20 @@ Ordem fixa, de cima para baixo:
 - Área horizontal rolável com colunas de 18 rem (`min-w-[18rem]`, `rounded-lg bg-light-200 py-2 pl-2 pr-1`, `mr-5`), título da coluna `text-sm font-medium` + contador `text-[11px]`; ações da coluna só aparecem no hover (`md:opacity-0 group-hover:opacity-100`).
 - Cards: `rounded-lg bg-light-50 px-3 py-2 text-sm` + sombra mínima e `ring-black/5` (escuro `dark:bg-dark-200 dark:text-dark-1000 dark:ring-white/5`).
 
+**Alternador de visão (Listas / Calendário)** — *conferido com o Kan (`views/board/components/ViewToggle.tsx`)*
+- No cabeçalho da tela de trabalho, junto às ações. Grupo `flex items-center gap-0.5 rounded-md border border-light-600 bg-light-50 p-0.5` (escuro `border-dark-600 bg-dark-50`).
+- Botão `flex items-center gap-1.5 rounded-[5px] px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3` com ícone 16 px: Listas `HiOutlineViewColumns`, Calendário `HiCalendarDays`. Ativo `bg-light-200 text-light-1000` (escuro `bg-dark-300 text-dark-1000`); inativo `text-light-900 hover:text-light-1000`. Abaixo de `sm`, só ícone (rótulo `hidden sm:inline`).
+- A visão fica no endereço (`?view=calendar`), não no `localStorage`: recarregar ou compartilhar o link mantém a visão. *Regra nossa:* `aria-pressed` no botão ativo.
+
+**Calendário (mês)** — *conferido com o Kan (`views/board/components/CalendarView.tsx`)*
+- Só visão de mês (não há semana). Mostra os itens **com data**; os sem data aparecem só na visão de listas. A semana começa no dia configurado no workspace (domingo, segunda ou sábado), com `date-fns` e o idioma do usuário.
+- Cabeçalho `flex items-center justify-between border-b border-light-300 px-6 pb-4 md:px-8`: título `text-sm font-semibold text-light-1000` com `<time dateTime="2026-12">` ("dezembro 2026"); à direita, grupo `flex items-center rounded-md border border-light-300 bg-light-50` com anterior e próximo (`HiChevronLeft`/`HiChevronRight` 16 px, `flex h-8 w-9 items-center justify-center text-light-900 hover:bg-light-200`, `aria-label` "Mês anterior"/"Próximo mês") e "Hoje" (`px-3 py-1.5 text-xs font-semibold text-light-1000`) separados por `h-5 w-px bg-light-300`.
+- Dias da semana: `grid grid-cols-7 gap-px border-b border-light-300 bg-light-300 text-center text-xs font-semibold text-light-900`, cada um `bg-light-100 py-2`; inicial no celular ("S"), abreviação a partir de `sm` ("seg").
+- Grade (desktop, `lg`): `grid auto-rows-[minmax(7.5rem,1fr)] grid-cols-7 gap-px bg-light-300` — a linha entre os dias é o `gap-px`, sem borda por célula. Célula `flex flex-col overflow-hidden px-2 py-1.5`, do mês `bg-light-50`, fora do mês `bg-light-100`. Número `flex size-6 items-center justify-center rounded-full text-xs`, `text-light-950` (fora do mês `text-light-800`); **hoje** em círculo cheio `bg-light-1000 font-semibold text-light-50`. Escuro: `bg-dark-50`/`bg-dark-100`, linhas `bg-dark-300`, hoje `bg-dark-1000 text-dark-50`.
+- Item no dia: `flex items-center gap-1.5 rounded-[4px] px-1 py-0.5 text-xs hover:bg-light-200` com ponto de 8 px da primeira etiqueta, título `truncate text-light-1000` e código do item `text-light-800` só em `xl`. Até **3 por dia**; depois, "+N mais" `px-1 text-xs text-light-800`. *Regra nossa:* "+N mais" é botão que abre a lista do dia (no Kan é só texto).
+- Clicar no dia vazio abre "Novo item" com aquela data; arrastar um item para outro dia muda a data (destaque do destino `bg-light-200`; durante o arraste, cópia `bg-light-50 shadow-md`). *Regra nossa:* a data também muda pelo menu do item, porque o arraste não funciona por teclado.
+- Celular e tablet (abaixo de `lg`): grade compacta `auto-rows-[minmax(3.5rem,1fr)]`, cada dia é um botão com o número e um ponto `size-1.5 rounded-full bg-light-800` por item (texto `sr-only` "3 itens"); o dia escolhido fica em círculo cheio. Abaixo, painel `border-t border-light-300 px-6 py-4` com a data por extenso `text-xs font-semibold text-light-900`, botão "Adicionar" e a lista do dia (`divide-y rounded-md border border-light-200`, itens `p-3 text-sm`); sem itens, "Nenhum item nesta data" `text-sm text-light-900`. Sem arraste no celular.
+
 **Tela de detalhe (registro)**
 - Barra superior `border-b px-8 py-2` com **breadcrumb** em `text-sm font-bold` separado por chevron 10 px (`IoChevronForwardSharp`); último nível em cinza mais claro. Ações à direita.
 - Corpo à esquerda; à direita **painel de atributos de 360 px** (`border-l bg-light-50 p-8`) com linhas rótulo/valor: rótulo `w-[100px] text-sm font-medium`, valor à direita (Lista, Etiquetas, Membros, Data).
@@ -326,6 +340,7 @@ O objetivo é cobrir toda tela comum de sistema. Status: **coberta** (regras com
 | Layout mestre, menu lateral, gaveta mobile | coberta | §5, §6 |
 | Listagem / página comum | coberta | §7 |
 | Quadro / área de trabalho | coberta | §7 |
+| Calendário (mês) e alternador Listas/Calendário | coberta (Kan) | §7 Alternador de visão; §7 Calendário |
 | Detalhe de registro (breadcrumb + painel de atributos) | coberta | §7 |
 | Configurações (abas + SettingsRow) | coberta | §7, §8 |
 | Formulário em modal | coberta | §9 Modal |
@@ -365,6 +380,7 @@ Máximo de 10 linhas; para entrar outra, junte duas ou tire a menos útil.
 - Usar as classes da skill (Tailwind) diverge menos do padrão do que traduzir os valores para CSS à mão.
 - Em CSS à mão, seletor genérico vaza para o componente novo sem erro no console (`.sel` do select virou a linha da tabela; `svg{stroke}` dos ícones contornou o gráfico): prefixe estados (`is-sel`), isole o componente (`#chart svg *{stroke:none}`) e confira posição e captura.
 - Indicador: seta vermelha aponta para baixo e 0% leva traço, não seta; métrica em que subir é ruim gera seta verde para cima com sentido de alerta — troque a métrica pelo seu oposto.
+- Controle que muda um estado precisa atualizar tudo o que depende dele, não só a própria aparência: o alternador troca a visão, "marcar todas como lidas" apaga o ponto do sino. Na validação, clique e confira o efeito, não o botão.
 - Gráfico de painel: valide a cor contra as duas superfícies antes de usar e mantenha cor só na marca e no ícone de variação; o número fica na cor de texto.
 - Derivar sem ler o código da referência erra o detalhe: ao conferir com o Kan, 404 era à esquerda e sem ícone, erro de login ficava abaixo do campo e a tabela não tinha caixa. Marque "derivada" e confronte com o código-fonte assim que puder; ao confrontar, procure também na tela de validação o que a própria skill proíbe (havia botão vermelho com a regra "não existe botão vermelho").
 - Quando o usuário decide diferente da referência (status com ponto de cor, código do erro como fundo), registre na regra "decisão do usuário, diferente do Kan" para a próxima conferência não desfazer a escolha.

@@ -34,6 +34,7 @@
 | C15 | Button e Input conferidos com o código do Kan; tela sem botão vermelho | leitura + navegador | ATENDIDO | SKILL.md §8/§9 "conferido com o Kan"; `.dan` removido |
 | C16 | Nenhuma parte do kit solta: a skill de padrão fica em `.claude/skills/` com plugin.json e é citada no CLAUDE.md, no protocolo (revisão de tela), no pedido de delegação e em executar-tarefa | leitura + grep | ATENDIDO | grep de referências; teste_checar_estado OK |
 | C17 | Formulário de página inteira com regra e exemplo (seções, largura, rodapé fixo, erros, alterações não salvas) | leitura + navegador | ATENDIDO | SKILL.md §7 e §15 "coberta (derivada)"; tela claro/escuro, 686 px sem rolagem lateral |
+| C18 | Calendário do Kan coberto: alternador de visão e grade do mês (cabeçalho, dias, hoje, itens, +N, celular) | leitura + navegador | ATENDIDO | SKILL.md §7 e §15 "coberta (Kan)"; tela claro/escuro, navegação de mês; 375 px sem rolagem lateral |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -69,6 +70,7 @@
 | 15 | F: Button e Input confrontados com o Kan | idem | C15 | — | não | VERIFICADA | sessão | C15 |
 | 16 | Kit: skill de padrão empacotada e ligada ao fluxo | AGENTS.md, CLAUDE.md, protocolo, delegation-prompts, executar-tarefa | C16 | — | não | VERIFICADA | sessão | C16 |
 | 17 | F: formulário de página inteira | skill e tela | C17 | — | não | VERIFICADA | sessão | C17 |
+| 18 | F: alternador Listas/Calendário e calendário do mês | skill e tela | C18 | — | não | VERIFICADA | sessão | C18 |
 | 5 | Verificação final contra os critérios da §2 | — | Todos os C* em ATENDIDO | todas | não | VERIFICADA | sessão | C1–C5 ATENDIDO; checar_mudancas OK |
 
 ## 5. Riscos
@@ -146,3 +148,8 @@
 - **Verificado:** C16, C17; checar_estado e teste_checar_estado OK; navegador claro/escuro.
 - **Sem lacuna:** `IMPROVEMENT_LEDGER.md` só nasce no modo multiagente; `PRODUCT.md`/`DESIGN.md` nascem no planejamento de projeto com tela (planejar-tarefa).
 - **Ficou para a próxima:** catálogo sem itens "parcial" ou "a definir"; próximas telas só quando um projeto pedir.
+
+### S01 (calendário do Kan) — 2026-12-24 16:07
+- **Feito:** a skill só tratava a visão de listas; li `ViewToggle.tsx` e `CalendarView.tsx` do Kan e registrei o alternador Listas/Calendário (visão no endereço) e o calendário do mês (sem semana; só itens com data; até 3 por dia + "+N mais"; arrastar muda a data; celular com pontos e lista do dia). Regras nossas além do Kan: `aria-pressed`, "+N mais" como botão, mudar data pelo menu (arraste não funciona por teclado). Na tela de validação, corrigi duas causas antigas de rolagem lateral em 375 px (texto oculto escapando do quadro; abas de configurações).
+- **Verificado:** C18 no navegador (claro, escuro, mês seguinte e "Hoje"; 375 px sem rolagem lateral, medido por script).
+- **Não verificado:** a tela mostra a grade compacta do celular, mas não o painel da lista do dia; a captura em 375 px saiu cinza (limitação da prévia), conferi por medidas.
