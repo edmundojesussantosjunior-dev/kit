@@ -28,6 +28,8 @@
 | C9 | Kit exige versionar os arquivos de controle e o checador confere | AGENTS.md + teste_checar_estado | ATENDIDO | AGENTS.md (Regra de ouro e Fim da sessão); checar_estado: ERRO se ignorado, AVISO se fora do git; 2 testes novos, 8/8 OK |
 | C10 | Assistente em etapas e lista de notificações com regras e status "coberta", mostrados na tela | leitura + navegador | ATENDIDO | SKILL.md §7 e §9; navegador claro/escuro, 1280 px (etapas) e 686 px ("Etapa 2 de 4"), console limpo |
 | C11 | Setas dos indicadores: queda com seta para baixo vermelha; 0% com traço, sem seta | navegador | ATENDIDO | pedido do usuário; tela e SKILL.md §7 Painel |
+| C12 | Regras "derivadas" de login, erros, tabela, banner, upload e wizard confrontadas com o código do Kan (GitHub kanbn/kan) | leitura + navegador | ATENDIDO | SKILL.md §7/§9/§15 marcam "conferida com o Kan"; tela claro/escuro, console limpo |
+| C13 | Nenhum texto funcional abaixo de 11 px | grep + hook | ATENDIDO | SKILL.md §2 piso; tela sem 10px/.75rem; hook de design caiu de 34 para 2 avisos (justificados) |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -56,6 +58,8 @@
 | 9 | Regra + checador: arquivos de controle no git | AGENTS.md, tools/checar_estado.py, tools/teste_checar_estado.py | C9 | — | não | VERIFICADA | sessão | C9 |
 | 10 | F: assistente em etapas e notificações | padrao-design-sistemas/SKILL.md, validacao-tema.html | C10 | 8 | não | VERIFICADA | sessão | C10 |
 | 11 | F: setas dos indicadores | idem | C11 | 6 | não | VERIFICADA | sessão | C11 |
+| 12 | F: confronto com o código do Kan | idem | C12 | — | não | VERIFICADA | sessão | C12 |
+| 13 | F: piso de 11 px | idem | C13 | — | não | VERIFICADA | sessão | C13 |
 | 5 | Verificação final contra os critérios da §2 | — | Todos os C* em ATENDIDO | todas | não | VERIFICADA | sessão | C1–C5 ATENDIDO; checar_mudancas OK |
 
 ## 5. Riscos
@@ -114,3 +118,9 @@
 - **Decidido:** D7 (corrige D5).
 - **Aprendizado levado ao kit (só no encerramento):** depurar-falha: nada novo; proteger-sistema: nada novo; padrao-design-sistemas: wizard e notificações "coberta (derivada)" — catálogo sem telas "a definir"; regra e linha de prática das setas; kit: arquivos de controle versionados (regra + checador). Lição da sessão: conferir a origem de uma saída antes de concluir (a listagem de outra pasta foi lida como `.gitignore`).
 - **Ficou para a próxima:** confrontar as regras "derivadas" com o Kan; decidir se o piso de texto sobe para 11 px.
+
+### S01 (confronto com o Kan e piso de 11 px) — 2026-12-24 15:20
+- **Feito:** li no GitHub o código do Kan (auth, 404, ApiUnavailableBanner, members, AttachmentUpload, ImportBoardsForm) e alinhei a skill e a tela: login com coluna de 320 px e erro abaixo do campo, 404 à esquerda e sem ícone, tabela sem caixa, banner de sistema vermelho fixo, anexo simples por clipe, wizard de 2 etapas sem indicador; erro de texto `red-600`/`red-400`. Piso de 11 px para texto funcional.
+- **Verificado:** C12, C13 no navegador (claro e escuro), console limpo.
+- **Decidido:** a fonte de verdade é o código do Kan no GitHub, não o container (pedido do usuário).
+- **Ficou para a próxima:** conferir no Kan os componentes Button e Input e o painel inicial (sem modelo no Kan).

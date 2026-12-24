@@ -37,11 +37,12 @@ Princípios: **sóbrio, monocromático, denso, sem enfeite**. Quase tudo é cinz
 | Título de modal / seção (H2) | `text-sm font-semibold` | 11,2 | 600 |
 | Título de linha de configuração | `text-sm font-medium` | 11,2 | 500 |
 | Texto padrão, itens de menu lateral, inputs, botões | `text-sm` (= 0.8rem) | 11,2 | 400 / botões 600 |
-| Itens de dropdown, abas, descrições, ajuda | `text-xs` | 10,5 | 400 (abas 500) |
+| Itens de dropdown, abas, descrições, ajuda | `text-xs` (redefinido para 11 px, ver piso abaixo) | 11 | 400 (abas 500) |
 | Toasts | `text-[12px]` | 12 | título 700, corpo 400 |
-| Contadores, badges | `text-[11px]` / `text-[10px]` | 11 / 10 | 500 |
+| Contadores, badges | `text-[11px]` | 11 | 500 |
 
 - Atenção: `text-sm` foi redefinido para **0.8rem e não define line-height** (herda do pai). Use `leading-6` quando precisar.
+- **Piso de 11 px para todo texto funcional** (rótulos, botões, itens, descrições, metadados, badges, atalhos). No Kan, `text-xs` vale 10,5 px e badges usam 10 px; em nossos projetos o tema redefine `fontSize.xs` para `11px` e não existe `text-[10px]`. Nada abaixo de 11 px, exceto texto oculto para leitor de tela.
 - Títulos sempre `tracking-tight`. Nada de caixa-alta, nada de itálico decorativo.
 - Cor do texto: principal `text-neutral-900` / escuro `dark:text-dark-1000`; secundário `text-light-900` / `dark:text-dark-900`; terciário `text-light-800` / `dark:text-dark-800`. Placeholder `text-gray-400` (inputs) ou `#707070` (editores).
 
@@ -69,7 +70,7 @@ Papéis:
 
 Cores de acento (uso restrito):
 - **Índigo** `indigo-600/700`: toggle ligado, checkbox marcado, avatar/ícone do workspace (`bg-indigo-700` com inicial branca).
-- **Vermelho** `red-500` texto de erro; `red-400` ícone de toast de erro.
+- **Vermelho** `red-600` (escuro `red-400`) texto de erro, como no Kan; `red-400` ícone de toast de erro.
 - **Verde** `green-400` ícone de toast de sucesso.
 - **Âmbar** `amber-500` só no ícone de alerta de aviso (banner).
 - **Azul** `blue-600` / `dark:blue-300` só para links em texto corrido.
@@ -150,20 +151,20 @@ Ordem fixa, de cima para baixo:
 - Carregando: blocos `animate-pulse rounded bg-light-300 dark:bg-dark-300` (colunas grandes `bg-light-200 dark:bg-dark-100`) no formato do conteúdo, nunca spinner de tela inteira.
 - Vazio: `flex flex-col items-center justify-center pb-[150px]`, ícone Heroicon outline 28–40 px `text-light-800 dark:text-dark-800`, título `text-sm font-medium text-light-1000 dark:text-dark-1000` (`mt-3 mb-1`), frase `text-xs text-light-900 dark:text-dark-900`, botão primário abaixo (`space-y-5`).
 
-**Autenticação (login, cadastro, recuperar senha)** — *derivada: o Kan só define a coluna*
-- Tela sem sidebar. Fundo `bg-light-100 dark:bg-dark-50`; coluna `mx-auto w-full max-w-[350px] px-5 pt-[15vh] space-y-5`.
-- Topo: nome do sistema (16 px bold `tracking-tight`, centralizado), H1 `text-base font-bold tracking-tight` ("Entrar na sua conta") e frase `text-xs text-light-900 dark:text-dark-900`.
-- Botões sociais (se houver): secundários `w-full`, tamanho `lg`; depois separador "ou"; depois os campos.
-- Campos E-mail e Senha (com olho). "Esqueci a senha" fica na linha do rótulo da senha, à direita, `text-xs text-light-900 hover:underline` (link de navegação é cinza; azul só em texto corrido).
-- Ação: botão primário `w-full` tamanho `lg`, com spinner durante o envio. Abaixo, `text-xs text-center`: "Não tem conta? **Criar conta**".
-- Erro de credencial: **banner de erro** acima dos campos, mensagem única ("E-mail ou senha incorretos") — nunca dizer qual dos dois errou. Erro de formato continua abaixo do campo.
-- Cadastro: mesmo layout; campos Nome, E-mail, Senha; regra da senha em `text-xs text-light-900` abaixo do campo, antes de errar.
-- Recuperar senha: só E-mail + "Enviar link"; depois, o mesmo bloco troca por estado de sucesso (ícone `HiOutlineEnvelope` 28 px, "Verifique seu e-mail", "Voltar para entrar"). A mensagem é a mesma exista ou não a conta.
+**Autenticação (login, cadastro, recuperar senha)** — *conferida com o Kan (`views/auth`, `components/AuthForm.tsx`)*
+- Tela sem sidebar. `main` com fundo de gradiente sutil (`auth-gradient`), `flex min-h-screen flex-col items-center px-5 pt-20 pb-10 sm:justify-center sm:pt-10`; coluna `w-full max-w-[320px]`.
+- Topo: nome do sistema `mb-8 block text-center text-sm font-bold tracking-tight text-light-1000`; título `mb-8 text-center text-xl font-semibold tracking-tight text-light-1000` ("Bem-vindo de volta", "Esqueceu a senha?", "Criar conta"). Sem subtítulo.
+- Formulário `space-y-5`: botões sociais `space-y-2`, cada um `fullWidth` com ícone à esquerda ("Continuar com Google"); separador `mb-5 flex w-full items-center gap-3` com linhas `h-px w-full bg-light-400 dark:bg-dark-300` e "ou" em `text-xs text-light-900`; depois os campos (placeholder "Digite seu e-mail").
+- "Esqueceu a senha?" fica **abaixo** do campo de senha, à direita: `mt-2 flex justify-end` > `text-xs text-light-900 hover:text-light-1000`.
+- Erros **abaixo do campo**: `mt-2 text-xs text-red-600 dark:text-red-400`; erro do formulário (credencial) usa a mesma classe, abaixo dos campos. *Regra nossa, além do Kan:* mensagem única "E-mail ou senha incorretos" — nunca dizer qual dos dois errou.
+- Ação: `mt-4`, botão `fullWidth` com spinner (`isLoading`); no login, variante **secundária** ("Continuar com e-mail"); em recuperar senha, primária ("Enviar link"). Sucesso de login vai para toast.
+- Rodapé `mt-8 text-center text-xs text-light-900`: "Não tem conta?" + link `font-medium text-light-1000 hover:underline` ("Criar conta"; em recuperar: "Lembrou a senha? Entrar").
+- Enviado (recuperar senha, link mágico): o título vira "Verifique seu e-mail" e o formulário vira um parágrafo `text-center text-sm text-light-900`. *Regra nossa:* o texto é o mesmo exista ou não a conta.
 
-**Páginas de erro (404, 500, sem permissão)** — *derivada do estado vazio*
-- Logado: dentro do layout mestre, no painel. Deslogado: fundo da tela de autenticação.
-- Bloco centralizado `flex flex-col items-center text-center pt-[15vh]`: ícone outline 40 px `text-light-800` (404 `HiOutlineMagnifyingGlass`, 500 `HiOutlineExclamationTriangle`, 403 `HiOutlineLockClosed`); código `mt-3 text-[11px] font-medium text-light-900` ("Erro 404"); título `text-base font-bold tracking-tight`; frase `text-sm text-light-900 max-w-[360px]`; ações `mt-5 flex gap-2`.
-- Ações: 404 primário "Voltar ao início"; 500 secundário "Tentar de novo" + primário "Voltar ao início" e, abaixo, código de referência `text-xs font-mono text-light-800` para o suporte; 403 secundário "Voltar" + primário "Pedir acesso". Nunca mostrar pilha de erro ou detalhe técnico.
+**Páginas de erro (404, 500, sem permissão)** — *404 conferida com o Kan (`pages/404.tsx`); 500 e 403 derivadas dela*
+- Bloco **alinhado à esquerda**, sem ícone nem ilustração: `flex min-h-[70vh] flex-col justify-center px-4 pt-36 pb-24` (dentro do painel, quando logado).
+- Código `text-sm font-medium text-light-900 dark:text-dark-800` ("404"); título `mt-4 text-2xl lg:text-3xl font-semibold tracking-[-0.03em] text-light-1000`; frase `mt-3 max-w-[420px] text-sm text-pretty text-light-900`; ações `mt-8 flex flex-wrap items-center gap-3`.
+- 404: primário "Ir para o início" com `HiArrowRight` 16 px à direita + secundário "Ir para quadros". 500 (derivada): primário "Tentar de novo" + secundário "Ir para o início" e código de referência `mt-6 text-xs font-mono text-light-800`. 403 (derivada): primário "Pedir acesso" + secundário "Voltar". Nunca mostrar pilha de erro ou detalhe técnico.
 
 **Painel inicial com indicadores (dashboard)** — *derivada: cards do Kan + regras de visualização*
 - Mesmo container de 1100 px. Cabeçalho: H1 à esquerda; à direita, **uma linha de filtros** (período em `Listbox`, ex.: "Últimos 30 dias") que vale para todos os blocos abaixo.
@@ -175,41 +176,35 @@ Ordem fixa, de cima para baixo:
 - Abaixo dos gráficos: "Atividade recente" como lista ou tabela (§7 Tabela de dados), com link "Ver tudo".
 - Carregando: indicadores e gráfico em skeleton no formato final. Sem dados: estado vazio dentro do card, nunca gráfico zerado.
 
-**Assistente em etapas (wizard)** — *derivada: modal e abas*
-- Para tarefas de 3 a 5 etapas que dependem uma da outra (importar, configurar integração, primeiro acesso). Mais de 5 etapas: divida a tarefa; 2 etapas: um formulário só.
-- Em modal `lg` (800 px) ou página com container de 1100 px. Indicador no topo, abaixo do título: lista horizontal `flex gap-2`, cada etapa com círculo 20 px `rounded-full text-[11px] font-semibold` + rótulo `text-xs`:
+**Assistente em etapas (wizard)** — *2 etapas conferidas com o Kan (`ImportBoardsForm.tsx`); indicador para 3+ é derivado*
+- Até 2 etapas (como a importação do Kan): modal comum, **sem indicador**; cabeçalho com H2 `text-sm font-semibold` + link de ajuda + X; rodapé do modal (`mt-5 flex justify-end space-x-4 border-t border-light-400 px-5 py-4`); o botão final diz o resultado com contagem ("Importar quadros (3)") e fica desabilitado sem seleção.
+- 3 a 5 etapas (derivado): modal `lg` (800 px) ou página de 1100 px com indicador no topo, lista horizontal `flex gap-2`, círculo 20 px `rounded-full text-[11px] font-semibold` + rótulo `text-xs`:
   - feita: círculo `bg-light-1000 text-light-50` (escuro invertido) com `HiCheck` 12 px; clicável para voltar;
-  - atual: círculo com `ring-2 ring-light-1000`, rótulo `font-medium text-light-1000`, `aria-current="step"`;
-  - futura: círculo `ring-1 ring-light-600 text-light-900`, rótulo `text-light-900`; não clicável.
+  - atual: `ring-2 ring-light-1000`, rótulo `font-medium text-light-1000`, `aria-current="step"`;
+  - futura: `ring-1 ring-light-600 text-light-900`; não clicável;
   - entre etapas, linha `h-px flex-1 bg-light-300`. No celular, só "Etapa 2 de 4 · Rótulo" em `text-xs`.
-- Corpo: H2 da etapa + frase de ajuda `text-xs text-light-900`, campos como em qualquer formulário (§8).
-- Rodapé do modal (§9): "Voltar" fantasma à **esquerda** (oculto na primeira etapa); à direita "Cancelar" secundário e "Continuar" primário; na última etapa o primário diz o resultado ("Importar 42 cards"). Valida a etapa ao continuar; o erro fica no campo, sem avançar.
-- Última etapa pode ser um resumo com "Editar" por etapa. Fechar com dados preenchidos pede confirmação.
+- Rodapé: "Voltar" fantasma à **esquerda** (oculto na primeira etapa); à direita "Cancelar" e o primário ("Continuar"; na última, o resultado). Valida ao continuar; erro no campo. Mais de 5 etapas: divida a tarefa. Fechar com dados preenchidos pede confirmação.
 
-**Tabela de dados** — *derivada: listas do Kan + componentes desta skill*
-- Barra acima `mb-3 flex items-center justify-between gap-2`: busca à esquerda (input com lupa 16 px dentro, `max-w-[280px]`), filtros como **botões pílula** com `HiOutlineFunnel`; ações à direita.
-- Com linhas selecionadas, a barra mostra "N selecionados" (`text-sm font-medium`) + ações em massa (secundário; excluir destrutivo) + "Limpar seleção" fantasma.
-- Caixa `overflow-x-auto rounded-lg border border-light-300 dark:border-dark-300`; `table w-full text-sm`.
-- Cabeçalho `bg-light-100 dark:bg-dark-100`, `th px-3 py-2 text-left text-xs font-medium text-light-900 dark:text-dark-900`; coluna ordenável é botão com `HiChevronUpDown` 12 px (ativa: `HiChevronUp`/`HiChevronDown` e texto escuro) e `aria-sort`.
-- Linhas `divide-y divide-light-300 dark:divide-dark-300`, `td px-3 py-2.5`; hover `bg-light-100 dark:bg-dark-100`; selecionada `bg-light-200 dark:bg-dark-200`.
-- Primeira coluna: checkbox (`w-10`), com "selecionar todos" no cabeçalho. Números à direita com `tabular-nums`. Status como badge com ponto colorido. Ações da linha (`HiEllipsisHorizontal`) na última coluna, visíveis no hover.
-- Rodapé `flex items-center justify-between pt-3 text-xs text-light-900`: "1–10 de 42" à esquerda; à direita "Linhas por página" (select pequeno) e botões fantasma de ícone Anterior/Próxima (`HiChevronLeft`/`Right`), desabilitados nas pontas.
-- Carregando: 5 linhas skeleton (`h-4 animate-pulse rounded bg-light-300`). Vazio: estado vazio dentro da caixa. Busca sem resultado: "Nenhum resultado para "x"" + "Limpar filtros" fantasma.
-- Mobile: rolagem horizontal; primeira coluna de dados fixa (`sticky left-0` com o fundo da linha).
+**Tabela de dados** — *base conferida com o Kan (`views/members`); busca, filtro, ordenação, seleção e paginação são derivadas*
+- Base (Kan): página de 1100 px; `mt-8 flow-root` > `overflow-x-auto` > `table min-w-full` **sem caixa nem fundo no cabeçalho**. `thead border-b border-light-400 dark:border-dark-300`; `th px-2 pb-2 text-left text-xs font-medium text-light-900`; `tbody divide-y divide-light-300 dark:divide-dark-200`; linha `group/row h-14 transition-colors hover:bg-light-200 dark:hover:bg-dark-100`; célula `px-2`.
+- Célula de pessoa: avatar pequeno + nome `truncate text-sm font-medium` + e-mail `truncate text-xs text-light-900`. Status como badge preenchido `inline-flex items-center rounded-full bg-light-300 px-2 py-0.5 text-[11px] text-light-950` (escuro `bg-dark-200 text-dark-900`).
+- Ações da linha: `HiEllipsisHorizontal` em botão `h-6 w-6`, menu de contexto; `md:opacity-0 md:group-hover/row:opacity-100` (sempre visível no toque). Ação principal no cabeçalho da página ("Convidar", `size="sm"`).
+- Carregando: 3 linhas skeleton `animate-pulse`.
+- Derivado (quando a lista cresce): barra acima `mb-3 flex items-center justify-between gap-2` com busca (lupa 16 px, `max-w-[280px]`) e filtros em botões pílula (`HiOutlineFunnel`); com seleção, "N selecionados" + ações em massa + "Limpar seleção"; checkbox na primeira coluna; coluna ordenável como botão com `HiChevronUpDown` 12 px e `aria-sort`; números à direita com `tabular-nums`; rodapé `pt-3 text-xs text-light-900` com "1–10 de 42", linhas por página e Anterior/Próxima; vazio e "Nenhum resultado para "x"" + "Limpar filtros"; no celular, primeira coluna de dados `sticky left-0`.
 
 ## 8. Formulários
 
 - **SettingsRow** (configuração): título `text-sm font-medium` + descrição `text-xs text-light-900 max-w-[440px]` à esquerda, controle à direita (`shrink-0`). Variante `stacked`: título em cima, campo embaixo. Salvamento por campo (sem botão "Salvar" global quando possível).
 - **Input:** `block w-full rounded-md border-0 bg-transparent py-1.5 text-sm ring-1 ring-inset ring-light-600 focus:ring-2 focus:ring-light-700` (escuro `ring-dark-600 / focus:ring-dark-700`). Prefixo opcional colado à esquerda (`rounded-l-md border border-r-0`). Senha com olho (`HiOutlineEye` / `HiOutlineEyeSlash`) à direita.
 - **Textarea:** `min-h-[70px] px-3 py-1.5 rounded-md ring-1 ring-inset ring-light-600`, foco `focus:ring-2 focus:ring-light-600` (escuro `dark:ring-dark-600 dark:focus:ring-dark-700`), `sm:text-sm sm:leading-6`.
-- Rótulo acima do campo em `text-sm font-medium text-neutral-900 dark:text-dark-1000`, erro abaixo em `text-xs text-red-500` (igual nos dois temas), coluna `flex flex-col gap-1`.
+- Rótulo acima do campo em `text-sm font-medium text-neutral-900 dark:text-dark-1000`, erro abaixo em `mt-2 text-xs text-red-600 dark:text-red-400`, coluna `flex flex-col gap-1`.
 - **Select:** `Listbox` com botão `rounded-lg bg-light-50 py-2 pl-3 pr-10 text-sm ring-1 ring-light-300 shadow-xs` e `HiChevronDown` 16 px à direita (escuro `dark:bg-dark-50 dark:ring-dark-300 dark:text-dark-1000`); opções com estilo de item de dropdown e `HiCheck` na selecionada.
 - **Toggle:** pequeno, `h-4 w-6`, desligado `bg-light-800 dark:bg-dark-800`, transição 200 ms, ligado `bg-indigo-600`, bolinha 12 px branca; rótulo opcional `text-xs` antes ou depois.
 - **Checkbox:** 14×14 px, `rounded-[4px] border-light-500 dark:border-dark-500`, marcado `bg-indigo-600`.
-- **Estados obrigatórios de todo controle:** normal, hover, foco (ring 2 px), preenchido, erro (ring `red-500` + mensagem abaixo), desabilitado (`opacity-60`, sem hover) e, quando houver, carregando. Toggle e checkbox: ligado, desligado e desabilitado. Ao validar o padrão, mostre os estados **lado a lado** (toggle ligado ao lado do desligado, campo normal ao lado do com erro), nunca só o estado padrão.
+- **Estados obrigatórios de todo controle:** normal, hover, foco (ring 2 px), preenchido, erro (ring `red-500` + mensagem `red-600`/`red-400` abaixo), desabilitado (`opacity-60`, sem hover) e, quando houver, carregando. Toggle e checkbox: ligado, desligado e desabilitado. Ao validar o padrão, mostre os estados **lado a lado** (toggle ligado ao lado do desligado, campo normal ao lado do com erro), nunca só o estado padrão.
 - **Validação:** ao sair do campo ou ao enviar, nunca a cada tecla; a mensagem diz o que fazer ("Mínimo de 3 caracteres"), não só "inválido".
 - **Botões "pílula" de atributo** (dentro de formulários de criação): `rounded-md px-2 py-1 text-xs ring-1 ring-inset ring-light-500 text-light-900 hover:bg-light-200` (escuro `dark:ring-dark-600 dark:text-dark-950 dark:hover:bg-dark-300`).
-- Formulário de autenticação: coluna única centralizada, `space-y-5`, botões sociais em cima, separador "ou" (linha `h-px` + texto `text-sm`), e-mail embaixo; fundo com gradiente/grão sutil.
+- Formulário de autenticação: ver §7 Autenticação.
 
 ## 9. Componentes
 
@@ -235,24 +230,24 @@ Ordem fixa, de cima para baixo:
 
 **Toast (Popup)** — canto **inferior direito** (no mobile centralizado embaixo), `max-w-[350px] rounded-xl border border-light-400 bg-light-50 p-4 shadow-lg` (escuro `border-dark-300 bg-dark-100`), ícone 20 px (sucesso `HiOutlineCheckCircle` verde-400, erro `HiOutlineExclamationCircle` vermelho-400), título bold 12 px `neutral-900`/`dark-950` + texto 12 px `neutral-500`/`dark-900`, X 16 px no canto superior direito.
 
-**Alerta em linha (banner)** — *derivada do toast*
-- Para avisos que ficam na tela (erro de envio, plano vencendo, modo somente leitura). Toast é para confirmação passageira; banner é para o que exige atenção ou ação.
-- `flex items-start gap-3 rounded-lg border border-light-300 bg-light-50 px-4 py-3` (escuro `border-dark-300 bg-dark-100`); posição: topo do conteúdo, abaixo do cabeçalho da página, `mb-6`; em formulário, acima dos campos.
-- Cor **só no ícone** 16 px: info `HiOutlineInformationCircle` `text-light-900`, sucesso `HiOutlineCheckCircle` `green-400`, aviso `HiOutlineExclamationTriangle` `amber-500`, erro `HiOutlineExclamationCircle` `red-400`. Superfície e texto continuam cinza.
-- Texto: título `text-sm font-medium` + descrição `text-xs text-light-900 dark:text-dark-900`; ação opcional à direita (botão `xs` secundário) e X 14 px se puder ser dispensado. Erro usa `role="alert"`; os demais `role="status"`.
+**Alertas fixos (banner)**
+- **Banner de sistema** — *conferido com o Kan (`ApiUnavailableBanner.tsx`)*: falha que afeta a aplicação inteira (API fora do ar, manutenção). `role="alert"`, `fixed inset-x-0 top-0 z-50 border-b border-red-300 bg-red-50 px-4 py-3 text-center text-sm text-red-900` (escuro `border-red-900 bg-red-950 text-red-100`), sem ícone; link de ajuda `font-semibold underline`. Some sozinho quando a falha passa.
+- **Alerta em linha** — *derivado do toast*: aviso que fica na tela, ligado a uma página ou formulário (plano vencendo, somente leitura, falha ao salvar). `flex items-start gap-3 rounded-lg border border-light-300 bg-light-50 px-4 py-3` (escuro `border-dark-300 bg-dark-100`), topo do conteúdo `mb-6`. Cor **só no ícone** 16 px: info `HiOutlineInformationCircle` `text-light-900`, sucesso `HiOutlineCheckCircle` `green-400`, aviso `HiOutlineExclamationTriangle` `amber-500`, erro `HiOutlineExclamationCircle` `red-400`. Título `text-sm font-medium` + descrição `text-xs text-light-900`; ação `xs` à direita e X se dispensável. Erro `role="alert"`, demais `role="status"`.
+- Toast é para confirmação passageira; banner, para o que exige atenção.
 
-**Upload de arquivo** — *derivada: estado vazio + itens de lista*
-- Zona de soltar: `flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-light-600 bg-light-50 px-6 py-8 text-center` (escuro `border-dark-600 bg-dark-50`); ícone `HiOutlineArrowUpTray` 24 px `text-light-800`; texto `text-sm` "Arraste arquivos ou **escolha no computador**" (trecho em `font-semibold underline`); ajuda `text-xs text-light-900` com tipos e tamanho máximo ("PDF, PNG ou JPG até 10 MB").
+**Upload de arquivo** — *anexo simples conferido com o Kan (`AttachmentUpload.tsx`); zona de soltar com lista é derivada*
+- Anexo simples (Kan): botão de ícone fantasma (clipe) que abre `input type=file` oculto; a área ao redor aceita soltar arquivo: `rounded-lg border-2 border-dashed border-transparent transition-colors`, arrastando `border-light-300 bg-light-100` (escuro `border-dark-300 bg-dark-100`). Enviando: spinner no botão. Sucesso e erro em toast ("Falha no envio").
+- Zona de soltar (derivada, para formulários com vários arquivos): `flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-light-600 bg-light-50 px-6 py-8 text-center` (escuro `border-dark-600 bg-dark-50`); ícone `HiOutlineArrowUpTray` 24 px `text-light-800`; texto `text-sm` "Arraste arquivos ou **escolha no computador**" (trecho em `font-semibold underline`); ajuda `text-xs text-light-900` com tipos e tamanho máximo ("PDF, PNG ou JPG até 10 MB").
 - Arrastando por cima: `border-light-800 bg-light-100` (escuro `border-dark-800 bg-dark-100`). A zona é um botão focável (Enter/Espaço abre o seletor); o `input type=file` fica `sr-only`.
 - Lista abaixo `mt-3 space-y-2`; item `flex items-center gap-3 rounded-md border border-light-300 px-3 py-2 text-sm` (escuro `border-dark-300`): `HiOutlineDocument` 16 px, nome com `truncate` + tamanho `text-xs text-light-900`, e à direita o estado:
   - enviando: barra `h-1 w-24 rounded-full bg-light-300` com preenchimento `bg-light-1000` (escuro `bg-dark-300` / `bg-dark-1000`) + porcentagem `text-xs tabular-nums`, botão X para cancelar;
   - concluído: `HiOutlineCheckCircle` 16 px `green-400` + X para remover;
-  - erro: mensagem `text-xs text-red-500` que diz o motivo ("Maior que 10 MB") + botão `xs` "Tentar de novo" quando fizer sentido.
+  - erro: mensagem `text-xs text-red-600 dark:text-red-400` que diz o motivo ("Maior que 10 MB") + botão `xs` "Tentar de novo" quando fizer sentido.
 - Tipo e tamanho são conferidos antes de enviar e de novo no servidor (skill `proteger-sistema`); o nome do arquivo é mostrado como texto, nunca como HTML.
 - Em formulário ou modal, a mesma zona ocupa a largura do campo, com rótulo acima como qualquer campo.
 
 **Lista de notificações** — *derivada: dropdown e itens de lista*
-- Gatilho: botão de ícone `HiOutlineBell` 16 px na sidebar, ao lado da busca; com não lidas, ponto `h-2 w-2 rounded-full bg-indigo-600` no canto (contagem só se > 0, em `text-[10px]` dentro de badge). `aria-label` com a contagem ("Notificações, 3 não lidas").
+- Gatilho: botão de ícone `HiOutlineBell` 16 px na sidebar, ao lado da busca; com não lidas, ponto `h-2 w-2 rounded-full bg-indigo-600` no canto (contagem só se > 0, em `text-[11px]` dentro de badge). `aria-label` com a contagem ("Notificações, 3 não lidas").
 - Painel flutuante `w-[360px] max-h-[480px]` com a caixa do dropdown (§9 Dropdown), `p-0`. Cabeçalho `flex justify-between px-4 py-3 border-b`: H2 "Notificações" + botão fantasma `xs` "Marcar todas como lidas". Abas opcionais "Todas" / "Não lidas" (§9 Abas).
 - Item `flex gap-3 px-4 py-3 text-sm hover:bg-light-200` (escuro `hover:bg-dark-400`), separados por `divide-y divide-light-200`: avatar 24 px ou ícone do tipo; texto com **quem** em `font-medium` + o que aconteceu; tempo relativo `text-xs text-light-900` ("há 5 min", com a data completa no `title`). Não lida: ponto índigo 8 px à direita e texto `text-light-1000`; lida: texto `text-light-900`, sem ponto. Clicar abre o item e marca como lida.
 - Agrupamento por "Hoje", "Ontem", "Antes" em `px-4 pt-3 pb-1 text-[11px] font-medium text-light-900`.
@@ -261,7 +256,7 @@ Ordem fixa, de cima para baixo:
 
 **Tooltip** — `rounded-md border border-light-600 bg-white px-2 py-1 text-sm shadow-lg`, seta da mesma cor da borda.
 
-**Badge** — `rounded-full px-2 py-1 text-[10px] font-medium ring-1 ring-inset ring-light-600 text-neutral-600 gap-x-1.5` (escuro `dark:text-dark-1000 dark:ring-dark-800`).
+**Badge** — `rounded-full px-2 py-1 text-[11px] font-medium ring-1 ring-inset ring-light-600 text-neutral-600 gap-x-1.5` (escuro `dark:text-dark-1000 dark:ring-dark-800`).
 
 **Avatar** — redondo; 24 px na sidebar; sem foto = iniciais brancas em fundo colorido ou ícone de silhueta em `bg-light-400`.
 
@@ -325,16 +320,16 @@ O objetivo é cobrir toda tela comum de sistema. Status: **coberta** (regras com
 | Confirmação de exclusão | coberta | §9 Modal |
 | Toast de sucesso/erro | coberta | §9 Toast |
 | Carregamento (skeleton) e vazio | coberta | §7 Estados |
-| Login / cadastro / recuperar senha | coberta (derivada) | §7 Autenticação |
+| Login / cadastro / recuperar senha | coberta (Kan) | §7 Autenticação |
 | Formulário de página inteira (cadastro longo) | parcial | faltam agrupamento em seções, largura máxima, posição dos botões, aviso de alterações não salvas |
 | Busca / paleta de comandos | parcial | §9 cita; falta anatomia |
 | Perfil do usuário | parcial | via Configurações → Conta |
-| Tabela de dados (ordenar, filtrar, paginar, seleção em massa) | coberta (derivada) | §7 Tabela de dados |
-| Alerta em linha / banner (aviso, erro, info) | coberta (derivada) | §9 Alerta em linha |
-| Erro 404 / 500 / sem permissão | coberta (derivada) | §7 Páginas de erro |
+| Tabela de dados (ordenar, filtrar, paginar, seleção em massa) | coberta (base Kan; extras derivados) | §7 Tabela de dados |
+| Alerta em linha / banner (aviso, erro, info) | coberta (sistema: Kan; em linha: derivado) | §9 Alertas fixos |
+| Erro 404 / 500 / sem permissão | coberta (404 Kan; 500/403 derivadas) | §7 Páginas de erro |
 | Painel inicial com indicadores (dashboard) | coberta (derivada) | §7 Painel inicial |
-| Upload de arquivo | coberta (derivada) | §9 Upload de arquivo |
-| Assistente em etapas (wizard) | coberta (derivada) | §7 Assistente em etapas |
+| Upload de arquivo | coberta (anexo Kan; zona derivada) | §9 Upload de arquivo |
+| Assistente em etapas (wizard) | coberta (2 etapas Kan; 3+ derivado) | §7 Assistente em etapas |
 | Lista de notificações | coberta (derivada) | §9 Lista de notificações |
 
 ## 16. Como esta skill evolui
@@ -359,7 +354,7 @@ Máximo de 10 linhas; para entrar outra, junte duas ou tire a menos útil.
 - Em CSS à mão, seletor genérico vaza para o componente novo sem erro no console (`.sel` do select virou a linha da tabela; `svg{stroke}` dos ícones contornou o gráfico): prefixe estados (`is-sel`), isole o componente (`#chart svg *{stroke:none}`) e confira posição e captura.
 - Indicador: seta vermelha aponta para baixo e 0% leva traço, não seta; métrica em que subir é ruim gera seta verde para cima com sentido de alerta — troque a métrica pelo seu oposto.
 - Gráfico de painel: valide a cor contra as duas superfícies antes de usar e mantenha cor só na marca e no ícone de variação; o número fica na cor de texto.
-- Telas sem modelo no Kan (login, banner, tabela, erros, painel) saem consistentes quando derivadas de um componente já coberto (estado vazio → erro; toast → banner); marque-as "derivada" no catálogo.
+- Derivar sem ler o código da referência erra o detalhe: ao conferir com o Kan, 404 era à esquerda e sem ícone, erro de login ficava abaixo do campo e a tabela não tinha caixa. Marque "derivada" e confronte com o código-fonte assim que puder.
 
 ## Fonte
 

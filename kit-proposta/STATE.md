@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 15:14
+- **Atualizado em:** 2026-12-24 15:20
 - **Sessão:** S01
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -18,11 +18,11 @@ Cobrir login/banner, tabela de dados e erros na skill `padrao-design-sistemas` e
 - **Etapa ou fase atual:** todas as etapas de PLAN.md §4 verificadas; fechamento feito
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** C1–C11 ATENDIDO (PLAN.md §2): catálogo da skill sem telas "a definir"; arquivos de controle versionados e conferidos pelo checador
+- **Última coisa concluída *e verificada*:** C1–C13 ATENDIDO (PLAN.md §2): regras derivadas confrontadas com o código do Kan; piso de 11 px
 
 ## Próxima ação
 
-Confrontar com o Kan (container kan-vod6) as regras marcadas "derivada" na §15 de `padrao-design-sistemas/SKILL.md`, começando por login.
+Pedir ao usuário o commit das mudanças de C12/C13; depois conferir Button e Input do Kan (`apps/web/src/components`).
 
 ## Em andamento (pode estar incompleto)
 
@@ -40,8 +40,8 @@ Nada.
 
 ## Não confiar sem checar
 
-- Tudo commitado no main local, sem push.
-- Regras marcadas "derivada" (login, banner, tabela, erros, painel, upload, wizard, notificações) não foram confrontadas com o Kan.
+- Mudanças de C12/C13 (SKILL.md, validacao-tema.html, PLAN.md, STATE.md) sem commit; main sem push.
+- Painel, notificações, 500/403 e extras da tabela seguem derivados (sem modelo no Kan).
 - A fonte Plus Jakarta Sans não carregou na prévia sem rede.
 
 ## Arquivos do projeto
