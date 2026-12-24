@@ -1,0 +1,116 @@
+# PLAN — Padrão de design de sistemas: cobrir as telas que faltam
+
+- **Criado em:** 2026-12-24
+- **Atualizado em:** 2026-12-24
+
+> As seções são atualizadas no lugar, exceto o **Diário**, que só recebe acréscimos (a entrada mais recente fica no fim).
+> Critérios e decisões registrados aqui não mudam em silêncio: mudar exige registro em "Decisões" com o motivo.
+
+## 1. Pedido e objetivo
+
+- **Pedido literal:** padronizar "todos, nessa ordem" (login e alerta em banner; tabela de dados; erros 404/500/sem permissão) na skill `padrao-design-sistemas`, acionando o kit-proposta, e citar, referenciar e melhorar o controle e a rodada de aprendizado e evolução das skills com essas criações.
+- **Objetivo por trás:** a skill de padrão deve cobrir toda tela comum de sistema e crescer a cada desenvolvimento, dentro do ciclo do kit (planejar → executar → verificar → evoluir).
+- **Definição de pronto:** `padrao-design-sistemas/SKILL.md` com regras concretas (classes, medidas, claro e escuro) para as três telas, catálogo §15 atualizado; `validacao-tema.html` mostrando as três telas nos dois temas; kit (AGENTS.md e skills de planejar/verificar) acionando a skill de padrão e incluindo-a na rodada de evolução.
+- **Restrições:** sem instalar nada; mudança mínima; edições pontuais nos arquivos do kit; valores só das escalas já definidas na skill.
+- **Fora de escopo:** dashboard, upload, wizard e notificações (seguem "a definir"); levar ao kit de origem `C:\Prompts` (aguarda o usuário, ver D3).
+
+## 2. Critérios de aceitação
+
+| ID | Critério | Como verificar | Status | Evidência |
+|---|---|---|---|---|
+| C1 | Login, cadastro e recuperar senha + alerta em banner com regras concretas (claro e escuro) e status "coberta" na §15 | leitura da SKILL.md §7/§9/§15 | ATENDIDO | SKILL.md §7 Autenticação, §9 Alerta em linha, §15 "coberta (derivada)" |
+| C2 | Tabela de dados (ordenar, filtrar, paginar, seleção em massa, vazio, carregando) com regras e status "coberta" | leitura da SKILL.md | ATENDIDO | SKILL.md §7 Tabela de dados; §15 |
+| C3 | Telas de erro 404/500/sem permissão com regras e status "coberta" | leitura da SKILL.md | ATENDIDO | SKILL.md §7 Páginas de erro; §15 |
+| C4 | `validacao-tema.html` mostra as três telas nos dois temas, sem erro no console, e o celular continua funcionando | navegador: claro, escuro, 375 px; console | ATENDIDO | navegador S01: capturas claro e escuro, console sem erros, seleção da tabela mostra barra em massa, gaveta abre e fecha em 375 px sem rolagem horizontal |
+| C6 | Painel inicial com indicadores: regras concretas, status "coberta", gráfico com hover e tabela equivalente na tela de validação, cor validada nos dois temas | leitura + navegador + validador de paleta | ATENDIDO | SKILL.md §7 Painel inicial; validate_palette PASS (indigo-600 claro, indigo-400 escuro); hover e "Ver como tabela" testados; 375 px sem rolagem lateral |
+| C7 | Tudo o que existe no C:\Prompts e falta no kit-proposta (versão 2.0) está trazido ou justificado | comparação por arquivo e por linha | ATENDIDO | só `.gitattributes` e `.gitignore` faltavam (trazidos; `.gitignore` sem PLAN/STATE, que no projeto são versionados); as demais linhas exclusivas do Prompts são versões antigas já reescritas no kit (retomada movida para AGENTS.md; exemplos de CLI tirados de propósito por não preferir modelo) |
+| C8 | Upload de arquivo: regras concretas, status "coberta", zona de soltar com estados na tela de validação, tipo e tamanho conferidos, nome exibido como texto | leitura + navegador | ATENDIDO | SKILL.md §9 Upload; navegador: arquivo grande e tipo errado recusados com motivo, nome com HTML exibido como texto (nenhum `img` criado), claro e escuro, console limpo |
+| C9 | Kit exige versionar os arquivos de controle e o checador confere | AGENTS.md + teste_checar_estado | ATENDIDO | AGENTS.md (Regra de ouro e Fim da sessão); checar_estado: ERRO se ignorado, AVISO se fora do git; 2 testes novos, 8/8 OK |
+| C10 | Assistente em etapas e lista de notificações com regras e status "coberta", mostrados na tela | leitura + navegador | ATENDIDO | SKILL.md §7 e §9; navegador claro/escuro, 1280 px (etapas) e 686 px ("Etapa 2 de 4"), console limpo |
+| C11 | Setas dos indicadores: queda com seta para baixo vermelha; 0% com traço, sem seta | navegador | ATENDIDO | pedido do usuário; tela e SKILL.md §7 Painel |
+| C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
+
+## 3. Decisões e premissas
+
+| ID | Decisão ou premissa | Por quê | Quem decidiu | Data | Reversível? |
+|---|---|---|---|---|---|
+| D1 | Modo SIMPLES (sem delegação) | o usuário não pediu multiagente | sessão | 2026-12-24 | sim |
+| D2 | A skill fica em `padrao-design-sistemas/` (não é movida para `.claude/skills/`); o kit a referencia por esse caminho | mudança mínima; mover é decisão do usuário | sessão | 2026-12-24 | sim |
+| D3 | Kit de origem = `C:\Prompts` (o kit-proposta é uma proposta dentro dele); levar as mudanças para lá só com pedido do usuário | regra "perguntar uma vez" do fim de sessão | sessão (pergunta aberta) | 2026-12-24 | sim |
+| D5 | Commit no branch `kit-proposta-padrao-design` com o autor dos commits anteriores; PLAN/STATE/CONSTRAINTS ficam fora | regra de não commitar no branch padrão; a raiz do repositório também não versiona o estado | sessão (usuário pediu commit) | 2026-12-24 | sim |
+| D6 | O kit-proposta é a versão 2.0 do C:\Prompts: o que falta vem do Prompts para o kit-proposta, e não o contrário | pedido do usuário | usuário | 2026-12-24 | não |
+| D7 | D5 corrigida: a raiz NÃO ignora PLAN/STATE (li a listagem de `.checkpoint/` como se fosse o `.gitignore`). Os arquivos de controle do kit-proposta passam a ser commitados | pilar do controle multiagente (usuário) | usuário | 2026-12-24 | não |
+| D4 | Telas sem modelo no Kan (tabela, erros, banner) são derivadas das regras existentes da skill, sem estilo novo | §16 da skill | sessão | 2026-12-24 | sim |
+
+## 4. Etapas (micro-tarefas)
+
+| # | Etapa | Arquivos permitidos | Verificar | Depende de | Paralelo? | Status | Responsável | Evidência / onde |
+|---|---|---|---|---|---|---|---|---|
+| 1 | F: login/cadastro/recuperar + alerta em banner | padrao-design-sistemas/SKILL.md, validacao-tema.html | C1 + tela | — | não | VERIFICADA | sessão | C1, C4 |
+| 2 | F: tabela de dados | idem | C2 + tela | 1 | não | VERIFICADA | sessão | C2, C4 (corrigido conflito `.sel`) |
+| 3 | F: erros 404/500/sem permissão | idem | C3 + tela | 2 | não | VERIFICADA | sessão | C3, C4 |
+| 4 | Kit aciona a skill de padrão e a inclui na evolução | AGENTS.md, planejar-tarefa/SKILL.md, verificar-e-entregar/SKILL.md | C5 | — | não | VERIFICADA | sessão | C5; também templates/plan.md |
+| 6 | F: painel inicial com indicadores | padrao-design-sistemas/SKILL.md, validacao-tema.html | C6 + tela | 3 | não | VERIFICADA | sessão | C6 (corrigido contorno herdado no gráfico) |
+| 7 | Trazer do C:\Prompts o que falta no kit-proposta | kit-proposta/.gitattributes, kit-proposta/.gitignore | C7 | — | não | VERIFICADA | sessão | C7 |
+| 8 | F: upload de arquivo | padrao-design-sistemas/SKILL.md, validacao-tema.html | C8 + tela | 6 | não | VERIFICADA | sessão | C8 |
+| 9 | Regra + checador: arquivos de controle no git | AGENTS.md, tools/checar_estado.py, tools/teste_checar_estado.py | C9 | — | não | VERIFICADA | sessão | C9 |
+| 10 | F: assistente em etapas e notificações | padrao-design-sistemas/SKILL.md, validacao-tema.html | C10 | 8 | não | VERIFICADA | sessão | C10 |
+| 11 | F: setas dos indicadores | idem | C11 | 6 | não | VERIFICADA | sessão | C11 |
+| 5 | Verificação final contra os critérios da §2 | — | Todos os C* em ATENDIDO | todas | não | VERIFICADA | sessão | C1–C5 ATENDIDO; checar_mudancas OK |
+
+## 5. Riscos
+
+| Risco | Irreversível? | Mitigação |
+|---|---|---|
+| Regra inventada que diverge do Kan | não | marcar como derivada (D4) e usar só escalas existentes |
+| Tela de login de exemplo confundida com real | não | dados fictícios, sem envio de formulário |
+
+## 6. Entregas
+
+| Entrega | Onde está | Como usar / rodar | Verificado (evidência) | Não verificado / limitações |
+|---|---|---|---|---|
+| Skill de padrão ampliada | `padrao-design-sistemas/SKILL.md` §7, §9, §15, §16 | lida pelo agente em toda tela (AGENTS.md) | C1–C3 | regras "derivadas" ainda não confrontadas com o Kan |
+| Tela de validação | `padrao-design-sistemas/validacao-tema.html` | abrir no navegador; tema no menu do usuário | C4 | sem internet a fonte não carrega; abas não viram select no celular |
+| Kit acionando a skill | `AGENTS.md`, planejar-tarefa, verificar-e-entregar, `templates/plan.md` | automático nas próximas sessões | C5 | não levado ao kit de origem (D3) |
+
+## 7. Diário de sessões (só acrescenta)
+
+### 2026-12-24 — S01
+
+- **Feito:** projeto iniciado; PLAN, STATE e CONSTRAINTS criados a partir dos templates.
+- **Verificado:** —
+- **Decidido:** D1, D2, D3, D4
+- **Aprendizado levado ao kit (só no encerramento):** depurar-falha: (pendente); proteger-sistema: (pendente)
+- **Ficou para a próxima:** —
+
+### 2026-12-24 — S01 (fechamento)
+
+- **Feito:** padronizadas na skill login/cadastro/recuperar senha, alerta em banner, tabela de dados e páginas de erro (§7, §9, catálogo §15); tela de validação com as quatro; kit passou a acionar a skill (AGENTS.md, planejar-tarefa, verificar-e-entregar, templates/plan.md).
+- **Verificado:** C1–C5 (navegador claro/escuro/375 px, console limpo; checar_mudancas e checar_estado OK).
+- **Decidido:** D1–D4.
+- **Aprendizado levado ao kit (só no encerramento):** depurar-falha: nada novo (o defeito `.sel` foi achado medindo posições, que a skill já pede); proteger-sistema: nada novo (login de exemplo segue as regras já existentes: mensagem única de credencial e de recuperação); padrao-design-sistemas: 4 telas "coberta (derivada)", ícone âmbar de aviso, 2 linhas em "O que a prática mostrou"; verificar-e-entregar: inspecionar posição, não só captura.
+- **Ficou para a próxima:** levar ao kit de origem `C:\Prompts` (D3, aguarda o usuário); telas ainda "a definir": dashboard, upload, wizard, notificações.
+
+### 2026-12-24 — S01 (dashboard)
+
+- **Feito:** commit 383a425 no branch `kit-proposta-padrao-design` (PLAN/STATE/CONSTRAINTS fora do commit, como o resto do repositório faz); painel inicial com indicadores padronizado na skill e na tela de validação.
+- **Verificado:** C6 (navegador claro/escuro/375 px, hover, tabela equivalente, console limpo; validador de paleta PASS).
+- **Decidido:** D5 (commit num branch novo, não no main; mesmo autor dos commits anteriores).
+- **Aprendizado levado ao kit (só no encerramento):** depurar-falha: nada novo (achado olhando a captura e o CSS herdado); proteger-sistema: nada novo; padrao-design-sistemas: painel "coberta (derivada)", linha de prática sobre seletor genérico generalizada (classe repetida e regra global), linha nova sobre cor de gráfico; verificar-e-entregar: a checagem de seletor vazado cita também regra global.
+- **Ficou para a próxima:** D3 (levar ao `C:\Prompts`); telas "a definir": upload, wizard, notificações.
+
+### 2026-12-24 — S01 (Prompts → kit 2.0, upload, merge)
+
+- **Feito:** comparado C:\Prompts com o kit-proposta (D6); trazidos `.gitattributes` e `.gitignore`; upload de arquivo padronizado na skill e na tela de validação; merge do branch no main pedido pelo usuário.
+- **Verificado:** C7, C8.
+- **Decidido:** D6; D3 respondida pelo usuário (o sentido é Prompts → kit-proposta).
+- **Aprendizado levado ao kit (só no encerramento):** depurar-falha: nada novo; proteger-sistema: nada novo (upload seguiu a regra existente de validar no navegador e no servidor; testado nome com HTML); padrao-design-sistemas: upload "coberta (derivada)" com a ligação explícita à proteger-sistema.
+- **Ficou para a próxima:** telas "a definir": assistente em etapas e lista de notificações.
+
+### 2026-12-24 — S01 (controle no git, wizard, notificações)
+
+- **Feito:** regra "arquivos de controle vão para o git" no AGENTS.md e no checador (com testes); assistente em etapas e lista de notificações na skill e na tela; setas dos indicadores corrigidas a pedido do usuário; commit incluindo PLAN/STATE/CONSTRAINTS; branch integrado apagado.
+- **Verificado:** C9, C10, C11; teste_checar_estado 8/8 e teste_checar_mudancas OK.
+- **Decidido:** D7 (corrige D5).
+- **Aprendizado levado ao kit (só no encerramento):** depurar-falha: nada novo; proteger-sistema: nada novo; padrao-design-sistemas: wizard e notificações "coberta (derivada)" — catálogo sem telas "a definir"; regra e linha de prática das setas; kit: arquivos de controle versionados (regra + checador). Lição da sessão: conferir a origem de uma saída antes de concluir (a listagem de outra pasta foi lida como `.gitignore`).
+- **Ficou para a próxima:** confrontar as regras "derivadas" com o Kan; decidir se o piso de texto sobe para 11 px.

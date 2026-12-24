@@ -18,6 +18,7 @@ Estas regras valem para qualquer harness (Claude Code, Codex, opencode, Cursor e
 - `PLAN.md` e `IMPROVEMENT_LEDGER.md` só recebem **edições pontuais**: trocar um campo, acrescentar uma linha ou um bloco. Nunca regrave o arquivo inteiro. `STATE.md` é o único reescrito por inteiro.
 - Se o checador acusar "histórico apagado", restaure a cópia indicada (`.checkpoint/` ou git) e reaplique só as mudanças desta sessão.
 - `CONSTRAINTS.md`, a régua de qualidade, também só recebe edições pontuais (veja "Régua de qualidade").
+- **Os arquivos de controle vão para o git.** `STATE.md`, `PLAN.md`, `IMPROVEMENT_LEDGER.md` e `CONSTRAINTS.md` são versionados junto com o código: são eles que permitem retomar, auditar atribuições e restaurar histórico apagado de outra sessão ou de outro agente. Nunca os coloque no `.gitignore`, e todo commit de trabalho leva também os arquivos de controle que o descrevem. O checador acusa arquivo de controle ignorado (`ERRO`) ou fora do git (`AVISO`). Ao copiar o kit para um projeto novo, não leve os arquivos de controle da pasta do kit: eles descrevem o trabalho no próprio kit.
 
 ## Contexto barato
 
@@ -86,7 +87,7 @@ O teste é: **uma sessão nova, só com `STATE.md`, sabe qual é a próxima aç�
 
 1. Atualize `STATE.md`: o estado atual, a próxima ação, o que está em andamento, as pendências e o que não foi verificado.
 2. Acrescente uma entrada ao Diário de `PLAN.md`: o que foi feito, verificado e decidido, e o que ficou para a próxima.
-3. Se houver mudanças sem commit, liste-as em `STATE.md` → "Não confiar sem checar". Faça commit só se o usuário tiver pedido.
+3. Se houver mudanças sem commit, liste-as em `STATE.md` → "Não confiar sem checar". Faça commit só se o usuário tiver pedido, e então inclua os arquivos de controle (veja "Regra de ouro").
 4. **No fechamento da sessão, evolua o kit** (numa pausa, pule este passo). Só entra o que vale para qualquer projeto; o que é deste projeto fica no `PLAN.md`.
    - Escolha os aprendizados que mudariam a próxima sessão, com evidência do que aconteceu. Se não houver, diga isso e siga.
    - Escreva-os **primeiro no kit deste projeto** (`AGENTS.md`, `MULTIAGENT_IMPROVEMENT_PROTOCOL.md`, `templates/`, as skills em `.claude/skills/` e o checador em `tools/`): edições pontuais, sem citar projeto, dado pessoal, caminho absoluto nem nome ou preferência de modelo: descreva o que a função exige, não quem a ocupa. Melhore uma regra existente antes de criar outra.

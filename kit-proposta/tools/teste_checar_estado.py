@@ -137,5 +137,18 @@ class Testes(unittest.TestCase):
         self.acusa("IMP-001 aparece em 2 blocos", blocos=finding("REOPENED") + finding("VERIFIED"))
 
 
+    def test_arquivo_de_controle_ignorado_pelo_git(self):
+        subprocess.run(["git", "init", "-q", self.dir], check=True)
+        with open(os.path.join(self.dir, ".gitignore"), "w", encoding="utf-8") as f:
+            f.write("STATE.md\nPLAN.md\n")
+        self.acusa("está ignorado pelo git")
+
+    def test_arquivo_de_controle_fora_do_commit_so_avisa(self):
+        subprocess.run(["git", "init", "-q", self.dir], check=True)
+        cod, saida = self.rodar()
+        self.assertEqual(cod, 0, saida)
+        self.assertIn("ainda não está no git", saida)
+
+
 if __name__ == "__main__":
     unittest.main()

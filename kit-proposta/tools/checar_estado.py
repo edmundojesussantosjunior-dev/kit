@@ -384,6 +384,23 @@ if RESUMO:
     print("Para detalhes, leia só a seção necessária (o bloco do finding, a §2 do PLAN), não o arquivo inteiro.")
     sys.exit(0)
 
+# ----------------------------------------------------------------- arquivos de controle no git
+def git(*args):
+    try:
+        return subprocess.run(["git", "-C", RAIZ, *args], capture_output=True, timeout=20).returncode
+    except Exception:
+        return None
+
+if git("rev-parse", "--is-inside-work-tree") == 0:
+    for nome in ARQUIVOS + ["CONSTRAINTS.md"]:
+        if not os.path.exists(os.path.join(RAIZ, nome)):
+            continue
+        if git("check-ignore", "-q", nome) == 0:
+            erro(nome, "está ignorado pelo git (.gitignore). Os arquivos de controle são a memória do projeto e "
+                       "precisam ser versionados: tire-os do .gitignore.")
+        elif git("ls-files", "--error-unmatch", nome) != 0:
+            aviso(nome, "ainda não está no git. Inclua-o no próximo commit, junto com o trabalho que ele descreve.")
+
 # ----------------------------------------------------------------- saída
 for linha in erros + avisos:
     print(linha)

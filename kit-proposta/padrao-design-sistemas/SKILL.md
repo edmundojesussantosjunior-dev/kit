@@ -167,13 +167,24 @@ Ordem fixa, de cima para baixo:
 
 **Painel inicial com indicadores (dashboard)** — *derivada: cards do Kan + regras de visualização*
 - Mesmo container de 1100 px. Cabeçalho: H1 à esquerda; à direita, **uma linha de filtros** (período em `Listbox`, ex.: "Últimos 30 dias") que vale para todos os blocos abaixo.
-- Linha de indicadores `grid grid-cols-2 md:grid-cols-4 gap-3 mb-6`. Cada um: `rounded-lg border border-light-300 bg-light-50 p-4` (escuro `border-dark-300 bg-dark-50`); rótulo `text-xs text-light-900`; valor `mt-1 text-[20px] font-bold tracking-tight tabular-nums`; variação `text-xs` com ícone 14 px (`HiArrowTrendingUp` / `HiArrowTrendingDown`) — a cor (`green-400` / `red-400`) fica **só no ícone**, o número continua na cor de texto — seguida de "vs. período anterior" em `text-light-800`.
+- Linha de indicadores `grid grid-cols-2 md:grid-cols-4 gap-3 mb-6`. Cada um: `rounded-lg border border-light-300 bg-light-50 p-4` (escuro `border-dark-300 bg-dark-50`); rótulo `text-xs text-light-900`; valor `mt-1 text-[20px] font-bold tracking-tight tabular-nums`; variação `text-xs` com ícone 14 px — alta: `HiArrowTrendingUp` `green-400`; queda: `HiArrowTrendingDown` `red-400`; sem variação (0%): `HiMinus` `text-light-900`, **nunca seta** — a direção da seta segue o sinal do número e a cor fica **só no ícone** (o número continua na cor de texto). Escolha indicadores em que subir é bom ("Entregues no prazo" em vez de "Atrasados"), para seta e cor não se contradizerem; seguida de "vs. período anterior" em `text-light-800`.
 - Gráficos em card igual ao indicador, com título `text-sm font-medium` + frase `text-xs text-light-900` e, à direita, botão fantasma `xs` "Ver como tabela" (toda visualização tem a tabela equivalente).
 - Cor do gráfico: uma série = um tom só (`indigo-600`; escuro `indigo-400`), sem legenda. Várias séries: ordem categórica fixa, legenda e paleta validada (skill de visualização, se o ambiente tiver). Nunca dois eixos Y, nunca pizza com mais de 5 fatias, nunca arco-íris.
 - Marcas: barras finas com topo arredondado 4 px e 2 px de espaço; linhas 2 px; grade horizontal `stroke-light-300 dark:stroke-dark-300`, sem grade vertical; rótulos de eixo `text-[11px] text-light-900`. Rótulo direto só no ponto que importa (máximo, último).
 - Hover: tooltip do padrão (§9 Tooltip) com período e valor; alvo de hover maior que a barra (coluna inteira).
 - Abaixo dos gráficos: "Atividade recente" como lista ou tabela (§7 Tabela de dados), com link "Ver tudo".
 - Carregando: indicadores e gráfico em skeleton no formato final. Sem dados: estado vazio dentro do card, nunca gráfico zerado.
+
+**Assistente em etapas (wizard)** — *derivada: modal e abas*
+- Para tarefas de 3 a 5 etapas que dependem uma da outra (importar, configurar integração, primeiro acesso). Mais de 5 etapas: divida a tarefa; 2 etapas: um formulário só.
+- Em modal `lg` (800 px) ou página com container de 1100 px. Indicador no topo, abaixo do título: lista horizontal `flex gap-2`, cada etapa com círculo 20 px `rounded-full text-[11px] font-semibold` + rótulo `text-xs`:
+  - feita: círculo `bg-light-1000 text-light-50` (escuro invertido) com `HiCheck` 12 px; clicável para voltar;
+  - atual: círculo com `ring-2 ring-light-1000`, rótulo `font-medium text-light-1000`, `aria-current="step"`;
+  - futura: círculo `ring-1 ring-light-600 text-light-900`, rótulo `text-light-900`; não clicável.
+  - entre etapas, linha `h-px flex-1 bg-light-300`. No celular, só "Etapa 2 de 4 · Rótulo" em `text-xs`.
+- Corpo: H2 da etapa + frase de ajuda `text-xs text-light-900`, campos como em qualquer formulário (§8).
+- Rodapé do modal (§9): "Voltar" fantasma à **esquerda** (oculto na primeira etapa); à direita "Cancelar" secundário e "Continuar" primário; na última etapa o primário diz o resultado ("Importar 42 cards"). Valida a etapa ao continuar; o erro fica no campo, sem avançar.
+- Última etapa pode ser um resumo com "Editar" por etapa. Fechar com dados preenchidos pede confirmação.
 
 **Tabela de dados** — *derivada: listas do Kan + componentes desta skill*
 - Barra acima `mb-3 flex items-center justify-between gap-2`: busca à esquerda (input com lupa 16 px dentro, `max-w-[280px]`), filtros como **botões pílula** com `HiOutlineFunnel`; ações à direita.
@@ -239,6 +250,14 @@ Ordem fixa, de cima para baixo:
   - erro: mensagem `text-xs text-red-500` que diz o motivo ("Maior que 10 MB") + botão `xs` "Tentar de novo" quando fizer sentido.
 - Tipo e tamanho são conferidos antes de enviar e de novo no servidor (skill `proteger-sistema`); o nome do arquivo é mostrado como texto, nunca como HTML.
 - Em formulário ou modal, a mesma zona ocupa a largura do campo, com rótulo acima como qualquer campo.
+
+**Lista de notificações** — *derivada: dropdown e itens de lista*
+- Gatilho: botão de ícone `HiOutlineBell` 16 px na sidebar, ao lado da busca; com não lidas, ponto `h-2 w-2 rounded-full bg-indigo-600` no canto (contagem só se > 0, em `text-[10px]` dentro de badge). `aria-label` com a contagem ("Notificações, 3 não lidas").
+- Painel flutuante `w-[360px] max-h-[480px]` com a caixa do dropdown (§9 Dropdown), `p-0`. Cabeçalho `flex justify-between px-4 py-3 border-b`: H2 "Notificações" + botão fantasma `xs` "Marcar todas como lidas". Abas opcionais "Todas" / "Não lidas" (§9 Abas).
+- Item `flex gap-3 px-4 py-3 text-sm hover:bg-light-200` (escuro `hover:bg-dark-400`), separados por `divide-y divide-light-200`: avatar 24 px ou ícone do tipo; texto com **quem** em `font-medium` + o que aconteceu; tempo relativo `text-xs text-light-900` ("há 5 min", com a data completa no `title`). Não lida: ponto índigo 8 px à direita e texto `text-light-1000`; lida: texto `text-light-900`, sem ponto. Clicar abre o item e marca como lida.
+- Agrupamento por "Hoje", "Ontem", "Antes" em `px-4 pt-3 pb-1 text-[11px] font-medium text-light-900`.
+- Vazio: estado vazio compacto (`HiOutlineBell` 24 px + "Nada novo por aqui"). Carregando: 3 itens skeleton. Rodapé opcional "Ver todas" levando à página com a mesma lista no container de 1100 px.
+- Fecha por Esc, clique fora e ao abrir um item; no celular vira gaveta pela direita (`w-80`).
 
 **Tooltip** — `rounded-md border border-light-600 bg-white px-2 py-1 text-sm shadow-lg`, seta da mesma cor da borda.
 
@@ -315,8 +334,8 @@ O objetivo é cobrir toda tela comum de sistema. Status: **coberta** (regras com
 | Erro 404 / 500 / sem permissão | coberta (derivada) | §7 Páginas de erro |
 | Painel inicial com indicadores (dashboard) | coberta (derivada) | §7 Painel inicial |
 | Upload de arquivo | coberta (derivada) | §9 Upload de arquivo |
-| Assistente em etapas (wizard) | a definir | |
-| Lista de notificações | a definir | |
+| Assistente em etapas (wizard) | coberta (derivada) | §7 Assistente em etapas |
+| Lista de notificações | coberta (derivada) | §9 Lista de notificações |
 
 ## 16. Como esta skill evolui
 
@@ -338,6 +357,7 @@ Máximo de 10 linhas; para entrar outra, junte duas ou tire a menos útil.
 - Tela de validação só prova o padrão se mostrar os dois temas e os estados lado a lado; o estado padrão sozinho esconde falhas.
 - Usar as classes da skill (Tailwind) diverge menos do padrão do que traduzir os valores para CSS à mão.
 - Em CSS à mão, seletor genérico vaza para o componente novo sem erro no console (`.sel` do select virou a linha da tabela; `svg{stroke}` dos ícones contornou o gráfico): prefixe estados (`is-sel`), isole o componente (`#chart svg *{stroke:none}`) e confira posição e captura.
+- Indicador: seta vermelha aponta para baixo e 0% leva traço, não seta; métrica em que subir é ruim gera seta verde para cima com sentido de alerta — troque a métrica pelo seu oposto.
 - Gráfico de painel: valide a cor contra as duas superfícies antes de usar e mantenha cor só na marca e no ícone de variação; o número fica na cor de texto.
 - Telas sem modelo no Kan (login, banner, tabela, erros, painel) saem consistentes quando derivadas de um componente já coberto (estado vazio → erro; toast → banner); marque-as "derivada" no catálogo.
 
