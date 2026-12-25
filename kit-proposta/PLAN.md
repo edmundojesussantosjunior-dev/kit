@@ -64,6 +64,7 @@
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 | C45 | Skill `testar-sistema` criada sem perder regra da `verificar-e-entregar` | comparação frase a frase com a versão do git; suítes; instalação numa cópia | ATENDIDO | 163 trechos conferidos: nenhuma regra perdida, 2 redações mudadas de propósito; suítes e checadores OK; 7 skills instaladas na cópia |
 | C46 | Cinco modelos de protocolo no kit, sem perder regra dos originais nem levar regra do Estoque | comparação por ID e leitura; suítes; projeto novo numa cópia | ATENDIDO | 47 regras, nenhuma faltando e todas com "Como verificar"; só BE5 perdeu a parte própria daquele projeto; suítes e checadores OK |
+| C47 | Três skills novas no kit, ligadas ao fluxo, com toda referência a skill e passo existente | script de referências; suítes; instalação numa cópia | ATENDIDO | 10 skills instaladas; 17 citações de passo conferidas, nenhuma quebrada; suítes e checadores OK. Eficácia não medida |
 
 ## 3. Decisões e premissas
 
@@ -87,6 +88,7 @@
 | D4 | Telas sem modelo no Kan (tabela, erros, banner) são derivadas das regras existentes da skill, sem estilo novo | §16 da skill | sessão | 2026-12-24 | sim |
 | D17 | QA vira skill própria, `testar-sistema`: decide o que testar no plano e prova o teste na execução; `verificar-e-entregar` fica com a conferência final, inclusive do que não é sistema | as regras de teste estavam espalhadas e só eram lidas no fim | usuário | 2026-12-25 | sim |
 | D18 | Protocolos por área entram como modelos em `templates/protocolos/`, copiados só quando o projeto tem a área; não são skill nem vêm prontos no início | projeto pequeno não paga por eles, e os valores são de cada sistema | usuário (pedido) / sessão (forma) | 2026-12-25 | sim |
+| D19 | Três skills novas: `levantar-requisitos`, `tratar-dados` e `publicar-e-operar`. Arquitetura, desempenho, acessibilidade e documentação não viram skill | critério: momento próprio e ações novas; as demais só repetiriam o que já existe. Substitui o plano de adiar a de publicar | usuário (pediu a primeira e as que tivessem relevância) / sessão (quais) | 2026-12-25 | sim |
 
 ## 4. Etapas (micro-tarefas)
 
@@ -300,3 +302,12 @@
 - **Ficou para a próxima:** usar os modelos num projeto, de preferência com outro banco; publicar e operar. O usuário pediu commit e push, sem tag.
 - **Métrica:** 75 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
 - **Versão:** o usuário pediu a `v2.8`, com a skill `testar-sistema` e os protocolos por área; o README passou a apontar para ela. CI verde no `f941159` (execução 51847570641).
+
+### 2026-12-25 — S02 (requisitos, dados e publicação)
+- **Pedido:** criar `levantar-requisitos` e as outras que tivessem relevância real.
+- **Feito:** as três skills, ligadas em AGENTS, CLAUDE, EVOLUIR_KIT, planejar, verificar, modelo de plano e README.
+- **Por quê:** requisitos e dados têm caso em projeto real (importação entendida como lote quando era registro a registro; arquivo em outra codificação; desfazer carga). Publicar não tem caso nosso: foi escrita por conhecimento geral.
+- **Decidido:** D19.
+- **Verificado:** C47.
+- **Ficou para a próxima:** usar as três num projeto. O usuário pediu commit e push, sem tag.
+- **Métrica:** 79 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).

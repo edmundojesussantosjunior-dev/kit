@@ -71,5 +71,5 @@ Status: `PENDENTE` · `EM_ANDAMENTO` · `FEITA` (não verificada) · `VERIFICADA
 - **Verificado:**
 - **Decidido:** <IDs de §3>
 - **Métrica (só no encerramento):** <linha de `python tools/checar_estado.py --metrica`>
-- **Aprendizado levado ao kit (só no encerramento):** depurar-falha: <linha ou "nada novo">; proteger-sistema: <linha ou "nada novo">; testar-sistema: <linha ou "nada novo">; padrao-design-sistemas: <telas/regras que entraram ou "não tocou tela">
+- **Aprendizado levado ao kit (só no encerramento):** depurar-falha: <linha ou "nada novo">; proteger-sistema: <linha ou "nada novo">; testar-sistema: <linha ou "nada novo">; outras skills usadas: <linha ou "nada novo">; padrao-design-sistemas: <telas/regras que entraram ou "não tocou tela">
 - **Ficou para a próxima:**

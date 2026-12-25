@@ -27,6 +27,8 @@ Confere o trabalho e monta a resposta final. Nada é entregue sem checagem: quem
 | Código | Rode os testes; para um bug, primeiro o teste que o reproduz. Em sistema, confira os Passos 4 a 7 de `/testar-sistema`: o teste foi visto falhar, o fluxo inteiro foi usado e o que ficou sem teste está dito |
 | Correção de defeito | A causa está explicada, e o teste novo falha sem a correção e passa com ela (`/depurar-falha`) |
 | Código com dados de fora, login, dados pessoais ou segredos | Tente o abuso numa cópia de teste, conforme o Passo 3 de `/proteger-sistema` |
+| Dados importados, migrados ou resumidos | A prova dos totais do Passo 5 de `/tratar-dados` |
+| Sistema publicado | A conferência no ar do Passo 3 de `/publicar-e-operar` |
 | Documento ou planilha | Abra o arquivo final e leia como o usuário leria |
 | Página ou visual | Olhe o resultado renderizado |
 | Tela de sistema (trilha F) | Abra a tela renderizada (navegador ou screenshot) e compare com o `DESIGN.md`: só cores e tamanhos dos tokens, componentes do catálogo, alvos de 44 px, foco visível e estados de carregando, vazio e erro. Meça, não só olhe: base de cada botão igual à da caixa do campo ao lado (até 1 px) e nenhum campo ou botão mais largo que o seu conteúdo pede. Com `.claude/skills/6-Padrao de design/skills/padrao-design-sistemas/SKILL.md` no projeto: rode o checklist §14 dela, nos dois temas e em 375 px, e confira se a tela de validação mostra o padrão novo com os estados lado a lado. Seletor genérico que vaza para o componente novo (classe repetida como `.sel`, regra global como `svg{stroke}`) quebra o layout em silêncio: a cada componente novo, olhe a captura **e** inspecione a posição dos elementos |
@@ -70,6 +72,8 @@ Se você é um subagente em um protocolo multiagente, não edite esses arquivos:
 ## Passo 3 — Entregar
 
 Se houver `PLAN.md`, preencha antes o §6 Entregas: o que foi entregue, onde está, como usar ou rodar, o que foi verificado e o que não foi.
+
+Sistema para alguém usar leva o roteiro de homologação (Passo 6 de `/levantar-requisitos`). O aceite é do usuário; sem ele, diga "homologação pendente".
 
 A entrega começa pelo resultado, não pelo relato do esforço. Monte a resposta final nesta ordem:
 

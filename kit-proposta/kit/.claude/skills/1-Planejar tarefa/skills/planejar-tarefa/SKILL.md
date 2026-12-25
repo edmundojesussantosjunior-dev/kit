@@ -19,6 +19,7 @@ O peso de cada fase acompanha a tarefa. Uma pergunta rápida passa pelas quatro 
 - É uma pergunta rápida → responda direto
 - Existe uma skill específica para o tipo de tarefa (por exemplo, planejar a partir de um ticket) → ela prevalece; use esta para o que ela não cobre
 - O plano já existe → use `/executar-tarefa`
+- Sistema ou recurso novo e as regras de negócio ainda não estão claras → use `/levantar-requisitos` antes e volte
 
 ## Fase 1 — Entender o pedido
 
@@ -128,6 +129,8 @@ As fases são as mesmas; o peso de cada uma muda.
 | Código | Suposições explícitas, o mínimo que resolve, mudanças cirúrgicas e testes como critério de sucesso |
 | Correção de defeito | A causa vem antes do plano da correção: siga `/depurar-falha` |
 | Sistema com interface | Trilha B (backend com testes) antes da trilha F (direção de arte, depois telas que seguem o `DESIGN.md`) |
+| Importação, migração, indicador | O mapa de campos e a prova dos totais vêm no plano: siga `/tratar-dados` |
+| Pôr no ar ou atualizar | A volta vem no plano: siga `/publicar-e-operar` |
 | Tarefa agendada | Não pare para perguntar: registre a leitura adotada e só pare em decisão irreversível |
 
 ## Exemplo

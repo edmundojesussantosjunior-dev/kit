@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-25 18:04
+- **Atualizado em:** 2026-12-25 18:16
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -15,14 +15,14 @@ Medir o kit em uso real: dois sistemas em TypeScript em `medição/`, um no modo
 
 ## Onde parei
 
-- **Etapa ou fase atual:** medição encerrada (C41 a C44), skill `testar-sistema` e protocolos por área criados, versão `v2.8` pedida pelo usuário
+- **Etapa ou fase atual:** medição encerrada (C41 a C44), skill `testar-sistema` e protocolos por área criados, versão `v2.8` publicada; depois dela, três skills novas (requisitos, dados, publicar)
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** modelos em `kit/templates/protocolos/` (C46)
+- **Última coisa concluída *e verificada*:** skills `levantar-requisitos`, `tratar-dados` e `publicar-e-operar` (C47)
 
 ## Próxima ação
 
-Nenhuma sem o usuário. A versão atual é a tag `v2.8`; o plano é usá-la no próximo projeto antes de criar a skill de publicar e operar.
+Nenhuma sem o usuário. A versão atual é a tag `v2.8`, sem as três skills novas; o próximo passo útil é usar o kit num projeto.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,15 +32,16 @@ Nenhuma sem o usuário. A versão atual é a tag `v2.8`; o plano é usá-la no p
 
 ## Aguardando o usuário
 
-- Se quer fechar a última lacuna principal: skill de publicar e operar.
+- Nada.
 
 ## Bloqueios e riscos ativos
 
-- Skills na conta do usuário: só 3 das 7 aparecem (faltam testar-sistema, depurar-falha, proteger-sistema e padrao-design-sistemas), e o conteúdo das instaladas não foi conferido (leitura da pasta de plugins bloqueada).
+- Skills na conta do usuário: só 3 das 10 aparecem (planejar, executar e verificar), e o conteúdo das instaladas não foi conferido (leitura da pasta de plugins bloqueada).
 
 ## Não confiar sem checar
 
 - Lição dos casos de falha em `kit/templates/delegation-prompts.md`: entrou na `v2.7` e ainda não foi usada numa delegação.
+- Skills `levantar-requisitos`, `tratar-dados` e `publicar-e-operar`: ainda não usadas; a de publicar foi escrita sem caso real nosso.
 - Protocolos por área: nasceram num sistema só, com SQLite, e os modelos ainda não foram usados.
 - Skill `testar-sistema`: ainda não usada num projeto, e a comparação das regras movidas não teve outro agente.
 - O Qoder foi medido só em ajustes pequenos.

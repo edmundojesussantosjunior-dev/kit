@@ -78,6 +78,7 @@ Quem escreve é a sessão principal (a coordenadora, no modo multiagente). Subag
 
 | Quando | Skill (`.claude/skills/…/SKILL.md`) |
 |---|---|
+| Sistema ou recurso novo com regra de negócio, pedido curto para o tamanho do trabalho; e a homologação pelo usuário, no fim | `8-Levantar requisitos/skills/levantar-requisitos` |
 | Planejar: `PLAN.md` §1 a §4, critérios com "como verificar", micro-tarefas, `CONSTRAINTS.md` | `1-Planejar tarefa/skills/planejar-tarefa` |
 | Executar com a menor mudança | `2-Executar tarefa/skills/executar-tarefa` |
 | Verificar contra os critérios e entregar (`PLAN.md` §6) | `3-Verificar e entregar/skills/verificar-e-entregar` |
@@ -85,10 +86,12 @@ Quem escreve é a sessão principal (a coordenadora, no modo multiagente). Subag
 | Algo falha e a causa não está provada | `4-Depurar falha/skills/depurar-falha` |
 | Dados de fora, login, permissões, dados pessoais, segredos, exclusão, dependência nova, modelo de IA | `5-Proteger sistema/skills/proteger-sistema` |
 | Cria ou muda tela de sistema: confira o catálogo §15 antes; tela parcial vira regra na skill na mesma etapa (§16) | `6-Padrao de design/skills/padrao-design-sistemas` |
+| Importar, migrar, limpar ou exportar dados; indicador, relatório ou total que não bate | `9-Tratar dados/skills/tratar-dados` |
+| Pôr no ar, atualizar ou voltar versão, cópia de segurança, alerta; sistema em uso que caiu | `10-Publicar e operar/skills/publicar-e-operar` |
 
 **Modo multiagente:** só quando o usuário pedir e o harness tiver delegação **real** a subagentes com contexto limpo (como `Agent`, `task` ou `invoke_subagent`); siga `MULTIAGENT_IMPROVEMENT_PROTOCOL.md` (papéis, Ledger, timebox, revisão independente) com os prompts de `templates/delegation-prompts.md`. Sem delegação real, não simule: avise o usuário, registre a limitação e trabalhe no modo simples. Qual modelo ocupa cada papel (executor, revisor, conselheiro) é decisão do usuário, registrada no `PLAN.md` §3; sem indicação, use instâncias novas do próprio harness.
 
-**Projeto novo:** `iniciar_projeto.py` → planejar (`planejar-tarefa`, com as perguntas caras de errar numa única mensagem) → escolher o modo e registrá-lo no `STATE.md` → executar, documentando enquanto faz (status e evidência no `PLAN.md` §4) → verificar e entregar (`PLAN.md` §6), respondendo pelo resultado.
+**Projeto novo:** `iniciar_projeto.py` → requisitos, se houver regra de negócio (`levantar-requisitos`) → planejar (`planejar-tarefa`, com as perguntas caras de errar numa única mensagem) → escolher o modo e registrá-lo no `STATE.md` → executar, documentando enquanto faz (status e evidência no `PLAN.md` §4) → verificar e entregar (`PLAN.md` §6), com a homologação do usuário se for sistema, respondendo pelo resultado.
 
 ## Regras que valem sempre
 
