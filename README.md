@@ -9,7 +9,7 @@ Este repositório guarda duas versões do kit.
 | Versão | Onde está | Tag | Situação |
 |---|---|---|---|
 | **1.0** | raiz do repositório | `v1.0` | Congelada. Não recebe mais mudanças. |
-| **2.0** | pasta [`kit-proposta/`](kit-proposta/): pacote em `kit/` | `v2.6` (`v2.0` = layout antigo, sem `kit/`) | Atual. É a única versão que evolui. |
+| **2.0** | pasta [`kit-proposta/`](kit-proposta/): pacote em `kit/` | `v2.7` (`v2.0` = layout antigo, sem `kit/`) | Atual. É a única versão que evolui. |
 
 **Para um projeto novo, use a 2.0.** A 1.0 fica aqui como referência histórica.
 
@@ -94,5 +94,5 @@ git checkout v1.0
 ```
 
 ```powershell
-git checkout v2.6
+git checkout v2.7
 ```

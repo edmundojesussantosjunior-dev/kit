@@ -279,3 +279,4 @@
 - **Depois:** o usuário pediu o segundo commit (`fe54bcd`) e o push dos dois; CI verde no `fe54bcd` (execução 51787653989).
 - **Versão:** o usuário pediu a `v2.6`, com o que a medição ensinou e o checador de papéis; o README passou a apontar para ela.
 - **Depois da `v2.6`:** a pedido do usuário, `delegation-prompts.md` passou a pedir os casos de falha em cada delegação (dois dos três ajustes do Qoder voltaram por casos que faltavam no pedido). O usuário pediu commit e push, sem tag nova.
+- **Versão:** o usuário pediu a `v2.7`, com a lição dos casos de falha; o README passou a apontar para ela. CI verde no `9070671` (execução 51788764584).

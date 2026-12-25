@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-25 09:59
+- **Atualizado em:** 2026-12-25 10:01
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -15,14 +15,14 @@ Medir o kit em uso real: dois sistemas em TypeScript em `medição/`, um no modo
 
 ## Onde parei
 
-- **Etapa ou fase atual:** medição encerrada (C41 a C44), pendências dela executadas e versão `v2.6` pedida pelo usuário
+- **Etapa ou fase atual:** medição encerrada (C41 a C44), pendências dela executadas e versão `v2.7` pedida pelo usuário
 - **Iteração:** —
 - **Execução no Ledger:** —
 - **Última coisa concluída *e verificada*:** sprint 4 de `medição/2 multi`, conclusões e custo em `medição/LEIA.md`
 
 ## Próxima ação
 
-Nenhuma sem o usuário. A versão atual é a tag `v2.6`; o próximo trabalho no kit começa de um pedido novo.
+Nenhuma sem o usuário. A versão atual é a tag `v2.7`; o próximo trabalho no kit começa de um pedido novo.
 
 ## Em andamento (pode estar incompleto)
 
@@ -40,7 +40,7 @@ Nenhuma sem o usuário. A versão atual é a tag `v2.6`; o próximo trabalho no 
 
 ## Não confiar sem checar
 
-- Lição dos casos de falha em `kit/templates/delegation-prompts.md`: entrou depois da `v2.6` (sem tag) e ainda não foi usada numa delegação.
+- Lição dos casos de falha em `kit/templates/delegation-prompts.md`: entrou na `v2.7` e ainda não foi usada numa delegação.
 - O Qoder foi medido só em ajustes pequenos.
 
 ## Arquivos do projeto
