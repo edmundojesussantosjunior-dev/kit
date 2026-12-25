@@ -1,5 +1,5 @@
 import { api, ErroDaApi, type Papel, type Usuario } from "./api.js";
-import { abrirJanela, avisar, botao, botaoDeIcone, cabecalho, campo, carregar, el, etiqueta, formulario, oferecerRecarga, tabela, type Tela } from "./base.js";
+import { abrirJanela, avisar, botao, botaoDeIcone, cabecalho, campo, carregar, el, etiqueta, formulario, oferecerRecarga, pessoa as nomeComIniciais, tabela, type Tela } from "./base.js";
 
 const PAPEIS: Record<Papel, string> = { operador: "Operador", admin: "Admin" };
 
@@ -123,7 +123,7 @@ export const telaDeUsuarios: Tela = ({ area, usuario: eu, conferirConta, sinal }
   const recarregar = carregar(lista, sinal, (s) => api.usuarios(s), ({ usuarios }) => tabela("Usuários",
     [{ titulo: "Nome" }, { titulo: "Nome de acesso" }, { titulo: "Papel" }, { titulo: "Situação" }, { titulo: "Ações", numero: true }],
     usuarios.map((pessoa) => [
-      pessoa.nome, pessoa.usuario, PAPEIS[pessoa.papel],
+      nomeComIniciais(pessoa.id, pessoa.nome), pessoa.usuario, etiqueta(PAPEIS[pessoa.papel], pessoa.papel === "admin" ? "acento" : "neutro"),
       pessoa.ativo ? etiqueta("Ativo", "bom") : etiqueta("Inativo"),
       el("div", { class: "acoes" },
         botaoDeIcone("editar", `Editar ${pessoa.nome}`, () => editar(pessoa), `editar-${pessoa.id}`),

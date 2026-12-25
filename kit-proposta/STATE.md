@@ -4,25 +4,25 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-25 18:18
-- **Sessão:** S02
+- **Atualizado em:** 2026-12-25 19:50
+- **Sessão:** S03
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
 
 ## Objetivo
 
-Medir o kit em uso real: dois sistemas em TypeScript em `medição/`, um no modo simples e um no multiagente, em sprints, com a lição de cada sprint levada a `kit/`.
+Justificar o kit inteiro num sistema real: usar as 10 skills no Estoque, levantar onde concordam ou falham e levar a correção a `kit/`.
 
 ## Onde parei
 
-- **Etapa ou fase atual:** medição encerrada (C41 a C44), skill `testar-sistema` e protocolos por área criados, três skills novas (requisitos, dados, publicar) e versão `v2.9` pedida pelo usuário
+- **Etapa ou fase atual:** concordância das 10 skills levantada em uso real (S06 do Estoque); padrão de design cobrado por checador
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** skills `levantar-requisitos`, `tratar-dados` e `publicar-e-operar` (C47)
+- **Última coisa concluída *e verificada*:** C48: `medição/CONCORDANCIA.md`, suítes 46 e 47 OK
 
 ## Próxima ação
 
-Nenhuma sem o usuário. A versão atual é a tag `v2.9`; o próximo passo útil é usar o kit num projeto.
+Nenhuma sem o usuário: homologar o Estoque (`medição/2 multi/HOMOLOGACAO.md`), conferir as divergências de design (D20 do Estoque) e pedir o commit.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,7 +32,8 @@ Nenhuma sem o usuário. A versão atual é a tag `v2.9`; o próximo passo útil 
 
 ## Aguardando o usuário
 
-- Nada.
+- Homologação do Estoque e premissas D13, D14 e D20 de lá.
+- Commit das mudanças, se quiser.
 
 ## Bloqueios e riscos ativos
 
@@ -40,11 +41,11 @@ Nenhuma sem o usuário. A versão atual é a tag `v2.9`; o próximo passo útil 
 
 ## Não confiar sem checar
 
-- Lição dos casos de falha em `kit/templates/delegation-prompts.md`: entrou na `v2.7` e ainda não foi usada numa delegação.
-- Skills `levantar-requisitos`, `tratar-dados` e `publicar-e-operar`: ainda não usadas; a de publicar foi escrita sem caso real nosso.
-- Protocolos por área: nasceram num sistema só, com SQLite, e os modelos ainda não foram usados.
-- Skill `testar-sistema`: ainda não usada num projeto, e a comparação das regras movidas não teve outro agente.
-- O Qoder foi medido só em ajustes pequenos.
+- Todas as mudanças desta sessão estão sem commit; a `v2.9` publicada não as tem.
+- A regra `padrao-de-tela` só foi usada no Estoque, e prova que a peça existe, não que ficou bonita.
+- Peças do padrão foram listadas por quem escreveu a regra; nenhum outro agente comparou com o texto das seções.
+- Skills de dados e publicação: usadas num sistema só, com SQLite.
+- Protocolos por área: ainda não usados num projeto novo.
 
 ## Arquivos do projeto
 

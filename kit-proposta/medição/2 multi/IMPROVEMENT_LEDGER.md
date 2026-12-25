@@ -6,10 +6,10 @@
 
 ## Resumo (reescrito a cada checkpoint)
 
-- **Atualizado em:** 2026-12-25 03:25
-- **Execução ativa:** RUN-20261224-estoque
-- **Fase / iteração:** encerrada; iteração 1
-- **Próximo ID de finding livre:** IMP-042
+- **Atualizado em:** 2026-12-25 20:01
+- **Execução ativa:** RUN-20261225-evolucao
+- **Fase / iteração:** A; iteração 1
+- **Próximo ID de finding livre:** IMP-053
 
 | Status | Findings |
 |---|---|
@@ -18,12 +18,13 @@
 | IN_PROGRESS | — |
 | REVIEW_PENDING | — |
 | REOPENED | — |
-| VERIFIED | IMP-001, IMP-002, IMP-003, IMP-004, IMP-005, IMP-006, IMP-007, IMP-008, IMP-009, IMP-011, IMP-013, IMP-014, IMP-015, IMP-016, IMP-017, IMP-018, IMP-019, IMP-020, IMP-021, IMP-022, IMP-023, IMP-024, IMP-025, IMP-026, IMP-027, IMP-028, IMP-029, IMP-030, IMP-031, IMP-032, IMP-033, IMP-036, IMP-037, IMP-038, IMP-039, IMP-040 |
+| VERIFIED | IMP-001, IMP-002, IMP-003, IMP-004, IMP-005, IMP-006, IMP-007, IMP-008, IMP-009, IMP-011, IMP-013, IMP-014, IMP-015, IMP-016, IMP-017, IMP-018, IMP-019, IMP-020, IMP-021, IMP-022, IMP-023, IMP-024, IMP-025, IMP-026, IMP-027, IMP-028, IMP-029, IMP-030, IMP-031, IMP-032, IMP-033, IMP-036, IMP-037, IMP-038, IMP-039, IMP-040, IMP-042, IMP-043, IMP-044, IMP-045, IMP-046, IMP-047, IMP-048, IMP-049, IMP-050, IMP-051, IMP-052 |
 | DEFERRED | — |
 | REJECTED | IMP-010, IMP-012, IMP-034, IMP-035, IMP-041 |
 
 | Execução | Estado | Início | Fim |
 |---|---|---|---|
+| RUN-20261225-evolucao | EM_ANDAMENTO | 2026-12-25 | — |
 | RUN-20261224-estoque | CONCLUÍDA | 2026-12-24 | 2026-12-25 03:25 |
 
 ---
@@ -1294,3 +1295,403 @@
 | <data real> | — → IDENTIFIED | coordenadora | registrado a partir do relatório de <instância> |
 
 <!-- ===================== FIM DO MODELO DE FINDING ===================== -->
+
+---
+
+## RUN-20261225-evolucao
+
+- **Estado:** EM_ANDAMENTO
+- **Início:** 2026-12-25 18:31 · **Fim:** —
+- **Sessões que trabalharam nesta execução:** S06
+- **Tarefa-alvo:** Evolua o sistema que foi feito via multiagente o suficiente para justificar todo o kit, use todas as skills
+- **Objetivo e definição de pronto:** ver `PLAN.md` §1
+- **Critérios gerais de aceitação:** ver `PLAN.md` §2 (C8 a C12). Critérios específicos desta execução:
+  - nenhum além dos protocolos em `protocolos/`
+- **Orçamento:** 3 iterações após a entrega inicial
+- **Iteração atual:** 0 (entrega inicial)
+
+### Mecanismos de delegação verificados
+
+| Sessão | Ferramenta | Tipos de agente | Isolamento (worktree)? | Observações |
+|---|---|---|---|---|
+| S06 | opencode 2.6.7, `opencode/deepseek-v4.1-flash-free` | subagente externo | cópia isolada por frente | sonda em 20 s, custo 0; comando não liberado foi recusado |
+| S06 | Qoder CLI 1.2.5 | subagente externo | cópia isolada por frente | sonda em 22 s; `git log` passou sem estar liberado (só leitura) |
+| S06 | claude-omni, pelo painel Terminal | subagente externo | cópia isolada por frente | sonda em 66 s; no modo `auto` um comando não liberado passou, então as entregas usam `dontAsk` |
+| S06 | opencode, `opencode/nemotron-3.5-super-vl-free` | subagente externo | cópia isolada por frente | sonda em 21 s; emendou `; echo` no comando e foi recusado: o pedido manda rodar cada comando sozinho. `nemotron-3-ultra` gratuito deu 404 em OpenRouter, freellmapi e NVIDIA |
+
+### Premissas desta execução
+
+| ID | Premissa | Motivo | Data |
+|---|---|---|---|
+| — | — | — | — |
+
+### Atribuições (Fase A e frentes)
+
+| Frente | Escopo / arquivos | Tipo de agente | ID da instância | Sessão | Isolamento | Estado | Data |
+|---|---|---|---|---|---|---|---|
+| F22 | CSV: `web/src/csv.ts`, `testes/csv.test.ts` | opencode DeepSeek | deepseek-F22-20261225 | S06 | cópia isolada | CONCLUÍDA | 2026-12-25 18:34; timebox 15 min; integrada; 92 s; teste oculto 10/10 |
+| F23 | importação: `src/regras/importacao.ts`, `testes/importacao.test.ts` | Qoder CLI | qoder-F23-20261225 | S06 | cópia isolada | PARCIAL | 2026-12-25 18:34; timebox 15 min; integrada; 194 s; oculto 7/8: a regra escrita pela coordenadora não previa o segundo desfazer; volta como F23b |
+| F24 | reposição: `src/regras/reposicao.ts`, `testes/reposicao.test.ts` | claude-omni | omni-F24-20261225 | S06 | cópia isolada | SUBSTITUÍDA | 2026-12-25 18:34; timebox 15 min; recusada: código morto, `any`, teste só de importação, 187 a 352 ms contra 100; 92 s; repassada à F24R |
+| F25 | operação: `src/principal.ts`, `src/banco/conexao.ts`, `testes/conferir.test.ts` | opencode Nemotron | nemotron-F25-20261225 | S06 | cópia isolada | PARCIAL | 2026-12-25 18:34; timebox 15 min; estourou o tempo (1080 s); código integrado, oculto 5/5; um teste errado derrubava a bateria por memória (IMP-043), corrigido pela coordenadora |
+| F24R | reposição: `src/regras/reposicao.ts`, `testes/reposicao.test.ts` | opencode DeepSeek | deepseek-F24R-20261225 | S06 | cópia isolada | CONCLUÍDA | 2026-12-25 18:36; timebox 15 min; integrada; oculto 7/7; 790 s; 26 a 74 ms; ficou com três consultas quase iguais (IMP-042) |
+| F23b | importação: segundo desfazer | Qoder CLI | qoder-F23b-20261225 | S06 | cópia isolada | CONCLUÍDA | 2026-12-25 18:38; timebox 15 min; integrada; 30 s; oculto conferido |
+| F26 | API: `src/api/rotas.ts`, `src/api/servidor.ts`, `testes/rotas-novas.test.ts` | claude-omni | omni-F26-20261225 | S06 | cópia isolada | SUBSTITUÍDA | 2026-12-25 18:38; timebox 15 min; recusada: saúde com `SELECT 1`, parâmetro desconhecido aceito, `any`, global, sem o teste pedido; 107 s; repassada à F26R |
+| F28 | tela: `web/src/importacao.ts` | Qoder CLI | qoder-F28-20261225 | S06 | cópia isolada | ENTREGUE | 2026-12-25 18:39; timebox 15 min; 240 s aprox.; integrada; falta ver no navegador |
+| F27 | planilha: `web/src/planilha.ts`, `testes/planilha.test.ts` | claude-omni | omni-F27-20261225 | S06 | cópia isolada | SUBSTITUÍDA | 2026-12-25 18:41; timebox 15 min; oculto 7/7, mas tipos falham (importação `.ts` contra o pedido), rascunho em inglês e testes rasos; 382 s; conserto na F27R |
+| F26R | API: `rotas.ts`, `servidor.ts`, `http.ts`, `testes/rotas.test.ts`, `testes/rotas-novas.test.ts` | Qoder CLI | qoder-F26R-20261225 | S06 | cópia isolada | CONCLUÍDA | 2026-12-25 18:43; timebox 15 min; integrada; oculto 3/3; a coordenadora trocou uma linha: erro inesperado com causa perdia a pilha de fora no log |
+| F27R | planilha: conserto de tipos, mensagens e testes | Qoder CLI | qoder-F27R-20261225 | S06 | cópia isolada | CONCLUÍDA | 2026-12-25 18:48; timebox 15 min; integrada; 342 s; oculto 7/7 |
+| F29 | tela: `web/src/reposicao.ts` | opencode DeepSeek | deepseek-F29-20261225 | S06 | cópia isolada | ENTREGUE | 2026-12-25 18:56; timebox 15 min; 112 s; integrada; falta ver no navegador |
+| R7a | revisão: reposição, conferir, csv | Qoder CLI | qoder-R7a-20261225 | S06 | cópia isolada | CONCLUÍDA | 2026-12-25 18:56; timebox 15 min; 901 s, estourou o tempo mas entregou; NÃO APTA; 4 achados, 3 provados |
+| R7b | revisão: importação (regra, rotas, tela), planilha | opencode DeepSeek | deepseek-R7b-20261225 | S06 | cópia isolada | CONCLUÍDA | 2026-12-25 18:56; timebox 15 min; 392 s; NÃO APTA; 5 achados, 3 provados com teste que falha |
+| R7c | revisão: OPERACAO.md contra o programa | opencode Nemotron | nemotron-R7c-20261225 | S06 | cópia isolada | PARCIAL | 2026-12-25 18:56; timebox 15 min; 568 s; a cópia não tinha OPERACAO.md (erro da coordenadora); volta como R7e |
+| R7d | revisão: tela de reposição contra front.md | claude-omni | omni-R7d-20261225 | S06 | cópia isolada | CONCLUÍDA | 2026-12-25 18:56; timebox 15 min; 162 s; 1 achado aceito de 4 |
+| F30 | API do painel: `src/regras/painel.ts`, `rotas.ts`, testes | Qoder CLI | qoder-F30-20261225 | S06 | cópia isolada | VERIFICADA | 2026-12-25 19:07; timebox 15 min; teste oculto passa; 23 ms com 200 mil movimentos; integrada |
+| F31 | tela Início: `web/src/painel.ts` | opencode DeepSeek | deepseek-F31-20261225 | S06 | cópia isolada | VERIFICADA | 2026-12-25 19:07; timebox 15 min; 219 s; números conferidos à mão no banco; integrada |
+| F32 | cor em `produtos.ts`, `movimentos.ts`, `senha.ts` | claude-omni | omni-F32-20261225 | S06 | cópia isolada | ENTREGUE | 2026-12-25 19:07; timebox 15 min; 60 s; integrada e vista no navegador |
+| F33 | cor e etapas em `web/src/importacao.ts` | opencode Nemotron | nemotron-F33-20261225 | S06 | cópia isolada | VERIFICADA | 2026-12-25 19:07; timebox 15 min; integrada; coordenadora corrigiu o botão que não mudava na segunda parada |
+| F34 | defeitos da R7b em `web/src/planilha.ts` e teste | claude-omni | omni-F34-20261225 | S06 | cópia isolada | PARCIAL | 2026-12-25 19:09; timebox 15 min; 60 s; correção certa, mas declarou FEITO sem os testes pedidos; testes e limpeza pela coordenadora |
+| F35 | IMP-043 e IMP-044: `src/banco/conexao.ts`, `testes/conferir.test.ts` | opencode DeepSeek | deepseek-F35-20261225 | S06 | cópia isolada | SUBSTITUÍDA | 2026-12-25 19:19; timebox 15 min; DeepSeek parou em 25 s: limite gratuito do opencode (429); repassada ao Qoder como F35b |
+| F36 | IMP-042: `src/regras/reposicao.ts` | Qoder CLI | qoder-F36-20261225 | S06 | cópia isolada | ENTREGUE | 2026-12-25 19:19; timebox 15 min; 115 s; três SQL viram uma; 93 ms com 50 mil produtos; teste oculto passa |
+| F37 | IMP-045: `web/src/csv.ts`, `testes/csv.test.ts` | claude-omni | omni-F37-20261225 | S06 | cópia isolada | PARCIAL | 2026-12-25 19:19; timebox 15 min; o código está certo; quatro expectativas dos testes estavam erradas e a coordenadora as corrigiu |
+| R8 | revisão de IMP-046, IMP-048 e do painel (somente leitura) | opencode Nemotron | nemotron-R8-20261225 | S06 | cópia isolada | ABORTADA | 2026-12-25 19:19; timebox 15 min; limite gratuito do opencode (429) em 15 s; nada foi revisado |
+| F35b | IMP-043 e IMP-044: `src/banco/conexao.ts`, `testes/conferir.test.ts` | Qoder CLI | qoder-f35b | S06 | cópia isolada | ENTREGUE | 2026-12-25 19:29; timebox 15 min; 160 s; integrada sem mudar uma linha; prova do R7a passou a falhar, como devia |
+| F38 | IMP-050: páginas de erro, produto inexistente, trilha, fundo da entrada | Qoder CLI | qoder-f38 | S06 | cópia isolada | ENTREGUE | 2026-12-25 19:29; timebox 15 min; 149 s; todas as peças feitas; a coordenadora só moveu três variáveis para o bloco certo e pôs o título da aba |
+| F39 | IMP-051: busca, vazios, frase do gráfico | claude-omni | omni-f39 | S06 | cópia isolada | PARCIAL | 2026-12-25 19:29; timebox 15 min; 104 s; certo, menos a lupa fora do centro da caixa; a coordenadora corrigiu |
+| F40 | IMP-051: etapas, zona de soltar, alerta em linha | Qoder CLI | qoder-f40 | S06 | cópia isolada | ENTREGUE | 2026-12-25 19:29; timebox 15 min; 355 s; todas as peças feitas; só base.ts conflitou com a F38 |
+| R9a | revisão: csv, planilha, painel, produtos (IMP-045, 046, 047, 051) | Qoder | qoder-r9a | S06 | cópia isolada | ENTREGUE | 2026-12-25 19:37; timebox 15 min; 512 s; a melhor revisão da sessão: 1 defeito provado e 3 desvios de tela, todos corrigidos |
+| R9b | revisão: conferir, reposição, rotas (IMP-042, 043, 044, 048) | claude-omni | omni-r9b | S06 | cópia isolada | PARCIAL | 2026-12-25 19:37; timebox 15 min; 135 s; aprovou IMP-043 sem prova nova; o achado de IMP-048 não procede (parâmetro repetido não está em contrato nenhum) |
+| R9c | revisão: páginas de erro e importação contra a skill (IMP-050, 051, 052) | DeepSeek | deepseek-r9c | S06 | cópia isolada | SUBSTITUÍDA | 2026-12-25 19:37; timebox 15 min; 6 s; limite gratuito do opencode (429); nada revisado |
+| R9d | revisão de OPERACAO.md | Nemotron | nemotron-r9d | S06 | cópia isolada | SUBSTITUÍDA | 2026-12-25 19:37; timebox 15 min; 5 s; limite gratuito do opencode (429); nada revisado |
+| R9c2 | revisão: páginas de erro e importação contra a skill (IMP-050, 051, 052) | claude-omni | omni-r9c2 | S06 | cópia isolada | PARCIAL | 2026-12-25 19:38; timebox 15 min; 169 s; não fez a tabela pedida e citou um botão que não existe; a coordenadora comparou frase a frase |
+| R9d2 | revisão de OPERACAO.md | Qoder | qoder-r9d2 | S06 | cópia isolada | ENTREGUE | 2026-12-25 19:38; timebox 15 min; 225 s; 5 achados, 4 procedem e foram corrigidos no manual; o LEIA.md existe, só faltou na cópia |
+| R10 | revisão: cor, últimos ajustes de tela e lista de peças (IMP-049, 051) | Qoder | qoder-r10 | S06 | cópia isolada | ENTREGUE | 2026-12-25 19:54; timebox 15 min; 236 s; C1, C5, C6 e C7 com falhas, em conferência |
+
+### Log de iterações
+
+| Iteração | Início | Discovery (instâncias) | Findings novos | Aprovados | Deferidos | Rejeitados | Fim |
+|---|---|---|---|---|---|---|---|
+
+### Perguntas ao usuário (uma por iteração)
+
+| Data | Iteração | Itens | Pergunta | Resposta (citação) | Data da resposta |
+|---|---|---|---|---|---|
+| — | — | — | — | — | — |
+
+### Findings
+
+#### IMP-042 — Três consultas quase iguais na reposição
+
+- **Status:** VERIFIED
+- **Priority:** P3
+- **Execução / iteração:** RUN-20261225-evolucao / 1
+- **Origem:** integração da S06
+- **Autor:** coordenadora
+- **Executor:** qoder-F36-20261225
+- **Revisor:** omni-r9b e coordenadora
+- **Local:** `src/regras/reposicao.ts`
+- **Problema:** a mesma conta está escrita três vezes
+- **Motivo / impacto:** mudar uma e esquecer as outras faz tela e exportação divergirem
+- **Resultado verificável esperado:** o defeito não se repete no teste que o provou
+- **Critérios de aceitação (da coordenadora; o executor não os redefine):**
+  - [x] teste que falhava passa a passar, sem mudar outro comportamento
+- **Evidência declarada pelo executor:** uma consulta só; 93 ms com 50 mil produtos
+- **Resultado da revisão:** testes ocultos passam; 30 ms (30 dias) e 56 ms (90 dias) com 50 mil produtos e 200 mil movimentos, máquina livre
+- **Justificativa (REJECTED/DEFERRED):** —
+
+| Data | De → Para | Quem decidiu | Motivo |
+|---|---|---|---|
+| 2026-12-25 19:15 | — → IDENTIFIED | coordenadora | registrado |
+| 2026-12-25 19:15 | IDENTIFIED → APPROVED | coordenadora | triagem |
+| 2026-12-25 19:30 | APPROVED → IN_PROGRESS | coordenadora | delegado |
+| 2026-12-25 19:30 | IN_PROGRESS → REVIEW_PENDING | coordenadora | integrado; falta revisão por outra instância |
+| 2026-12-25 19:49 | REVIEW_PENDING → VERIFIED | coordenadora | aprovado |
+
+#### IMP-043 — `conferir` pode apagar o `-wal` do sistema que abriu no meio da conferência
+
+- **Status:** VERIFIED
+- **Priority:** P1
+- **Execução / iteração:** RUN-20261225-evolucao / 1
+- **Origem:** revisão R7a
+- **Autor:** qoder-R7a-20261225
+- **Executor:** qoder-f35b
+- **Revisor:** omni-r9b e coordenadora
+- **Local:** `src/banco/conexao.ts`, `conferirBanco`
+- **Problema:** a posse do `-wal` é decidida antes de abrir; se o sistema sobe durante a conferência, o fim apaga o arquivo dele
+- **Motivo / impacto:** no Windows dá erro em inglês num banco íntegro; em Linux e macOS pode perder movimentos recentes
+- **Resultado verificável esperado:** o defeito não se repete no teste que o provou
+- **Critérios de aceitação (da coordenadora; o executor não os redefine):**
+  - [x] teste que falhava passa a passar, sem mudar outro comportamento
+- **Evidência declarada pelo executor:** três testes novos em conferir.test.ts; a prova do R7a deixou de reproduzir o defeito
+- **Resultado da revisão:** gravação feita por outro processo no meio da conferência, que cai sem fechar: o código antigo perde 5 de 5, o novo mantém as 5 (teste na suíte, falha com o código antigo). A disputa de carga sozinha não prova: nela o antigo também não perdeu nada
+- **Justificativa (REJECTED/DEFERRED):** —
+
+| Data | De → Para | Quem decidiu | Motivo |
+|---|---|---|---|
+| 2026-12-25 19:15 | — → IDENTIFIED | coordenadora | registrado |
+| 2026-12-25 19:15 | IDENTIFIED → APPROVED | coordenadora | triagem |
+| 2026-12-25 19:30 | APPROVED → IN_PROGRESS | coordenadora | delegado |
+| 2026-12-25 19:30 | IN_PROGRESS → REVIEW_PENDING | coordenadora | integrado; falta revisão por outra instância |
+| 2026-12-25 19:42 | REVIEW_PENDING → VERIFIED | coordenadora | aprovado com prova da coordenadora, que não escreveu o código |
+
+#### IMP-044 — `conferir` de uma pasta mostra erro em inglês
+
+- **Status:** VERIFIED
+- **Priority:** P3
+- **Execução / iteração:** RUN-20261225-evolucao / 1
+- **Origem:** revisão R7a
+- **Autor:** qoder-R7a-20261225
+- **Executor:** qoder-f35b
+- **Revisor:** omni-r9b
+- **Local:** `src/banco/conexao.ts`, `conferirBanco`
+- **Problema:** a abertura está fora do trecho que traduz
+- **Motivo / impacto:** a pessoa não sabe o que corrigir
+- **Resultado verificável esperado:** o defeito não se repete no teste que o provou
+- **Critérios de aceitação (da coordenadora; o executor não os redefine):**
+  - [x] teste que falhava passa a passar, sem mudar outro comportamento
+- **Evidência declarada pelo executor:** teste 'conferir pasta no lugar do arquivo'
+- **Resultado da revisão:** pasta, arquivo que não é banco, inexistente e sem permissão em português; a conexão sempre fecha
+- **Justificativa (REJECTED/DEFERRED):** —
+
+| Data | De → Para | Quem decidiu | Motivo |
+|---|---|---|---|
+| 2026-12-25 19:15 | — → IDENTIFIED | coordenadora | registrado |
+| 2026-12-25 19:15 | IDENTIFIED → APPROVED | coordenadora | triagem |
+| 2026-12-25 19:30 | APPROVED → IN_PROGRESS | coordenadora | delegado |
+| 2026-12-25 19:30 | IN_PROGRESS → REVIEW_PENDING | coordenadora | integrado; falta revisão por outra instância |
+| 2026-12-25 19:42 | REVIEW_PENDING → VERIFIED | coordenadora | aprovado na revisão |
+
+#### IMP-045 — CSV por tabulação com vírgula no cabeçalho é lido pela vírgula
+
+- **Status:** VERIFIED
+- **Priority:** P3
+- **Execução / iteração:** RUN-20261225-evolucao / 1
+- **Origem:** revisão R7a
+- **Autor:** qoder-R7a-20261225
+- **Executor:** omni-F37-20261225
+- **Revisor:** qoder-r9a
+- **Local:** `web/src/csv.ts`, `detectarSeparador`
+- **Problema:** empate entre tabulação e vírgula escolhe a vírgula
+- **Motivo / impacto:** a planilha é recusada por coluna faltando
+- **Resultado verificável esperado:** o defeito não se repete no teste que o provou
+- **Critérios de aceitação (da coordenadora; o executor não os redefine):**
+  - [x] teste que falhava passa a passar, sem mudar outro comportamento
+- **Evidência declarada pelo executor:** quatro testes novos em csv.test.ts (expectativas corrigidas pela coordenadora)
+- **Resultado da revisão:** Excel com ponto e vírgula, Google com vírgula, tabulação e UTF-16 lidos certo
+- **Justificativa (REJECTED/DEFERRED):** —
+
+| Data | De → Para | Quem decidiu | Motivo |
+|---|---|---|---|
+| 2026-12-25 19:15 | — → IDENTIFIED | coordenadora | registrado |
+| 2026-12-25 19:15 | IDENTIFIED → APPROVED | coordenadora | triagem |
+| 2026-12-25 19:30 | APPROVED → IN_PROGRESS | coordenadora | delegado |
+| 2026-12-25 19:30 | IN_PROGRESS → REVIEW_PENDING | coordenadora | integrado; falta revisão por outra instância |
+| 2026-12-25 19:49 | REVIEW_PENDING → VERIFIED | coordenadora | aprovado |
+
+#### IMP-046 — Planilha limpa e valida texto diferente do servidor
+
+- **Status:** VERIFIED
+- **Priority:** P2
+- **Execução / iteração:** RUN-20261225-evolucao / 1
+- **Origem:** revisão R7b
+- **Autor:** deepseek-R7b-20261225
+- **Executor:** omni-F34-20261225; coordenadora (S06) na volta
+- **Revisor:** qoder-r9a
+- **Local:** `web/src/planilha.ts`
+- **Problema:** linha recusada segurava o SKU; espaço a mais virava outro SKU; célula enorme derrubava o bloco
+- **Motivo / impacto:** linha boa perdida e conferência que promete o que a carga não faz
+- **Resultado verificável esperado:** o defeito não se repete no teste que o provou
+- **Critérios de aceitação (da coordenadora; o executor não os redefine):**
+  - [x] teste que falhava passa a passar, sem mudar outro comportamento
+- **Evidência declarada pelo executor:** 14 testes de `planilha.test.ts` passam, um deles compara com o servidor
+- **Resultado da revisão:** SKU repetido e limite de 30 iguais ao servidor; pior bloco de 100 linhas com 56.213 bytes, abaixo de 64 KB
+- **Justificativa (REJECTED/DEFERRED):** —
+
+| Data | De → Para | Quem decidiu | Motivo |
+|---|---|---|---|
+| 2026-12-25 19:15 | — → IDENTIFIED | coordenadora | registrado |
+| 2026-12-25 19:15 | IDENTIFIED → APPROVED | coordenadora | triagem |
+| 2026-12-25 19:15 | APPROVED → IN_PROGRESS | coordenadora | delegado |
+| 2026-12-25 19:15 | IN_PROGRESS → REVIEW_PENDING | coordenadora | integrado; falta revisão por outra instância |
+| 2026-12-25 19:49 | REVIEW_PENDING → REOPENED | coordenadora | qoder-r9a provou SKU igual no servidor e diferente na planilha |
+| 2026-12-25 19:49 | REOPENED → IN_PROGRESS | coordenadora | correção de uma linha |
+| 2026-12-25 19:49 | IN_PROGRESS → REVIEW_PENDING | coordenadora | corrigido |
+| 2026-12-25 19:49 | REVIEW_PENDING → VERIFIED | coordenadora | as duas provas do revisor passam; o teste novo falha sem a correção |
+
+#### IMP-047 — Importação desfeita durante o envio deixa só um Continuar que nunca passa
+
+- **Status:** VERIFIED
+- **Priority:** P2
+- **Execução / iteração:** RUN-20261225-evolucao / 1
+- **Origem:** revisão R7b
+- **Autor:** deepseek-R7b-20261225
+- **Executor:** nemotron-F33-20261225
+- **Revisor:** qoder-r9a e coordenadora
+- **Local:** `web/src/importacao.ts`, `pararCom`
+- **Problema:** o erro `ja-desfeita` não tem como dar certo repetindo
+- **Motivo / impacto:** a pessoa fica presa na tela
+- **Resultado verificável esperado:** o defeito não se repete no teste que o provou
+- **Critérios de aceitação (da coordenadora; o executor não os redefine):**
+  - [x] teste que falhava passa a passar, sem mudar outro comportamento
+- **Evidência declarada pelo executor:** tipos e front; o caso não foi provocado no navegador
+- **Resultado da revisão:** desfeita no meio do envio: a tela diz isso e Importar outra volta ao começo
+- **Justificativa (REJECTED/DEFERRED):** —
+
+| Data | De → Para | Quem decidiu | Motivo |
+|---|---|---|---|
+| 2026-12-25 19:15 | — → IDENTIFIED | coordenadora | registrado |
+| 2026-12-25 19:15 | IDENTIFIED → APPROVED | coordenadora | triagem |
+| 2026-12-25 19:15 | APPROVED → IN_PROGRESS | coordenadora | delegado |
+| 2026-12-25 19:15 | IN_PROGRESS → REVIEW_PENDING | coordenadora | integrado; falta revisão por outra instância |
+| 2026-12-25 19:49 | REVIEW_PENDING → VERIFIED | coordenadora | aprovado; provocado no navegador |
+
+#### IMP-048 — `GET /api/importacoes` ignora parâmetro desconhecido
+
+- **Status:** VERIFIED
+- **Priority:** P3
+- **Execução / iteração:** RUN-20261225-evolucao / 1
+- **Origem:** revisão R7b
+- **Autor:** deepseek-R7b-20261225
+- **Executor:** qoder-F30-20261225
+- **Revisor:** omni-r9b e coordenadora
+- **Local:** `src/api/rotas.ts`
+- **Problema:** as outras listas recusam com 400
+- **Motivo / impacto:** contrato desigual
+- **Resultado verificável esperado:** o defeito não se repete no teste que o provou
+- **Critérios de aceitação (da coordenadora; o executor não os redefine):**
+  - [x] teste que falhava passa a passar, sem mudar outro comportamento
+- **Evidência declarada pelo executor:** teste em `rotas-novas.test.ts`
+- **Resultado da revisão:** o achado do parâmetro repetido não procede: vale o primeiro, que é conferido, como em toda rota
+- **Justificativa (REJECTED/DEFERRED):** —
+
+| Data | De → Para | Quem decidiu | Motivo |
+|---|---|---|---|
+| 2026-12-25 19:15 | — → IDENTIFIED | coordenadora | registrado |
+| 2026-12-25 19:15 | IDENTIFIED → APPROVED | coordenadora | triagem |
+| 2026-12-25 19:15 | APPROVED → IN_PROGRESS | coordenadora | delegado |
+| 2026-12-25 19:15 | IN_PROGRESS → REVIEW_PENDING | coordenadora | integrado; falta revisão por outra instância |
+| 2026-12-25 19:42 | REVIEW_PENDING → VERIFIED | coordenadora | campo desconhecido recusado; parâmetro repetido não é regra de contrato |
+
+#### IMP-049 — O sistema está monocromático
+
+- **Status:** VERIFIED
+- **Priority:** P1
+- **Execução / iteração:** RUN-20261225-evolucao / 1
+- **Origem:** usuário, 2026-12-25
+- **Autor:** usuário
+- **Executor:** deepseek-F31, omni-F32, nemotron-F33 (S06)
+- **Revisor:** qoder-r10
+- **Local:** `web/`, `DESIGN.md`, `protocolos/front.md`
+- **Problema:** o contrato proibia cor solta e não exigia cor nenhuma
+- **Motivo / impacto:** "muito bem desenvolvido mas sem vida visual"
+- **Resultado verificável esperado:** o defeito não se repete no teste que o provou
+- **Critérios de aceitação (da coordenadora; o executor não os redefine):**
+  - [x] teste que falhava passa a passar, sem mudar outro comportamento
+- **Evidência declarada pelo executor:** teste FR12; as telas vistas no navegador, com cor em todas
+- **Resultado da revisão:** cores conferidas item por item com a tabela do padrão; nenhuma cor fala sozinha
+- **Justificativa (REJECTED/DEFERRED):** —
+
+| Data | De → Para | Quem decidiu | Motivo |
+|---|---|---|---|
+| 2026-12-25 19:15 | — → IDENTIFIED | coordenadora | registrado |
+| 2026-12-25 19:15 | IDENTIFIED → APPROVED | coordenadora | triagem |
+| 2026-12-25 19:15 | APPROVED → IN_PROGRESS | coordenadora | delegado |
+| 2026-12-25 19:15 | IN_PROGRESS → REVIEW_PENDING | coordenadora | integrado; falta revisão por outra instância |
+| 2026-12-25 19:49 | REVIEW_PENDING → VERIFIED | coordenadora | aprovado |
+| 2026-12-25 19:54 | VERIFIED → REOPENED | coordenadora | a linha anterior citou qoder-r9a, cujo pedido não cobria este item: a revisão não aconteceu |
+| 2026-12-25 19:54 | REOPENED → IN_PROGRESS | coordenadora | sem mudança de código; só a revisão que faltou |
+| 2026-12-25 19:54 | IN_PROGRESS → REVIEW_PENDING | coordenadora | aguarda R10 |
+| 2026-12-25 20:01 | REVIEW_PENDING → VERIFIED | coordenadora | R10: C2 e C3 passam. C1 citou a página 404 neutra: recusado, a seção Páginas de erro não pede cor |
+
+#### IMP-050 — Páginas de erro não seguem o padrão da skill
+
+- **Status:** VERIFIED
+- **Priority:** P1
+- **Execução / iteração:** RUN-20261225-evolucao / 1
+- **Origem:** usuário, 2026-12-25
+- **Autor:** usuário
+- **Executor:** qoder-f38 (S06)
+- **Revisor:** omni-r9c2 e coordenadora
+- **Local:** `web/src/principal.ts`, `web/src/base.ts`, `web/estilo.css`
+- **Problema:** a skill tem a seção "Páginas de erro"; a tela foi escrita sem ela, e o `DESIGN.md` não registrou a falta
+- **Motivo / impacto:** segundo ponto de design fora do padrão; o usuário achou, a revisão não
+- **Resultado verificável esperado:** 404, 403 e 500 com o código como fundo, título, frase e ações da skill
+- **Critérios de aceitação (da coordenadora; o executor não os redefine):**
+  - [x] cada peça da seção está na tela, nos dois temas, em 1280 e 375 px
+  - [x] `checar_mudancas.py` acusa se uma peça sair
+- **Evidência declarada pelo executor:** 404, 403 e 500 vistas no navegador: 404 clara em 1280 e 375 px, 403 escura em 1280 px, 500 clara nas duas larguras
+- **Resultado da revisão:** peças iguais à seção; Pedir acesso e código de referência registrados na D20
+- **Justificativa (REJECTED/DEFERRED):** —
+
+| Data | De → Para | Quem decidiu | Motivo |
+|---|---|---|---|
+| 2026-12-25 19:30 | — → IDENTIFIED | coordenadora | registrado |
+| 2026-12-25 19:30 | IDENTIFIED → APPROVED | coordenadora | triagem |
+| 2026-12-25 19:30 | APPROVED → IN_PROGRESS | coordenadora | delegado |
+| 2026-12-25 19:33 | IN_PROGRESS → REVIEW_PENDING | coordenadora | integrado; falta revisão por outra instância |
+| 2026-12-25 19:42 | REVIEW_PENDING → VERIFIED | coordenadora | aprovado; a coordenadora comparou frase a frase com a skill |
+
+#### IMP-051 — Outras peças da skill que faltam nas telas
+
+- **Status:** VERIFIED
+- **Priority:** P2
+- **Execução / iteração:** RUN-20261225-evolucao / 1
+- **Origem:** coordenadora, 2026-12-25
+- **Autor:** coordenadora
+- **Executor:** omni-f39, qoder-f40, coordenadora (S06)
+- **Revisor:** qoder-r9a, omni-r9c2, qoder-r10
+- **Local:** `web/src/produtos.ts`, `painel.ts`, `importacao.ts`, `entrada.ts`
+- **Problema:** a trava nova acusou lupa, limpar filtros, ação no vazio, frase do gráfico, check e resumo das etapas, voltar, zona de soltar, alerta em linha e fundo da entrada
+- **Motivo / impacto:** mesma causa do IMP-050
+- **Resultado verificável esperado:** `checar_mudancas.py` sem ERRO de padrão
+- **Critérios de aceitação (da coordenadora; o executor não os redefine):**
+  - [x] cada peça está na tela ou tem divergência com decisão
+- **Evidência declarada pelo executor:** checar_mudancas.py de 27 para 0; importação, produtos e Início vistos no navegador; 229 testes passando
+- **Resultado da revisão:** peças iguais à seção ou na D20; sete peças esquecidas entraram nas listas do kit
+- **Justificativa (REJECTED/DEFERRED):** —
+
+| Data | De → Para | Quem decidiu | Motivo |
+|---|---|---|---|
+| 2026-12-25 19:30 | — → IDENTIFIED | coordenadora | registrado |
+| 2026-12-25 19:30 | IDENTIFIED → APPROVED | coordenadora | triagem |
+| 2026-12-25 19:30 | APPROVED → IN_PROGRESS | coordenadora | delegado |
+| 2026-12-25 19:37 | IN_PROGRESS → REVIEW_PENDING | coordenadora | integrado; falta revisão por outra instância |
+| 2026-12-25 19:49 | REVIEW_PENDING → REOPENED | coordenadora | qoder-r9a apontou vazio do Início e título da busca fora do padrão |
+| 2026-12-25 19:49 | REOPENED → IN_PROGRESS | coordenadora | três ajustes de tela |
+| 2026-12-25 19:49 | IN_PROGRESS → REVIEW_PENDING | coordenadora | corrigido |
+| 2026-12-25 19:49 | REVIEW_PENDING → VERIFIED | coordenadora | ajustes vistos no navegador contra a frase do padrão citada pelo revisor |
+| 2026-12-25 19:54 | VERIFIED → REOPENED | coordenadora | os três últimos ajustes são da coordenadora e nenhum revisor os viu |
+| 2026-12-25 19:54 | REOPENED → IN_PROGRESS | coordenadora | sem mudança de código |
+| 2026-12-25 19:54 | IN_PROGRESS → REVIEW_PENDING | coordenadora | aguarda R10 |
+| 2026-12-25 20:01 | REVIEW_PENDING → REOPENED | coordenadora | R10: frase do filtro, tons da zona e do alerta, peças esquecidas nas listas |
+| 2026-12-25 20:01 | REOPENED → IN_PROGRESS | coordenadora | correção pela coordenadora (S06) |
+| 2026-12-25 20:01 | IN_PROGRESS → REVIEW_PENDING | coordenadora | corrigido |
+| 2026-12-25 20:01 | REVIEW_PENDING → VERIFIED | coordenadora | cada correção é a proposta pelo revisor, vista no navegador; o resultado final não voltou a ele |
+
+#### IMP-052 — Produto que não existe mostra "Tentar de novo", que nunca funciona
+
+- **Status:** VERIFIED
+- **Priority:** P2
+- **Execução / iteração:** RUN-20261225-evolucao / 1
+- **Origem:** conselheiro, 2026-12-25
+- **Autor:** conselheiro
+- **Executor:** qoder-f38 (S06)
+- **Revisor:** omni-r9c2
+- **Local:** `web/src/movimentos.ts`
+- **Problema:** endereço de produto inexistente cai no estado de falha de rede
+- **Motivo / impacto:** a pessoa insiste em algo que não tem como dar certo
+- **Resultado verificável esperado:** página 404 com ida para Produtos
+- **Critérios de aceitação (da coordenadora; o executor não os redefine):**
+  - [x] `#/produtos/999999` mostra "Produto não encontrado"
+  - [x] queda de rede continua com Tentar de novo
+- **Evidência declarada pelo executor:** #/produtos/999999 mostra 'Produto não encontrado', com foco no título
+- **Resultado da revisão:** 404 só com nao-encontrado; rede continua com Tentar de novo; pedido abortado não troca a tela
+- **Justificativa (REJECTED/DEFERRED):** —
+
+| Data | De → Para | Quem decidiu | Motivo |
+|---|---|---|---|
+| 2026-12-25 19:30 | — → IDENTIFIED | coordenadora | registrado |
+| 2026-12-25 19:30 | IDENTIFIED → APPROVED | coordenadora | triagem |
+| 2026-12-25 19:30 | APPROVED → IN_PROGRESS | coordenadora | delegado |
+| 2026-12-25 19:33 | IN_PROGRESS → REVIEW_PENDING | coordenadora | integrado; falta revisão por outra instância |
+| 2026-12-25 19:42 | REVIEW_PENDING → VERIFIED | coordenadora | aprovado na revisão |
+

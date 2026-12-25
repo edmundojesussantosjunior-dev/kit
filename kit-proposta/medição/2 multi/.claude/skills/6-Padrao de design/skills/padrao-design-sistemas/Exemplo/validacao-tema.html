@@ -274,9 +274,9 @@ html.dark .banner{background:#141416}
 .xsb{padding:4px 8px;font-size:11px}
 .c-info{color:var(--t2)}.c-ok{color:var(--green400)}.c-warn{color:#f59e0b}.c-err{color:var(--red400)}
 .errs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-.errp{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px}.errp>*{position:relative}
+.errp{container-type:inline-size;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px}.errp>*{position:relative}
 .errp>svg{width:40px;height:40px;color:var(--t3)}
-.errp .code{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--l300);pointer-events:none;user-select:none}html.dark .errp .code{color:#1a1b1d}
+.errp .code{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(360px,56cqi);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--l300);pointer-events:none;user-select:none}html.dark .errp .code{color:#1a1b1d}
 .errp h3{font-size:24px;font-weight:600;letter-spacing:-.03em;margin:0}
 .errp p{font-size:.8rem;color:var(--t2);max-width:420px;margin:12px 0 0;text-wrap:pretty}
 .errp .ea{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}

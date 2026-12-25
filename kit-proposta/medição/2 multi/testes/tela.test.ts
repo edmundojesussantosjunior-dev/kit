@@ -32,6 +32,14 @@ const chamadas = {
   movimentos: () => api.movimentos(7, 2),
   movimentar: () => api.movimentar({ produtoId: 7, tipo: "entrada", quantidade: 1, motivo: "Compra", chave: "chave-0001" }),
   estornar: () => api.estornar(7),
+  ensaiarImportacao: () => api.ensaiarImportacao([]),
+  criarImportacao: () => api.criarImportacao({ arquivo: "a.csv", chave: "chave-0001" }),
+  importarLinhas: () => api.importarLinhas(7, []),
+  desfazerImportacao: () => api.desfazerImportacao(7),
+  importacoes: () => api.importacoes(2),
+  painel: () => api.painel(),
+  reposicao: () => api.reposicao({ dias: 90, pagina: 2 }),
+  reposicaoInteira: () => api.reposicaoInteira(90),
   usuarios: () => api.usuarios(),
   criarUsuario: () => api.criarUsuario({ usuario: "beto", nome: "Beto", papel: "operador", senha: "" }),
   editarUsuario: () => api.editarUsuario(7, { nome: "Beto", papel: "operador", ativo: true, versao: 1 }),
@@ -39,7 +47,7 @@ const chamadas = {
 type Nome = keyof typeof chamadas;
 const nomes = Object.keys(chamadas) as Nome[];
 /** Enviadas mesmo com a conta trocada: as leituras e a própria entrada. */
-const LIVRES: Nome[] = ["entrar", "eu", "produtos", "produto", "movimentos", "usuarios"];
+const LIVRES: Nome[] = ["entrar", "eu", "produtos", "produto", "movimentos", "importacoes", "painel", "reposicao", "reposicaoInteira", "usuarios"];
 
 const recusa = (status: number, codigo: string, mensagem: string, campo?: string) => Response.json({ erro: { codigo, mensagem, campo } }, { status });
 const semSessao = () => recusa(401, "sem-sessao", "Entre para continuar.");
@@ -291,7 +299,7 @@ test("contrato: cada função usa uma rota que existe, e toda rota tem uma funç
   const { pedidos } = preparar(t);
   for (const nome of nomes) await chamadas[nome]();
   const usadas = pedidos.map(({ caminho, init }) => `${init.method} ${caminho.replace(/\?.*/, "").replace(/\/7(?=\/|$)/, "/:id")}`);
-  assert.deepEqual(usadas.toSorted(), [...rotasDeAcesso, ...rotas].map(({ metodo, caminho }) => `${metodo} ${caminho}`).toSorted());
+  assert.deepEqual(usadas.toSorted(), [...rotasDeAcesso, ...rotas].map(({ metodo, caminho }) => `${metodo} ${caminho}`).filter((r) => r !== "GET /api/saude").toSorted());
 });
 
 test("contrato: a consulta leva os filtros escapados e omite os vazios", async (t) => {

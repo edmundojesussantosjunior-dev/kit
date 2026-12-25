@@ -11,6 +11,7 @@
     "criar-admin": "node src/principal.ts criar-admin",
     "nova-senha": "node src/principal.ts nova-senha",
     "copia": "node src/principal.ts copia",
+    "conferir": "node src/principal.ts conferir",
     "front": "tsc -p web",
     "test": "node --test \"testes/*.test.ts\"",
     "tipos": "tsc --noEmit && tsc -p web --noEmit"

@@ -38,8 +38,8 @@ export class ErroHttp extends Error {
   readonly status: number;
   readonly codigo: string;
   readonly cabecalhos: Record<string, string>;
-  constructor(status: number, codigo: string, mensagem: string, cabecalhos: Record<string, string> = {}) {
-    super(mensagem);
+  constructor(status: number, codigo: string, mensagem: string, cabecalhos: Record<string, string> = {}, causa?: unknown) {
+    super(mensagem, causa === undefined ? undefined : { cause: causa });
     this.status = status;
     this.codigo = codigo;
     this.cabecalhos = cabecalhos;
@@ -61,6 +61,7 @@ const STATUS: Record<CodigoDeErro, number> = {
   "versao-antiga": 409,
   "chave-repetida": 409,
   "ultimo-admin": 409,
+  "ja-desfeita": 409,
   "muitas-tentativas": 429,
 };
 

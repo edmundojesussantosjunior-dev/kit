@@ -1,7 +1,7 @@
-import { api, ErroDaApi, type Movimento, type Produto } from "./api.js";
-import { abrirJanela, avisar, botao, botaoDeIcone, cabecalho, campo, carregar, el, etiqueta, formulario, paginacao, tabela, vazio, type Filho, type Tela } from "./base.js";
+import { api, ErroDaApi, type Movimento, type Pagina, type Produto } from "./api.js";
+import { abrirJanela, avisar, botao, botaoDeIcone, cabecalho, campo, carregar, el, etiqueta, formulario, icone, linkBotao, paginaDeErro, paginacao, pessoa, tabela, vazio, type Filho, type Tela } from "./base.js";
 import { lerNumero } from "./numero.js";
-import { avisoDeEstoque, comUnidade } from "./produtos.js";
+import { avisoDeEstoque, comUnidade, medidor } from "./produtos.js";
 
 const TIPOS = { entrada: "Entrada", saida: "Saída" };
 
@@ -83,13 +83,29 @@ export const telaDeMovimentos: Tela = ({ area, usuario, sinal, id }) => {
   const dado = (rotulo: string, ...valor: Filho[]) => el("div", {}, el("dt", {}, rotulo), el("dd", {}, ...valor));
   const ficha = (produto: Produto) => el("dl", { class: "ficha" },
     dado("SKU", produto.sku),
-    dado("Saldo", comUnidade(produto.saldo, produto.unidade), " ", avisoDeEstoque(produto)),
+    dado("Saldo", medidor(produto), " ", avisoDeEstoque(produto)),
     dado("Estoque mínimo", comUnidade(produto.minimo, produto.unidade)));
 
   // O título existe antes da resposta porque a rota põe o foco nele.
   const topo = cabecalho("Produto", registrar);
   const corpo = el("div");
-  const recarregar = carregar(corpo, sinal, (s) => Promise.all([api.produto(id, s), api.movimentos(id, pagina, s)]), ([{ produto }, historico]) => {
+  const recarregar = carregar(corpo, sinal, async (s): Promise<[{ produto: Produto }, Pagina<Movimento>] | null> => {
+    try {
+      return await Promise.all([api.produto(id, s), api.movimentos(id, pagina, s)]);
+    } catch (erro) {
+      if (!(erro instanceof ErroDaApi) || erro.codigo !== "nao-encontrado" || s.aborted) throw erro;
+      return null;
+    }
+  }, (dados) => {
+    if (dados === null) {
+      document.title = "Produto não encontrado · Estoque";
+      area.replaceChildren(paginaDeErro(404, "Produto não encontrado", ["Este produto não existe ou foi arquivado."],
+        linkBotao("Ir para Produtos", "#/produtos", { primario: true, icone: "seta" }),
+        linkBotao("Ir para o início", "#/inicio")));
+      area.querySelector<HTMLElement>("h1")?.focus();
+      return document.createDocumentFragment();
+    }
+    const [{ produto }, historico] = dados;
     unidade = produto.unidade;
     registrar.hidden = false;
     const titulo = topo.querySelector("h1");
@@ -99,11 +115,11 @@ export const telaDeMovimentos: Tela = ({ area, usuario, sinal, id }) => {
     else {
       conteudo.append(
         tabela("Histórico de movimentos", [{ titulo: "Data" }, { titulo: "Tipo" }, { titulo: "Quantidade", numero: true }, { titulo: "Motivo" }, { titulo: "Autor" }, { titulo: "Estorno", numero: true }],
-          historico.itens.map((m) => [quando(m.criadoEm), etiqueta(TIPOS[m.tipo]), comUnidade(m.quantidade, produto.unidade), m.motivo || "—", m.autor, estorno(m)])),
+          historico.itens.map((m) => [quando(m.criadoEm), etiqueta(TIPOS[m.tipo], m.tipo === "entrada" ? "bom" : "acento"), comUnidade(m.quantidade, produto.unidade), m.motivo || "—", pessoa(m.autorId, m.autor), estorno(m)])),
         paginacao(historico, (nova) => { pagina = nova; void recarregar(); }));
     }
     return conteudo;
   });
 
-  area.append(el("nav", { class: "trilha", "aria-label": "Caminho" }, el("a", { href: "#/produtos" }, "Produtos"), "/", el("span", { "aria-current": "page" }, "Movimentos")), topo, corpo);
+  area.append(el("nav", { class: "trilha", "aria-label": "Caminho" }, el("a", { href: "#/produtos" }, "Produtos"), icone("avancar"), el("span", { "aria-current": "page" }, "Movimentos")), topo, corpo);
 };

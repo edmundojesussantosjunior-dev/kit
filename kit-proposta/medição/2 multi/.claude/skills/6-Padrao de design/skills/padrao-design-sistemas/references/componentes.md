@@ -4,11 +4,15 @@ Referência da skill `padrao-design-sistemas` (§9). Leia o `SKILL.md` antes e, 
 
 ## Alertas fixos (banner)
 
+**Peças:** alerta em linha · faixa de sistema
+
 - **Banner de sistema** — *conferido com o Kan (`ApiUnavailableBanner.tsx`)*: falha que afeta a aplicação inteira (API fora do ar, manutenção). `role="alert"`, `fixed inset-x-0 top-0 z-50 border-b border-red-300 bg-red-50 px-4 py-3 text-center text-sm text-red-900` (escuro `border-red-900 bg-red-950 text-red-100`), sem ícone; link de ajuda `font-semibold underline`. Some sozinho quando a falha passa.
 - **Alerta em linha** — *derivado do toast*: aviso que fica na tela, ligado a uma página ou formulário (plano vencendo, somente leitura, falha ao salvar). `flex items-start gap-3 rounded-lg border border-light-300 bg-light-50 px-4 py-3` (escuro `border-dark-300 bg-dark-100`), topo do conteúdo `mb-6`. Cor **só no ícone** 16 px: info `HiOutlineInformationCircle` `text-light-900`, sucesso `HiOutlineCheckCircle` `green-400`, aviso `HiOutlineExclamationTriangle` `amber-500`, erro `HiOutlineExclamationCircle` `red-400`. Título `text-sm font-medium` + descrição `text-xs text-light-900`; ação `xs` à direita e X se dispensável. Erro `role="alert"`, demais `role="status"`.
 - Toast é para confirmação passageira; banner, para o que exige atenção.
 
 ## Upload de arquivo
+
+**Peças:** zona de soltar · escolher pelo teclado · tipos e tamanho máximo · arquivo escolhido com nome e tamanho
 
 *anexo simples conferido com o Kan (`AttachmentUpload.tsx`); zona de soltar com lista é derivada*
 - Anexo simples (Kan): botão de ícone fantasma (clipe) que abre `input type=file` oculto; a área ao redor aceita soltar arquivo: `rounded-lg border-2 border-dashed border-transparent transition-colors`, arrastando `border-light-300 bg-light-100` (escuro `border-dark-300 bg-dark-100`). Enviando: spinner no botão. Sucesso e erro em toast ("Falha no envio").
@@ -23,6 +27,8 @@ Referência da skill `padrao-design-sistemas` (§9). Leia o `SKILL.md` antes e, 
 
 ## Lista de notificações
 
+**Peças:** sino com ponto · painel de notificações · grupos por dia · marcar como lida
+
 *derivada: dropdown e itens de lista*
 - Gatilho: botão de ícone `HiOutlineBell` 16 px na sidebar, ao lado da busca; com não lidas, ponto `h-2 w-2 rounded-full bg-indigo-600` no canto (contagem só se > 0, em `text-[11px]` dentro de badge). `aria-label` com a contagem ("Notificações, 3 não lidas"). Marcar como lida (uma ou todas) atualiza o sino na hora: o ponto some quando não sobra nenhuma, e o `aria-label` volta a "Notificações". "Marcar todas como lidas" fica desabilitado sem não lidas.
 - Painel flutuante `w-[360px] max-h-[480px]` com a caixa do dropdown (§9 Dropdown), `p-0`. Cabeçalho `flex justify-between px-4 py-3 border-b`: H2 "Notificações" + botão fantasma `xs` "Marcar todas como lidas". Abas opcionais "Todas" / "Não lidas" (§9 Abas).
@@ -33,5 +39,7 @@ Referência da skill `padrao-design-sistemas` (§9). Leia o `SKILL.md` antes e, 
 
 ## Paleta de comandos
 
-aberta pela lupa ou atalho; todos os itens de navegação têm atalho de sequência (`G` + letra).
+**Peças:** atalho de teclado · busca de comandos
+
+aberta pela lupa ou atalho, com um campo que filtra as telas e ações pelo nome; todos os itens de navegação têm atalho de sequência (`G` + letra).
 

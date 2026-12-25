@@ -38,7 +38,7 @@ Executa uma tarefa uma etapa por vez, com a menor mudança que cumpre o pedido. 
 - **Teste junto, não depois.** Em código com regra, dado, API ou tela, siga os Passos 3 a 5 de `/testar-sistema` enquanto escreve.
 - **Segurança junto, não depois.** Se o código recebe dados de fora, mexe com login, permissões, dados pessoais ou segredos, ou apaga arquivos, siga o Passo 2 de `/proteger-sistema` enquanto escreve.
 
-- **Tela segue o padrão.** Ao criar ou mudar uma tela, use as classes e medidas de `padrao-design-sistemas` (e do `DESIGN.md`, se houver); componente que a skill não cobre vira regra nela na mesma etapa (§16), não estilo inventado.
+- **Tela segue o padrão.** Ao criar ou mudar uma tela, abra a seção dela em `references/` de `padrao-design-sistemas` e cumpra cada **peça**; o `DESIGN.md` é resumo e não substitui a leitura. Preencha a linha em "Padrão por tela". Peça que não cabe é divergência com decisão registrada, nunca corte em silêncio; componente que a skill não cobre vira regra nela na mesma etapa (§16), não estilo inventado.
 
 Se houver uma lista de tarefas, marque cada etapa ao concluí-la; é por ela que o usuário acompanha o progresso.
 

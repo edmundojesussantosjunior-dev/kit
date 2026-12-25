@@ -22,6 +22,7 @@ Vale para `src/api/`. JSON em tudo, sob `/api`. Este contrato é o que o front u
 | 409 | os demais códigos de `src/erros.ts` |
 | 429 | `muitas-tentativas`, com `Retry-After` em segundos (`ErroDeRegra.esperar`) |
 | 500 | `interno` |
+| 503 | `indisponivel` |
 
 | Rota | Quem | Corpo | Resposta |
 |---|---|---|---|
@@ -37,6 +38,15 @@ Vale para `src/api/`. JSON em tudo, sob `/api`. Este contrato é o que o front u
 | `GET /api/produtos/:id/movimentos?pagina=` | operador | — | 200 `Pagina<Movimento>` |
 | `POST /api/movimentos` | operador | `{produtoId, tipo, quantidade, motivo, chave}` | 201, ou 200 se repetido: `{movimento, saldo}` |
 | `POST /api/movimentos/:id/estorno` | operador | — | 201 `{movimento, saldo}` |
+| `GET /api/saude` | publica | — | 200 `{ok: true}` se o banco responde; senão 503 `indisponivel`. Não diz versão, caminho nem causa |
+| `POST /api/importacoes/ensaio` | admin | `{linhas}` | 200 `{resultados}`; nada é gravado |
+| `POST /api/importacoes` | admin | `{arquivo, chave}` | 201, ou 200 se repetido: `{importacao}` |
+| `POST /api/importacoes/:id/linhas` | admin | `{linhas}`, de 1 a 100 (cabe em 64 KB) | 200 `{resultados, importacao}` |
+| `POST /api/importacoes/:id/desfazer` | admin | — | 200 `{importacao, desfeitos, mantidos}` |
+| `GET /api/importacoes?pagina=` | admin | — | 200 `Pagina<Importacao>` |
+| `GET /api/painel` | operador | — | 200 `Painel`; não aceita parâmetro |
+| `GET /api/reposicao?dias=&pagina=` | operador | — | 200 `Pagina<ItemDeReposicao>` com `dias`, `de`, `ate`; `dias` é 30 (padrão) ou 90 |
+| `GET /api/reposicao/inteira?dias=` | operador | — | 200 `{itens, dias, de, ate}`, para exportar |
 | `GET /api/usuarios` | admin | — | 200 `{usuarios}` |
 | `POST /api/usuarios` | admin | `{usuario, nome, papel, senha}` | 201 `{usuario}` |
 | `PUT /api/usuarios/:id` | admin | `{nome, papel, ativo, versao}` | 200 `{usuario}` |

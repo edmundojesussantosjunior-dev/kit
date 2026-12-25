@@ -43,22 +43,25 @@ export function movimentar(db: DatabaseSync, autor: Usuario, dados: unknown): { 
 }
 
 export function estornar(db: DatabaseSync, autor: Usuario, movimentoId: number): { movimento: Movimento; saldo: number } {
-  return emTransacao(db, () => {
-    const original = acharMovimento(db, movimentoId);
-    // Antes de dono e situação: em produto arquivado, o movimento também conta como não encontrado.
-    acharProduto(db, original.produtoId);
-    if (autor.papel !== "admin" && original.autorId !== autor.id) throw new ErroDeRegra("proibido", "Você só pode estornar os movimentos que fez.");
-    if (original.estornoDe !== null) throw new ErroDeRegra("estorno-de-estorno", "Um estorno não pode ser estornado.");
-    if (original.estornado) throw new ErroDeRegra("ja-estornado", "Este movimento já foi estornado.");
-    return lancar(db, autor, {
-      produtoId: original.produtoId,
-      tipo: original.tipo === "entrada" ? "saida" : "entrada",
-      quantidade: original.quantidade,
-      motivo: `Estorno do movimento ${original.id}`,
-      // Os dois-pontos não são aceitos em movimentar(): ninguém consegue ocupar esta chave antes.
-      chave: `estorno:${original.id}`,
-      estornoDe: original.id,
-    });
+  return emTransacao(db, () => estornarNaTransacao(db, autor, movimentoId));
+}
+
+/** Quem chama já abriu a transação. */
+export function estornarNaTransacao(db: DatabaseSync, autor: Usuario, movimentoId: number): { movimento: Movimento; saldo: number } {
+  const original = acharMovimento(db, movimentoId);
+  // Antes de dono e situação: em produto arquivado, o movimento também conta como não encontrado.
+  acharProduto(db, original.produtoId);
+  if (autor.papel !== "admin" && original.autorId !== autor.id) throw new ErroDeRegra("proibido", "Você só pode estornar os movimentos que fez.");
+  if (original.estornoDe !== null) throw new ErroDeRegra("estorno-de-estorno", "Um estorno não pode ser estornado.");
+  if (original.estornado) throw new ErroDeRegra("ja-estornado", "Este movimento já foi estornado.");
+  return lancar(db, autor, {
+    produtoId: original.produtoId,
+    tipo: original.tipo === "entrada" ? "saida" : "entrada",
+    quantidade: original.quantidade,
+    motivo: `Estorno do movimento ${original.id}`,
+    // Os dois-pontos não são aceitos em movimentar(): ninguém consegue ocupar esta chave antes.
+    chave: `estorno:${original.id}`,
+    estornoDe: original.id,
   });
 }
 
@@ -68,7 +71,7 @@ export function listarMovimentos(db: DatabaseSync, produtoId: number, pagina?: n
 }
 
 /** Muda o saldo e grava o movimento. Quem chama já abriu a transação. */
-function lancar(db: DatabaseSync, autor: Usuario, novo: { produtoId: number; tipo: TipoDeMovimento; quantidade: number; motivo: string; chave: string; estornoDe: number | null }) {
+export function lancar(db: DatabaseSync, autor: Usuario, novo: { produtoId: number; tipo: TipoDeMovimento; quantidade: number; motivo: string; chave: string; estornoDe: number | null }) {
   const atual = acharProduto(db, novo.produtoId).saldo;
   const saldo = novo.tipo === "entrada" ? atual + novo.quantidade : atual - novo.quantidade;
   if (saldo < 0) throw new ErroDeRegra("saldo-insuficiente", `Saldo insuficiente: o saldo atual é ${comMilhar(atual)}.`, "quantidade");

@@ -65,8 +65,8 @@ Arquivo grande se lê por partes, sem carregar tudo na memória.
 A carga precisa aguentar o que vai acontecer:
 
 - **Rodar duas vezes dá o mesmo resultado.** A chave do registro impede a repetição.
-- **Parar no meio tem saída:** ou volta tudo, ou continua de onde parou, e o relatório diz onde.
-- **Dá para desfazer:** saiba quais registros vieram desta carga e o que valia antes dela.
+- **Parar no meio tem saída:** ou volta tudo, ou continua de onde parou, e o relatório diz onde. Se o pedido à API tem limite de tamanho, a carga vai em blocos: cada bloco grava inteiro ou nada, tem chave própria e pode ser reenviado.
+- **Dá para desfazer:** saiba quais registros vieram desta carga e o que valia antes dela. Onde o histórico não se apaga (regra BD5), desfazer é lançar o contrário e arquivar; o que alguém mexeu depois fica como está, e a tela diz qual foi. Prove também carregar, desfazer, carregar e desfazer de novo.
 - **Linha recusada não some:** vai para um arquivo com o número da linha e o motivo, que a pessoa corrige e reenvia. Esse arquivo também tem dado pessoal.
 
 ## Passo 5 — Provar que bate

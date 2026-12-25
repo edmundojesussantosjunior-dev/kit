@@ -61,12 +61,12 @@ Decida **antes** o que faz voltar: ninguém consegue entrar, dado gravado errado
 | O que mudou | Como volta |
 | --- | --- |
 | Só o programa | Publica a versão anterior, que continua guardada |
-| Programa e base, com coluna ou tabela **a mais** | A versão anterior ignora o que não conhece, se foi testada assim |
+| Programa e base, com coluna ou tabela **a mais** | A versão anterior ignora o que não conhece, se foi testada assim e o programa não recusa base mais nova (BD2) |
 | Base com algo **removido ou trocado** | Só pela cópia de segurança, perdendo o que entrou depois dela |
 
 Para evitar a última linha, divida: numa versão, acrescente o novo e grave nos dois; em outra, passe a ler do novo; só numa terceira, remova o antigo.
 
-Programa que recusa base mais nova que ele (regra BD2) não volta só trocando a versão: a volta inclui a base. Ensaie numa cópia.
+Programa que recusa base mais nova que ele (regra BD2) não volta só trocando a versão, nem quando a mudança só acrescentou: a volta inclui a base de antes, e o que entrou depois se perde. Por isso a última cópia se faz com o sistema já parado. Ensaie numa cópia.
 
 ## Passo 5 — Acompanhar
 
@@ -83,7 +83,7 @@ O que precisa ser visto, com o recurso mais simples que houver:
 - **Log** diz quando, o quê e em que registro, com um código que a pessoa pode informar; sem senha, token nem dado pessoal. Defina por quanto tempo fica, para não encher o disco.
 - **Com rotina marcada:** abrir uma cópia de segurança de volta, revisar contas de quem saiu e atualizar dependências com falha conhecida (`/proteger-sistema`). A frequência é do usuário.
 
-Escreva um `OPERACAO.md` curto no projeto: iniciar, parar, atualizar, copiar, restaurar, onde está o log e quem avisar. O teste: alguém que não fez o sistema consegue restaurá-lo só com ele. Segredo não entra ali; diga onde fica guardado.
+Escreva um `OPERACAO.md` curto no projeto: iniciar, parar, atualizar, copiar, restaurar, onde está o log e quem avisar. O teste: alguém que não fez o sistema consegue restaurá-lo só com ele; um subagente que recebe só esse arquivo e uma cópia do sistema serve para o ensaio. Mensagem citada no manual é copiada do código, não lembrada, e movimento de teste fica no ensaio: na base real ele pode não ter como ser apagado. Segredo não entra ali; diga onde fica guardado.
 
 ## Passo 6 — Quando cair
 

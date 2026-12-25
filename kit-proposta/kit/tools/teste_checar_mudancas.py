@@ -389,6 +389,60 @@ class Execucao(Base):
         self.assertIn("AVISO [campo-numero] web/a.html:2", saida)
         self.assertIn("AVISO [campo-numero] web/b.tsx:1", saida)
 
+    SKILL = ("# Telas\n\n## Páginas de erro\n\n**Peças:** código como fundo · ação primária\n\nregras\n\n"
+             "## Calendário\n\n**Peças:** grade do mês\n\n## Notas\n\nsem peças\n")
+    CATALOGO = ("Direção da skill `padrao-design-sistemas`.\n\n## Catálogo de telas\n\n| Tela | Endereço |\n|---|---|\n"
+                "| Não encontrada | — |\n\n## Padrão por tela\n\n| Tela | Seção | Peça | Onde |\n|---|---|---|---|\n")
+    FUNDO = "| Não encontrada | Páginas de erro | código como fundo | `web/erro.ts`: `.erro-codigo` |\n"
+    ACAO = "| Não encontrada | Páginas de erro | ação primária | `web/erro.ts`: `Ir para o início` |\n"
+    SEM_USO = "| — | Calendário | todas | não se aplica: nada tem data |\n"
+
+    def projeto_com_tela(self, design):
+        self.gravar(".claude/skills/6-Padrao/skills/padrao-design-sistemas/references/telas.md", self.SKILL)
+        self.gravar("web/erro.ts", 'el("span", { class: "erro-codigo" }); "Ir para o início";\n')
+        self.gravar("web/estilo.css", ".erro-codigo { color: red; }\n.erro-codigo-grande { color: red; }\n")
+        self.gravar("PLAN.md", "| ID | Decisão |\n|---|---|\n| D7 | sem ação |\n")
+        self.gravar("DESIGN.md", design)
+
+    def test_padrao_de_tela_completo_passa_e_projeto_sem_a_skill_nao_e_cobrado(self):
+        self.commit()
+        certo = self.CATALOGO + self.FUNDO + self.ACAO + self.SEM_USO
+        self.projeto_com_tela(certo)
+        self.limpo()
+        self.projeto_com_tela(certo.replace("| Não encontrada | P", "| Outra, Não encontrada | P"))
+        self.limpo()
+        self.gravar("DESIGN.md", "# DESIGN\n\nDireção: padrão próprio (D7).\n")
+        self.limpo()
+        self.gravar("DESIGN.md", "# DESIGN\n\nDireção da skill `padrao-design-sistemas`.\n")
+        shutil.rmtree(os.path.join(self.dir, ".claude"))
+        self.limpo()
+
+    def test_padrao_de_tela_acusa_o_que_o_resumo_perdeu(self):
+        self.commit()
+        certo = self.CATALOGO + self.FUNDO + self.ACAO + self.SEM_USO
+        diverge = "| Não encontrada | Páginas de erro | ação primária | diverge ({}): {} |\n"
+        casos = {
+            "não tem a tabela": "Direção da skill `padrao-design-sistemas`.\n",
+            "não tem a tabela 'Padrão por tela'": "Direção própria.\n",  # o resumo que não cita a skill era a porta aberta
+            "padrão próprio (D<n>)": "Direção: padrão próprio (D9).\n",
+            "falta a peça 'ação primária'": self.CATALOGO + self.FUNDO + self.SEM_USO,
+            "'Calendário' da skill não foi usada": self.CATALOGO + self.FUNDO + self.ACAO,
+            ".sumiu não está em web/erro.ts": certo.replace(".erro-codigo", ".sumiu"),
+            "Voltar não está em web/erro.ts": certo.replace("Ir para o início", "Voltar"),
+            "cite o arquivo": certo.replace("`web/erro.ts`: `.erro-codigo`", "feito"),
+            "não tem a seção 'Páginas de falha'": certo.replace("| Páginas de erro |", "| Páginas de falha |"),
+            "não tem a peça 'desenho'": certo.replace("| código como fundo |", "| desenho |"),
+            "não se aplica: <motivo>": certo.replace("não se aplica: nada tem data", "não"),
+            "a tela 'Não encontrada' do catálogo": certo.replace("| Não encontrada | P", "| Outra | P"),
+            "sem decisão do PLAN.md": self.CATALOGO + self.FUNDO + self.SEM_USO + diverge.format("D9", "não cabe"),
+        }
+        for trecho, design in casos.items():
+            with self.subTest(trecho):
+                self.projeto_com_tela(design)
+                self.assertIn(trecho, self.acusa("padrao-de-tela", "DESIGN.md"))
+        self.projeto_com_tela(self.CATALOGO + self.FUNDO + self.SEM_USO + diverge.format("D7", "não cabe"))
+        self.limpo()
+
 
 if __name__ == "__main__":
     unittest.main()

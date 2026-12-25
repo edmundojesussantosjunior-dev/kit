@@ -62,9 +62,10 @@ const entrada = (produtoId: number, mais = {}) => ({ produtoId, tipo: "entrada",
 test("AP1/SG7: a tabela é a do protocolo; sem sessão é 401 e rota de admin recusa operador", async (t) => {
   // Escrita por extenso: percorrer só a tabela não acusaria uma rota de admin que virou de operador.
   assert.deepEqual(rotas.map(({ metodo, caminho, quem }) => `${metodo} ${caminho} ${quem}`).sort(), [
-    "DELETE /api/produtos/:id admin", "GET /api/produtos operador", "GET /api/produtos/:id operador", "GET /api/produtos/:id/movimentos operador",
-    "GET /api/usuarios admin", "POST /api/movimentos operador", "POST /api/movimentos/:id/estorno operador", "POST /api/produtos admin",
-    "POST /api/usuarios admin", "PUT /api/produtos/:id admin", "PUT /api/usuarios/:id admin",
+    "DELETE /api/produtos/:id admin", "GET /api/importacoes admin", "GET /api/painel operador", "GET /api/produtos operador", "GET /api/produtos/:id operador", "GET /api/produtos/:id/movimentos operador",
+    "GET /api/reposicao operador", "GET /api/reposicao/inteira operador", "GET /api/usuarios admin", "POST /api/importacoes admin", "POST /api/importacoes/:id/desfazer admin",
+    "POST /api/importacoes/:id/linhas admin", "POST /api/importacoes/ensaio admin", "POST /api/movimentos operador", "POST /api/movimentos/:id/estorno operador",
+    "POST /api/produtos admin", "POST /api/usuarios admin", "PUT /api/produtos/:id admin", "PUT /api/usuarios/:id admin",
   ]);
   const { base, como } = await preparar(t);
   const beto = await como("beto");

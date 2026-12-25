@@ -1,8 +1,11 @@
 import { api, assumirConta, ErroDaApi, observarSessao, type Usuario } from "./api.js";
-import { avisar, cabecalho, carregando, el, falha, fecharJanelas, icone, travando, type Icone, type Tela } from "./base.js";
+import { avisar, botao, carregando, classeDeAvatar, el, fecharJanelas, icone, iniciais, linkBotao, mensagemDe, paginaDeErro, pessoa, travando, type Icone, type Tela } from "./base.js";
 import { telaDeEntrada } from "./entrada.js";
+import { telaDeImportacao } from "./importacao.js";
 import { telaDeMovimentos } from "./movimentos.js";
+import { telaDoPainel } from "./painel.js";
 import { telaDeProdutos } from "./produtos.js";
+import { telaDeReposicao } from "./reposicao.js";
 import { telaDeSenha } from "./senha.js";
 import { telaDeUsuarios } from "./usuarios.js";
 
@@ -15,12 +18,15 @@ interface Rota {
   menu?: { endereco: string; icone: Icone };
 }
 const ROTAS: Rota[] = [
+  { padrao: /^#\/inicio$/, titulo: "Início", tela: telaDoPainel, menu: { endereco: "#/inicio", icone: "inicio" } },
   { padrao: /^#\/produtos$/, titulo: "Produtos", tela: telaDeProdutos, menu: { endereco: "#/produtos", icone: "produtos" } },
   { padrao: /^#\/produtos\/([1-9]\d{0,14})$/, titulo: "Produto", tela: telaDeMovimentos },
+  { padrao: /^#\/reposicao$/, titulo: "Reposição", tela: telaDeReposicao, menu: { endereco: "#/reposicao", icone: "reposicao" } },
+  { padrao: /^#\/importar$/, titulo: "Importar produtos", tela: telaDeImportacao, soAdmin: true, menu: { endereco: "#/importar", icone: "importar" } },
   { padrao: /^#\/usuarios$/, titulo: "Usuários", tela: telaDeUsuarios, soAdmin: true, menu: { endereco: "#/usuarios", icone: "usuarios" } },
   { padrao: /^#\/senha$/, titulo: "Trocar senha", tela: telaDeSenha, menu: { endereco: "#/senha", icone: "senha" } },
 ];
-const INICIO = "#/produtos";
+const INICIO = "#/inicio";
 
 function achar<T extends HTMLElement>(id: string): T {
   const achado = document.getElementById(id);
@@ -61,13 +67,21 @@ function mostrarRota(): void {
     else item.removeAttribute("aria-current");
   }
   const podeVer = rota !== undefined && (!rota.soAdmin || usuario.papel === "admin");
-  document.title = `${podeVer ? rota.titulo : "Página não disponível"} · Estoque`;
-  if (podeVer) rota.tela({ area, usuario, conferirConta: () => void conferirSessao(), sinal: telaAtual.signal, id: Number(rota.padrao.exec(location.hash)?.[1] ?? 0) });
-  else {
-    area.append(
-      cabecalho(rota === undefined ? "Página não encontrada" : "Sem permissão"),
-      el("p", { class: "texto-2" }, rota === undefined ? "Este endereço não existe." : "Só admin pode ver esta página."),
-      el("p", {}, el("a", { class: "botao", href: INICIO }, "Ir para Produtos")));
+  if (podeVer) {
+    document.title = `${rota.titulo} · Estoque`;
+    rota.tela({ area, usuario, conferirConta: () => void conferirSessao(), sinal: telaAtual.signal, id: Number(rota.padrao.exec(location.hash)?.[1] ?? 0) });
+  } else if (rota === undefined) {
+    document.title = "Página não encontrada · Estoque";
+    area.append(paginaDeErro(404, "Página não encontrada",
+      ["Este endereço não existe ou mudou de lugar. Confira o que foi digitado ou ", el("button", { type: "button", class: "link", onclick: () => history.back() }, "volte à página anterior"), "."],
+      linkBotao("Ir para o início", INICIO, { primario: true, icone: "seta" }),
+      linkBotao("Ir para Produtos", "#/produtos")));
+  } else {
+    document.title = "Sem permissão · Estoque";
+    area.append(paginaDeErro(403, "Sem permissão",
+      ["Só admin pode ver esta página. Você entrou como ", pessoa(usuario.id, usuario.nome), "."],
+      linkBotao("Ir para o início", INICIO, { primario: true, icone: "seta" }),
+      botao("Voltar", () => history.back())));
   }
 }
 
@@ -82,6 +96,9 @@ function mostrarPessoa(nova: Usuario): void {
   usuario = nova;
   assumirConta(nova);
   achar("nome-da-pessoa").textContent = nova.nome;
+  const avatar = achar("avatar-da-pessoa");
+  avatar.className = classeDeAvatar(nova.id);
+  avatar.textContent = iniciais(nova.nome);
 }
 
 function mostrarSistema(novo: Usuario): void {
@@ -136,7 +153,11 @@ async function abrir(): Promise<void> {
   try {
     mostrarSistema((await api.eu()).usuario);
   } catch (erro) {
-    if (!naEntrada) entrada.replaceChildren(falha(erro, () => void abrir()));
+    if (!naEntrada) {
+      const pagina = paginaDeErro(500, "Não deu para abrir o Estoque", [mensagemDe(erro)], botao("Tentar de novo", () => void abrir(), { primario: true }));
+      pagina.setAttribute("role", "alert");
+      entrada.replaceChildren(el("p", { class: "marca" }, "Estoque"), pagina);
+    }
   }
 }
 

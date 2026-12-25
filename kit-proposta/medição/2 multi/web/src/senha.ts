@@ -1,5 +1,5 @@
 import { api, ErroDaApi } from "./api.js";
-import { avisar, cabecalho, campo, el, formulario, type Tela } from "./base.js";
+import { avisar, cabecalho, campo, el, formulario, selo, type Tela } from "./base.js";
 
 export const telaDeSenha: Tela = ({ area }) => {
   const form = formulario({
@@ -17,5 +17,5 @@ export const telaDeSenha: Tela = ({ area }) => {
       avisar("Senha trocada. As suas outras sessões foram encerradas.");
     },
   });
-  area.append(cabecalho("Trocar senha"), form);
+  area.append(cabecalho("Trocar senha"), selo("senha", "acento"), form);
 };

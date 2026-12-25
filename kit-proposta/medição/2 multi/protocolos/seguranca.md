@@ -16,5 +16,6 @@ O método e os controles gerais estão na skill `proteger-sistema`; aqui ficam o
 | SG10 | Escuta só em `127.0.0.1`; expor na rede exige HTTPS na frente, o endereço real de quem pede vindo só desse proxy (sem isso, 50 erros somados travam a entrada de todos), o proxy juntando o corpo antes de repassar e limitando conexões por endereço (sem isso, uma rajada de pedaços minúsculos atrasa todas as rotas por segundos) e decisão do usuário | leitura + teste do endereço |
 | SG11 | Nenhuma senha ou token em log, erro, URL ou código; o primeiro admin nasce por comando, com senha aleatória mostrada uma vez | grep + teste do log |
 | SG12 | Senha esquecida: só o comando `nova-senha <usuario>`, na máquina do sistema; sem rota nem tela. Mostra uma senha aleatória uma vez, derruba as sessões da pessoa e zera o limite de tentativas dela; não reativa quem está inativo | teste |
+| SG13 | Texto que vai para planilha exportada e começa com `=`, `+`, `-`, `@`, tabulação ou retorno recebe `'` na frente; número não | teste com produto chamado `=1+1` |
 
 **Abusos que viram teste:** adivinhar senha em paralelo; usar sessão de pessoa inativada; estornar o movimento de outro; clicar duas vezes em salvar; tirar estoque em dois pedidos ao mesmo tempo; script em nome de produto; operador chamando rota de admin; inativar o último admin.

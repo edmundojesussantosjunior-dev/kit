@@ -1,11 +1,19 @@
 import { api, ErroDaApi, type Produto } from "./api.js";
-import { abrirJanela, avisar, botao, botaoDeIcone, cabecalho, campo, carregar, el, etiqueta, formulario, oferecerRecarga, paginacao, tabela, vazio, type Tela } from "./base.js";
+import { abrirJanela, avisar, botao, botaoDeIcone, cabecalho, campo, carregar, el, etiqueta, formulario, icone, oferecerRecarga, paginacao, tabela, vazio, type Filho, type Tela } from "./base.js";
 import { formatarNumero, lerNumero } from "./numero.js";
 
 export const comUnidade = (quantidade: number, unidade: string) => `${formatarNumero(quantidade)} ${unidade}`;
 
 /** A etiqueta, ou nada quando o saldo está acima do mínimo. A regra é a do servidor: mínimo 0 desliga o aviso. */
 export const avisoDeEstoque = ({ minimo, saldo }: Produto) => (minimo > 0 && saldo <= minimo ? etiqueta("Estoque baixo", "aviso") : null);
+
+export const medidor = (produto: Pick<Produto, "saldo" | "minimo" | "unidade">): Filho => {
+  const { saldo, minimo, unidade } = produto;
+  if (minimo === 0) return el("span", { class: "medidor" }, comUnidade(saldo, unidade));
+  const max = 2 * minimo;
+  const value = Math.min(saldo, max);
+  return el("span", { class: "medidor" }, comUnidade(saldo, unidade), el("progress", { max, value, "aria-hidden": "true", class: saldo <= minimo ? "medidor-aviso" : undefined }));
+};
 
 /** O que a pessoa digitou no cadastro, ainda como texto. */
 interface Digitado { nome: string; unidade: string; minimo: string }
@@ -37,15 +45,15 @@ export const telaDeProdutos: Tela = ({ area, usuario, sinal }) => {
     return api.produtos({ busca, situacao, pagina }, s);
   }, (achados) => {
     if (achados.total === 0) {
-      if (busca !== "" || situacao !== "todos") return vazio("Nenhum produto encontrado", "Mude a busca ou o filtro para ver outros produtos.");
-      return vazio("Nenhum produto cadastrado", admin ? "Use o botão Novo produto para cadastrar o primeiro." : "Quando um admin cadastrar produtos, eles aparecem aqui.");
+      if (busca !== "" || situacao !== "todos") return vazio(busca === "" ? "Nenhum produto nesta situação" : `Nenhum resultado para "${busca}"`, busca === "" ? "Mude o filtro para ver outros produtos." : "Mude a busca ou o filtro para ver outros produtos.", botao("Limpar filtros", limparFiltros));
+      return vazio("Nenhum produto cadastrado", admin ? "Os produtos cadastrados aparecem aqui." : "Quando um admin cadastrar produtos, eles aparecem aqui.", admin ? botao("Cadastrar o primeiro", novo, { primario: true }) : null);
     }
     const colunas = [{ titulo: "SKU" }, { titulo: "Nome" }, { titulo: "Saldo", numero: true }, { titulo: "Mínimo", numero: true }];
     return el("div", {},
       tabela("Produtos", admin ? [...colunas, { titulo: "Ações", numero: true }] : colunas, achados.itens.map((produto) => [
         produto.sku,
         el("span", {}, el("a", { href: `#/produtos/${produto.id}` }, produto.nome), " ", avisoDeEstoque(produto)),
-        comUnidade(produto.saldo, produto.unidade),
+        medidor(produto),
         comUnidade(produto.minimo, produto.unidade),
         ...(admin ? [el("div", { class: "acoes" },
           botaoDeIcone("editar", `Editar ${produto.nome}`, () => editar(produto), `editar-${produto.id}`),
@@ -58,6 +66,17 @@ export const telaDeProdutos: Tela = ({ area, usuario, sinal }) => {
     clearTimeout(espera);
     pagina = 1;
     void recarregar();
+  }
+
+  function limparFiltros(): void {
+    busca = "";
+    situacao = "todos";
+    const [digitado, escolhido] = area.querySelectorAll<HTMLInputElement | HTMLSelectElement>(".filtros .controle");
+    if (digitado !== undefined) digitado.value = "";
+    if (escolhido !== undefined) escolhido.value = "todos";
+    // O botão some com a lista vazia: o foco vai antes para a busca.
+    digitado?.focus();
+    filtrar();
   }
 
   const novo = () => abrirJanela("Novo produto", (fechar) => formulario({
@@ -126,14 +145,18 @@ export const telaDeProdutos: Tela = ({ area, usuario, sinal }) => {
     },
   }));
 
+  const campoDeBusca = campo({ nome: "busca", rotulo: "Buscar", tipo: "search", atributos: { maxlength: 120, autocomplete: "off", placeholder: "SKU ou nome", oninput: ({ target }) => {
+    clearTimeout(espera);
+    // `busca` só muda na hora de buscar: até lá, trocar de página ainda é da lista que está na tela.
+    espera = setTimeout(() => { busca = (target as HTMLInputElement).value.trim(); filtrar(); }, 250);
+  } } });
+  campoDeBusca.classList.add("campo-busca");
+  campoDeBusca.append(icone("lupa"));
+
   area.append(
     cabecalho("Produtos", admin ? botao("Novo produto", novo, { primario: true, icone: "mais" }) : null),
     el("div", { class: "filtros", role: "search" },
-      campo({ nome: "busca", rotulo: "Buscar", tipo: "search", atributos: { maxlength: 120, autocomplete: "off", placeholder: "SKU ou nome", oninput: ({ target }) => {
-        clearTimeout(espera);
-        // `busca` só muda na hora de buscar: até lá, trocar de página ainda é da lista que está na tela.
-        espera = setTimeout(() => { busca = (target as HTMLInputElement).value.trim(); filtrar(); }, 250);
-      } } }),
+      campoDeBusca,
       campo({ nome: "situacao", rotulo: "Situação", opcoes: [["todos", "Todos"], ["baixo", "Estoque baixo"]], atributos: { oninput: ({ target }) => {
         situacao = (target as HTMLSelectElement).value === "baixo" ? "baixo" : "todos";
         filtrar();

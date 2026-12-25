@@ -73,4 +73,39 @@ export const migracoes: Migracao[] = [
     versao: 2,
     sql: "ALTER TABLE usuarios ADD COLUMN versao INTEGER NOT NULL DEFAULT 1 CHECK (versao >= 1)",
   },
+  {
+    versao: 3,
+    sql: `
+      CREATE TABLE importacoes (
+        id INTEGER PRIMARY KEY,
+        usuario_id INTEGER NOT NULL REFERENCES usuarios (id),
+        arquivo TEXT NOT NULL CHECK (length(arquivo) BETWEEN 1 AND 200),
+        chave TEXT NOT NULL UNIQUE CHECK (length(chave) BETWEEN 8 AND 64),
+        criada_em TEXT NOT NULL,
+        desfeita_em TEXT
+      ) STRICT;
+
+      -- Uma linha do arquivo só entra uma vez por importação: repetir o envio devolve o que já foi decidido.
+      CREATE TABLE importacao_linhas (
+        importacao_id INTEGER NOT NULL REFERENCES importacoes (id),
+        linha INTEGER NOT NULL CHECK (linha BETWEEN 2 AND 1000000),
+        resultado TEXT NOT NULL CHECK (resultado IN ('gravada', 'pulada', 'recusada')),
+        motivo TEXT,
+        produto_id INTEGER REFERENCES produtos (id),
+        -- A versão do cadastro logo depois de gravar: se mudou, alguém editou e o desfazer não mexe.
+        versao INTEGER,
+        movimento_id INTEGER UNIQUE REFERENCES movimentos (id),
+        desfeita INTEGER NOT NULL DEFAULT 0 CHECK (desfeita IN (0, 1)),
+        PRIMARY KEY (importacao_id, linha),
+        CHECK ((resultado = 'gravada') = (produto_id IS NOT NULL)),
+        CHECK ((resultado = 'gravada') = (versao IS NOT NULL)),
+        CHECK ((resultado = 'gravada') = (motivo IS NULL)),
+        CHECK (resultado = 'gravada' OR (movimento_id IS NULL AND desfeita = 0))
+      ) STRICT, WITHOUT ROWID;
+      CREATE INDEX importacao_linhas_por_produto ON importacao_linhas (produto_id, desfeita);
+
+      -- Saídas por período, para a reposição, sem abrir a tabela de movimentos.
+      CREATE INDEX movimentos_por_data ON movimentos (tipo, criado_em, produto_id, quantidade, estorno_de);
+    `,
+  },
 ];

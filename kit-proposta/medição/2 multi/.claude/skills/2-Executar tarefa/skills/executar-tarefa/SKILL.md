@@ -34,9 +34,11 @@ Executa uma tarefa uma etapa por vez, com a menor mudança que cumpre o pedido. 
 - **Correção em estado dividido se testa com os dois lados.** Uma aba apagava a marca que a outra gravava, e cada evento chamava a conferência de novo: 638 pedidos em 3 segundos. O teste com uma aba só passava. Antes de corrigir um caso raro que ninguém reproduziu, reproduza-o.
 - **Refatore sem mudar, depois mude.** Para trocar um comportamento espalhado (tema, idioma, formato), primeiro centralize o que existe sem alterar o resultado e confirme com os testes; só então mude os valores no ponto central. Um teste que impede o valor solto de voltar mantém a centralização.
 - **Rascunho cedo.** Assim que algo já for útil, mostre, para o usuário redirecionar antes do fim.
+- **Protocolo antes do código.** Se o projeto tem `protocolos/`, leia o da área que vai tocar. Contrato que muda (rota, tabela, código de erro) muda no protocolo na mesma etapa; afrouxar uma regra é decisão do usuário.
+- **Teste junto, não depois.** Em código com regra, dado, API ou tela, siga os Passos 3 a 5 de `/testar-sistema` enquanto escreve.
 - **Segurança junto, não depois.** Se o código recebe dados de fora, mexe com login, permissões, dados pessoais ou segredos, ou apaga arquivos, siga o Passo 2 de `/proteger-sistema` enquanto escreve.
 
-- **Tela segue o padrão.** Ao criar ou mudar uma tela, use as classes e medidas de `padrao-design-sistemas` (e do `DESIGN.md`, se houver); componente que a skill não cobre vira regra nela na mesma etapa (§16), não estilo inventado.
+- **Tela segue o padrão.** Ao criar ou mudar uma tela, abra a seção dela em `references/` de `padrao-design-sistemas` e cumpra cada **peça**; o `DESIGN.md` é resumo e não substitui a leitura. Preencha a linha em "Padrão por tela". Peça que não cabe é divergência com decisão registrada, nunca corte em silêncio; componente que a skill não cobre vira regra nela na mesma etapa (§16), não estilo inventado.
 
 Se houver uma lista de tarefas, marque cada etapa ao concluí-la; é por ela que o usuário acompanha o progresso.
 

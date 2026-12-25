@@ -37,6 +37,17 @@ export const rotasDeAcesso: Rota[] = [
   },
   { metodo: "GET", caminho: "/api/eu", quem: "operador", atender: ({ usuario }) => ({ status: 200, corpo: { usuario } }) },
   {
+    metodo: "GET", caminho: "/api/saude", quem: "publica",
+    atender: ({ db }) => {
+      try {
+        db.prepare("SELECT * FROM usuarios LIMIT 1").get();
+        return { status: 200, corpo: { ok: true } };
+      } catch (causa) {
+        throw new ErroHttp(503, "indisponivel", "O sistema não está conseguindo ler os dados.", {}, causa);
+      }
+    },
+  },
+  {
     metodo: "POST", caminho: "/api/senha", quem: "operador",
     atender: async ({ db, usuario, corpo, token }) => {
       await trocarSenha(db, usuario.id, corpo, token);
@@ -112,7 +123,11 @@ export function criarServidor(db: DatabaseSync, { pastaWeb = join(import.meta.di
       else res.writeHead(200, { "Content-Type": arquivo.tipo, "Cache-Control": "no-cache" }).end(arquivo.bytes);
     } catch (erro) {
       const recusa = respostaDaRecusa(erro);
-      if (recusa === undefined) registrar(`${new Date().toISOString()} ${req.method} ${caminho} ${erro instanceof Error ? erro.stack : String(erro)}`);
+      const causa = erro instanceof Error ? erro.cause : undefined;
+      if (recusa === undefined || causa !== undefined) {
+        const detalhe = recusa === undefined ? erro : causa;
+        registrar(`${new Date().toISOString()} ${req.method} ${caminho} ${detalhe instanceof Error ? detalhe.stack : String(detalhe)}`);
+      }
       responder(res, recusa ?? { status: 500, corpo: { erro: { codigo: "interno", mensagem: "Algo deu errado aqui. Tente de novo em instantes." } } });
     }
   });

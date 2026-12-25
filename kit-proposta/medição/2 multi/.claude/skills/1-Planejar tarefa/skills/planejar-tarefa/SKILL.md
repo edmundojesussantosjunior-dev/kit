@@ -19,6 +19,7 @@ O peso de cada fase acompanha a tarefa. Uma pergunta rápida passa pelas quatro 
 - É uma pergunta rápida → responda direto
 - Existe uma skill específica para o tipo de tarefa (por exemplo, planejar a partir de um ticket) → ela prevalece; use esta para o que ela não cobre
 - O plano já existe → use `/executar-tarefa`
+- Sistema ou recurso novo e as regras de negócio ainda não estão claras → use `/levantar-requisitos` antes e volte
 
 ## Fase 1 — Entender o pedido
 
@@ -81,7 +82,7 @@ Abra instruções de formato (como as de montar uma planilha ou um PDF) só depo
 
 Transforme o pedido em um objetivo verificável e em etapas, cada uma com a sua checagem.
 
-1. **Defina os critérios de sucesso.** Pergunte: o que precisa ser verdade para dizer que terminou? Critério forte permite iterar sem depender do usuário; critério vago, como "fazer funcionar", obriga a voltar a ele a cada dúvida.
+1. **Defina os critérios de sucesso.** Pergunte: o que precisa ser verdade para dizer que terminou? Critério forte permite iterar sem depender do usuário; critério vago, como "fazer funcionar", obriga a voltar a ele a cada dúvida. Em sistema, liste os casos de cada critério pelos Passos 1 e 2 de `/testar-sistema`: limite, falha no meio, repetição e permissão aparecem antes do código.
 2. **Troque ordens por metas verificáveis.** "Corrigir o bug" vira "escrever um teste que reproduz o bug e fazê-lo passar". "Montar o relatório" vira "os totais batem com os da base de origem".
 3. **Quebre em etapas**, cada uma com a sua checagem, no formato `etapa → verificar: checagem`.
 4. **Ordene por dependência** e marque o que pode rodar em paralelo.
@@ -93,14 +94,15 @@ Transforme o pedido em um objetivo verificável e em etapas, cada uma com a sua 
 - **Trilha B — backend.** Dados, regras e contrato da API (rotas, formatos, erros), verificados por testes. Vem primeiro, porque a tela depende dele.
 - **Trilha F — front.** Só começa quando o contrato da B está estável. A primeira etapa é sempre a **direção de arte**, antes de qualquer tela:
   - `PRODUCT.md`: para quem é, quais tarefas a pessoa faz, o tom, o que não fazer;
-  - `DESIGN.md`: tokens (cores, tipografia, espaçamento, raios) e um **catálogo de componentes** com variantes, tamanhos mínimos (alvo de toque de 44 px) e estados (normal, foco, desabilitado, carregando, erro, vazio).
+  - `DESIGN.md`: tokens (cores, tipografia, espaçamento, raios) e um **catálogo de componentes** com variantes, tamanhos mínimos (alvo de toque de 44 px) e estados (normal, foco, desabilitado, carregando, erro, vazio), e a tabela "Onde a cor aparece", por tela.
   
-  **Padrão de design do kit.** Se o projeto tem `.claude/skills/6-Padrao de design/skills/padrao-design-sistemas/SKILL.md`, ele é a direção de arte de partida: o `DESIGN.md` copia dele os tokens e os componentes, e cada etapa de tela confere no catálogo (§15) se o tipo de tela está "coberta", "parcial" ou "a definir". Tela parcial ou a definir ganha, na mesma etapa, a tarefa de escrever a regra na skill (§16 dela) — liste `.claude/skills/6-Padrao de design/skills/padrao-design-sistemas/SKILL.md` e a tela de validação entre os arquivos permitidos.
+  **Padrão de design do kit.** Se o projeto tem `.claude/skills/6-Padrao de design/skills/padrao-design-sistemas/SKILL.md`, ele é a direção de arte de partida: o `DESIGN.md` copia dele os tokens e os componentes e ganha a tabela **"Padrão por tela"**, com uma linha por **peça** que cada seção de `references/` pede (inclusive páginas de erro) e onde ela está. Resumir sem essa tabela perde tela sem ninguém notar; `checar_mudancas.py` acusa a peça que falta. Tela "parcial" ou "a definir" no catálogo (§15) ganha, na mesma etapa, a tarefa de escrever a regra na skill (§16), que entra nos arquivos permitidos.
 
   **Sem direção do usuário, a etapa não some.** Pergunte uma vez se há um sistema ou biblioteca de componentes que ele quer seguir e registre a resposta em `PLAN.md` §3. Sem resposta, o `DESIGN.md` parte deste piso: largura de campo pelo conteúdo esperado (um e-mail não ocupa a tela; formulário com cerca de 40 caracteres de largura), botão do tamanho do rótulo, uma escala de espaçamento só, e botão ao lado de campo alinhado pela base da caixa do campo, não pelo bloco rótulo + campo. Tela feita sem essa etapa volta como pedido de ajuste do usuário, um de cada vez.
 
   Se esses arquivos já existem, a etapa é conferir se ainda valem. Cada etapa de tela seguinte cita os componentes do `DESIGN.md` que usa e não inventa cor nem tamanho fora dele.
 - **Skills de design, se o ambiente tiver.** Use uma skill de direção de arte e auditoria para gerar o `PRODUCT.md`, o `DESIGN.md` e auditar as telas; em sistemas, prefira o modo voltado a aplicações. Use uma skill de acabamento de interação só depois que a direção existe. Skills feitas para landing pages ou sites de marketing servem para essas páginas, não para as telas do sistema. Sem skills de design, siga o checklist acima à mão.
+- **Protocolos por área.** Sistema com banco, API, login ou mais de uma parte: copie de `templates/protocolos/` para `protocolos/` só os que se aplicam (`backend`, `banco`, `api`, `front`, `seguranca`) e ajuste-os antes da primeira etapa da área; adaptar é uma etapa do plano. Protocolo que já existe se edita, não se recopia. Programa pequeno de um arquivo não precisa deles.
 - Tela que surgir durante a trilha B (por exemplo, para testar um fluxo) é provisória: registre-a como etapa da trilha F para alinhar ao `DESIGN.md` depois.
 
 Para trabalho com mais de dois passos ou com arquivo no final, registre o plano em uma lista de tarefas visível ao usuário, se o ambiente tiver uma. A última tarefa da lista é sempre a verificação.
@@ -127,6 +129,8 @@ As fases são as mesmas; o peso de cada uma muda.
 | Código | Suposições explícitas, o mínimo que resolve, mudanças cirúrgicas e testes como critério de sucesso |
 | Correção de defeito | A causa vem antes do plano da correção: siga `/depurar-falha` |
 | Sistema com interface | Trilha B (backend com testes) antes da trilha F (direção de arte, depois telas que seguem o `DESIGN.md`) |
+| Importação, migração, indicador | O mapa de campos e a prova dos totais vêm no plano: siga `/tratar-dados` |
+| Pôr no ar ou atualizar | A volta vem no plano: siga `/publicar-e-operar` |
 | Tarefa agendada | Não pare para perguntar: registre a leitura adotada e só pare em decisão irreversível |
 
 ## Exemplo

@@ -60,27 +60,30 @@ Objetivo do projeto: <1–2 linhas de PLAN.md §1>
 Critérios gerais de aceitação: <lista C1…Cn de PLAN.md §2, com "como verificar">
 ```
 
-> Para a coordenadora: o prompt inteiro deve ser curto. Um pedido de um parágrafo com o local exato (arquivo, linha, trecho) acerta mais que uma especificação longa; acima de uns cinco requisitos, divida a tarefa. Diga de qual arquivo do projeto copiar o estilo ("no estilo de `x.ts`") e quais funções e tipos já existem para usar; o subagente não deve adivinhar o padrão da casa.
+> Para a coordenadora: o prompt inteiro deve ser curto. Um pedido de um parágrafo com o local exato (arquivo, linha, trecho) acerta mais que uma especificação longa; acima de uns cinco requisitos, divida a tarefa. Diga de qual arquivo do projeto copiar o estilo ("no estilo de `x.ts`") e quais funções e tipos já existem para usar; o subagente não deve adivinhar o padrão da casa. **Liste também os casos de falha** que a mudança toca: o executor cumpre o que está escrito, e a suíte passa sem o caso esquecido.
 
 ---
 
 ## Pedido curto (micro-tarefa de um arquivo, qualquer modelo)
 
-Para micro-tarefas de até 15 minutos, este formato acertou mais que o Prompt de Execução completo: as delegações com pedido curto e arquivo-modelo falharam bem menos que as de especificação longa (no projeto de origem, 1 em 12 contra 7 em 22). Use o Prompt de Execução completo para findings com revisão em duas etapas.
+Para micro-tarefas de até 15 minutos, este formato falhou bem menos que a especificação longa (no projeto de origem, 1 em 12 contra 7 em 22). Use o Prompt de Execução completo para findings com revisão em duas etapas.
 
 ```text
 Você é um subagente. Ignore AGENTS.md, CLAUDE.md e arquivos de estado. Português com acentos. TIMEBOX: <10> minutos.
-Projeto: <stack em uma linha>. Você está na raiz. Edite SÓ: `<arquivo>`. Comandos permitidos, sozinhos e exatos: `<checagem>`, `git diff`. Comando barrado ou vazio = NÃO VERIFICADO.
+Projeto: <stack em uma linha>. Você está na raiz. Edite SÓ: `<arquivo>`. Comandos permitidos, sozinhos e exatos (sem `; echo` nem `&&`): `<checagem>`, `git diff`. Comando barrado ou vazio = NÃO VERIFICADO.
 Menor mudança que cumpre o pedido. Mantenha as assinaturas, os tipos e os nomes já escritos no arquivo e no contrato; não troque um tipo por outro "mais completo".
 Não pule teste, não silencie verificador e não deixe TODO.
 PEDIDO:
 Em `<arquivo>`, <o que fazer>, no estilo de `<arquivo do projeto que já faz algo parecido>` (use <funções e componentes existentes>).
 - <requisito verificável 1> … (até uns cinco, com textos e mensagens exatos)
+- SE FALHAR: <o que deve acontecer em cada caso: resposta perdida, janela já fechada, ação sobre o próprio usuário>
 PRONTO QUANDO: o pedido está feito, cada arquivo listado foi alterado (se o pedido cita dois, os dois mudam) e `<checagem>` não dá erro.
 RELATÓRIO (até 8 linhas): FEITO ou PARCIAL; o que fez; saída real da checagem; o que não verificou.
 ```
 
-Para telas, cole no pedido as regras da skill `padrao-design-sistemas` que a tarefa toca (classes e medidas da seção do componente, no `SKILL.md` ou em `references/`, não a skill inteira) e o item do `DESIGN.md`; o subagente não lê a skill sozinho. Acrescente aos requisitos os defeitos que mais voltaram nas revisões, só os que a tarefa toca: **foco** depois de salvar, cancelar, excluir, desfazer e fechar menu; **erro** junto do campo e anunciado; **largura de 375 px** sem rolagem lateral nem aviso cobrindo botão; **resposta antiga** de busca descartada; **classe CSS** reaproveitada só se o papel for o mesmo.
+Para telas, cole no pedido a **seção da skill `padrao-design-sistemas`** daquela tela, com todas as peças, e a cor pelo nome da classe; citar só o `DESIGN.md` devolve tela improvisada e cinza. O subagente não lê a skill sozinho, e a cópia dele precisa ter todo arquivo que o pedido cita. Acrescente aos requisitos os defeitos que mais voltaram nas revisões, só os que a tarefa toca: **foco** depois de salvar, cancelar, excluir, desfazer e fechar menu; **erro** junto do campo e anunciado; **largura de 375 px** sem rolagem lateral nem aviso cobrindo botão; **resposta antiga** de busca descartada; **classe CSS** reaproveitada só se o papel for o mesmo.
+
+Ao montar o pedido, confira o que o contrato já trava: teste que lista tudo **por extenso** (rotas, telas, tabelas) cai com o item novo, então inclua esse arquivo entre os permitidos; e, se o teste importa o código-fonte direto, diga a extensão da importação que serve ao programa **e** ao teste.
 
 ## 1. Prompt de Execução
 
@@ -104,6 +107,7 @@ O QUE FAZER:
 
 ARQUIVOS PERMITIDOS: <lista; cobre todos os itens do contrato>. Qualquer outro arquivo é proibido; se precisar dele, pare e relate.
 ISOLAMENTO: <worktree/branch, ou "você é o único executor nestes arquivos agora">
+PROTOCOLOS: <se houver: leia `protocolos/<área>.md` e cumpra as regras <IDs>; ou "n/a">
 LIMITES: <sem dependências novas / sem mudar interfaces públicas / prazo de tentativas etc.>
 
 <Se for retomada de um item órfão, inclua:>
@@ -245,7 +249,7 @@ Verifique cada critério geral (C1…Cn) contra a entrega como um todo e procure
 
 ## Prompt de Testador exploratório ("usuário curioso")
 
-Use quando o usuário pedir para "tentar quebrar" o sistema, depois de uma entrega grande. Rode contra uma **cópia de teste** (servidor numa porta própria, base descartável), nunca contra a base real. Os achados voltam como hipóteses: a coordenadora reproduz cada um antes de corrigir (skill de verificação). O testador descreve o sintoma; a causa pode ser outra e mais grave.
+Use quando o usuário pedir para "tentar quebrar" o sistema, depois de uma entrega grande. Rode contra uma **cópia de teste** (servidor numa porta própria, base descartável), nunca contra a base real. Os achados voltam como hipóteses: a coordenadora reproduz cada um antes de corrigir (skill `testar-sistema`). O testador descreve o sintoma; a causa pode ser outra e mais grave.
 
 Uma rodada só fica na superfície. Faça **três**, na mesma instância, corrigindo entre elas: (1) uso curioso; (2) duas contas, com endereços e IDs trocados e chamadas diretas à API; (3) o que ficou sem teste e respostas atrasadas. Cada rodada começa pelo que a anterior não testou. Depois de corrigir ou reiniciar o servidor, mande **recarregar as abas**: aba antiga guarda a tela velha e reprova a correção certa. O que depende de aprovação do usuário (enviar arquivo, por exemplo) a coordenadora testa por script.
 

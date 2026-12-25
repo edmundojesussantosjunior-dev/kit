@@ -81,7 +81,9 @@ Teste vermelho se resolve na causa. Pular, apagar ou enfraquecer um teste fere o
 - **Versão certa no ar.** Antes de olhar a tela, confirme que o servidor de teste usa o build atual. Não recompile nem edite testes enquanto a suíte roda.
 - **Suíte completa no fim da onda.** Em cada item, rode os testes dele e os vizinhos; a suíte completa roda uma vez, com tudo integrado.
 - **Suíte longa em partes paralelas.** Se a suíte inteira passa de alguns minutos, divida-a em partes independentes, cada uma com sua cópia de teste, porta e pasta temporária, rode-as juntas e some os resultados. Rode **todas** as partes sempre: paralelizar é para ir mais rápido, não para pular teste.
-- **Teste que oscila.** Repita o teste isolado algumas vezes antes de concluir que algo regrediu. Se passar nas repetições, registre a oscilação em vez de esconder.
+- **Teste que oscila.** Repita o teste isolado algumas vezes antes de concluir que algo regrediu. Se passar nas repetições, registre a oscilação em vez de esconder. Tempo medido no meio da suíte paralela oscila sempre: lá, use um teto folgado que só pegue o desastre, e meça a meta do critério com a máquina livre.
+- **Regra repetida em dois lugares** (tela e servidor): o esperado do teste sai da função do servidor inteira, não de um pedaço remontado no teste. Remontado, ele repete o engano e passa.
+- **Falhas em série podem ser memória.** Um teste comparou dois arquivos binários com `deepEqual`: ao achar a diferença, montar a mensagem gastou gigabytes e derrubou outros 11 testes. Compare binário por igualdade direta (`a.equals(b)`) ou por resumo. Vários executores e a suíte juntos numa máquina pequena dão o mesmo sintoma; rode a suíte sozinha antes de culpar o código.
 - **Antes de culpar, olhe a evidência.** Quando um teste falha, abra o print, o log ou o diff e decida se o erro é da entrega, do teste ou da integração. Teste que conta elementos escondidos, procura texto parecido em outro lugar ou depende de dados de outros testes acusa a entrega errada.
 
 ## Passo 6 — Tela e uso real

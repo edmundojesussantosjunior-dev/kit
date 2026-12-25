@@ -26,12 +26,14 @@ copiar(db: DatabaseSync, destino: string): Promise<void>            // recusa de
 interface Migracao { versao: number; sql: string }                  // versões 1, 2, 3… sem buraco
 ```
 
-## Tabelas (versão 2)
+## Tabelas (versão 3)
 
 - **usuarios:** id, usuario (único, `NOCASE`), nome, papel (`admin`/`operador`), senha_hash, ativo (0/1), criado_em, versao (≥ 1; entrou na migração 2, com 1 para quem já existia)
 - **sessoes:** token_hash (chave), usuario_id, criada_em, expira_em; some com o usuário
 - **tentativas:** id, chave, em (milissegundos); índice por (chave, em)
 - **produtos:** id, sku (único, `NOCASE`), nome, busca (nome e SKU normalizados, nesta ordem, separados por quebra de linha; serve para procurar e para ordenar a lista), unidade, minimo (≥ 0), saldo (≥ 0), versao (≥ 1), ativo (0/1), criado_em; índice por (ativo, busca, id, minimo, saldo)
-- **movimentos:** id, produto_id, usuario_id, tipo (`entrada`/`saida`), quantidade (> 0), motivo, chave (única), estorno_de (único, pode ser nulo), criado_em; índice por (produto_id, id)
+- **movimentos:** id, produto_id, usuario_id, tipo (`entrada`/`saida`), quantidade (> 0), motivo, chave (única), estorno_de (único, pode ser nulo), criado_em; índices por (produto_id, id) e por (tipo, criado_em, produto_id, quantidade, estorno_de)
+- **importacoes** (versão 3): id, usuario_id, arquivo (só o nome), chave (única), criada_em, desfeita_em (nulo até desfazer)
+- **importacao_linhas** (versão 3): (importacao_id, linha) é a chave; resultado (`gravada`/`pulada`/`recusada`), motivo (nulo só em gravada), produto_id, versao e movimento_id (só em gravada; o movimento é nulo quando o saldo era 0), desfeita (0/1). O conteúdo da linha recusada não é guardado
 
 Datas em texto ISO 8601 UTC, menos `tentativas.em` e `sessoes.expira_em` (inteiro, milissegundos).

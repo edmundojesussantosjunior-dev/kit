@@ -7,6 +7,35 @@ export interface Movimento {
   id: number; produtoId: number; tipo: TipoDeMovimento; quantidade: number; motivo: string; autor: string; autorId: number;
   criadoEm: string; estornoDe: number | null; estornado: boolean;
 }
+export interface LinhaDeImportacao { linha: number; sku: string; nome: string; unidade: string; minimo: number; saldo: number }
+export interface ResultadoDaLinha { linha: number; resultado: "gravada" | "pulada" | "recusada"; motivo: string | null }
+export interface Importacao {
+  id: number; arquivo: string; autor: string; criadaEm: string; desfeitaEm: string | null;
+  gravadas: number; puladas: number; recusadas: number; unidades: number;
+}
+/** Contagem de movimentos, não de quantidades: "3 kg + 2 un" não é número de nada. Estorno e estornado não contam. */
+export interface Painel {
+  /** Sempre 30 dias locais completos, até ontem. */
+  dias: 30;
+  de: string;
+  ate: string;
+  produtos: number;
+  /** Produtos ativos no estoque mínimo ou abaixo dele. */
+  baixos: number;
+  entradas: number;
+  saidas: number;
+  /** Os 30 dias anteriores a `de`. */
+  entradasAntes: number;
+  saidasAntes: number;
+  /** Um item por dia, do mais antigo ao mais novo, inclusive os dias sem saída. */
+  porDia: { dia: string; saidas: number }[];
+}
+
+export interface ItemDeReposicao {
+  id: number; sku: string; nome: string; unidade: string; saldo: number; minimo: number;
+  saidas: number; diasContados: number; cobertura: number | null;
+}
+export interface PeriodoDeReposicao { dias: 30 | 90; de: string; ate: string }
 export interface Pagina<T> { itens: T[]; total: number; pagina: number; porPagina: number }
 
 /** A mensagem do servidor vai para a tela como veio. Sem resposta dele, o código é `sem-conexao`. */
@@ -120,6 +149,14 @@ export const api = {
   movimentos: (produtoId: number, pagina: number, sinal?: Sinal) => pedir<Pagina<Movimento>>("GET", `/produtos/${produtoId}/movimentos${consulta({ pagina })}`, { sinal }),
   movimentar: (corpo: { produtoId: number; tipo: TipoDeMovimento; quantidade: number; motivo: string; chave: string }) => pedir<Resultado>("POST", "/movimentos", { corpo }),
   estornar: (id: number) => pedir<Resultado>("POST", `/movimentos/${id}/estorno`),
+  ensaiarImportacao: (linhas: LinhaDeImportacao[]) => pedir<{ resultados: ResultadoDaLinha[] }>("POST", "/importacoes/ensaio", { corpo: { linhas } }),
+  criarImportacao: (corpo: { arquivo: string; chave: string }) => pedir<{ importacao: Importacao }>("POST", "/importacoes", { corpo }),
+  importarLinhas: (id: number, linhas: LinhaDeImportacao[]) => pedir<{ resultados: ResultadoDaLinha[]; importacao: Importacao }>("POST", `/importacoes/${id}/linhas`, { corpo: { linhas } }),
+  desfazerImportacao: (id: number) => pedir<{ importacao: Importacao; desfeitos: number; mantidos: string[] }>("POST", `/importacoes/${id}/desfazer`),
+  importacoes: (pagina: number, sinal?: Sinal) => pedir<Pagina<Importacao>>("GET", `/importacoes${consulta({ pagina })}`, { sinal }),
+  painel: (sinal?: Sinal) => pedir<Painel>("GET", "/painel", { sinal }),
+  reposicao: (filtro: { dias: 30 | 90; pagina: number }, sinal?: Sinal) => pedir<Pagina<ItemDeReposicao> & PeriodoDeReposicao>("GET", `/reposicao${consulta(filtro)}`, { sinal }),
+  reposicaoInteira: (dias: 30 | 90) => pedir<{ itens: ItemDeReposicao[] } & PeriodoDeReposicao>("GET", `/reposicao/inteira${consulta({ dias })}`),
   usuarios: (sinal?: Sinal) => pedir<{ usuarios: Usuario[] }>("GET", "/usuarios", { sinal }),
   criarUsuario: (corpo: { usuario: string; nome: string; papel: Papel; senha: string }) => pedir<{ usuario: Usuario }>("POST", "/usuarios", { corpo }),
   editarUsuario: (id: number, corpo: { nome: string; papel: Papel; ativo: boolean; versao: number }) => pedir<{ usuario: Usuario }>("PUT", `/usuarios/${id}`, { corpo }),

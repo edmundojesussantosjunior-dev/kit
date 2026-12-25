@@ -70,7 +70,7 @@ Para micro-tarefas de até 15 minutos, este formato falhou bem menos que a espec
 
 ```text
 Você é um subagente. Ignore AGENTS.md, CLAUDE.md e arquivos de estado. Português com acentos. TIMEBOX: <10> minutos.
-Projeto: <stack em uma linha>. Você está na raiz. Edite SÓ: `<arquivo>`. Comandos permitidos, sozinhos e exatos: `<checagem>`, `git diff`. Comando barrado ou vazio = NÃO VERIFICADO.
+Projeto: <stack em uma linha>. Você está na raiz. Edite SÓ: `<arquivo>`. Comandos permitidos, sozinhos e exatos (sem `; echo` nem `&&`): `<checagem>`, `git diff`. Comando barrado ou vazio = NÃO VERIFICADO.
 Menor mudança que cumpre o pedido. Mantenha as assinaturas, os tipos e os nomes já escritos no arquivo e no contrato; não troque um tipo por outro "mais completo".
 Não pule teste, não silencie verificador e não deixe TODO.
 PEDIDO:
@@ -81,7 +81,9 @@ PRONTO QUANDO: o pedido está feito, cada arquivo listado foi alterado (se o ped
 RELATÓRIO (até 8 linhas): FEITO ou PARCIAL; o que fez; saída real da checagem; o que não verificou.
 ```
 
-Para telas, cole no pedido as regras da skill `padrao-design-sistemas` que a tarefa toca (classes e medidas da seção do componente, no `SKILL.md` ou em `references/`, não a skill inteira) e o item do `DESIGN.md`; o subagente não lê a skill sozinho. Acrescente aos requisitos os defeitos que mais voltaram nas revisões, só os que a tarefa toca: **foco** depois de salvar, cancelar, excluir, desfazer e fechar menu; **erro** junto do campo e anunciado; **largura de 375 px** sem rolagem lateral nem aviso cobrindo botão; **resposta antiga** de busca descartada; **classe CSS** reaproveitada só se o papel for o mesmo.
+Para telas, cole no pedido a **seção da skill `padrao-design-sistemas`** daquela tela, com todas as peças, e a cor pelo nome da classe; citar só o `DESIGN.md` devolve tela improvisada e cinza. O subagente não lê a skill sozinho, e a cópia dele precisa ter todo arquivo que o pedido cita. Acrescente aos requisitos os defeitos que mais voltaram nas revisões, só os que a tarefa toca: **foco** depois de salvar, cancelar, excluir, desfazer e fechar menu; **erro** junto do campo e anunciado; **largura de 375 px** sem rolagem lateral nem aviso cobrindo botão; **resposta antiga** de busca descartada; **classe CSS** reaproveitada só se o papel for o mesmo.
+
+Ao montar o pedido, confira o que o contrato já trava: teste que lista tudo **por extenso** (rotas, telas, tabelas) cai com o item novo, então inclua esse arquivo entre os permitidos; e, se o teste importa o código-fonte direto, diga a extensão da importação que serve ao programa **e** ao teste.
 
 ## 1. Prompt de Execução
 

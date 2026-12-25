@@ -65,6 +65,7 @@
 | C45 | Skill `testar-sistema` criada sem perder regra da `verificar-e-entregar` | comparação frase a frase com a versão do git; suítes; instalação numa cópia | ATENDIDO | 163 trechos conferidos: nenhuma regra perdida, 2 redações mudadas de propósito; suítes e checadores OK; 7 skills instaladas na cópia |
 | C46 | Cinco modelos de protocolo no kit, sem perder regra dos originais nem levar regra do Estoque | comparação por ID e leitura; suítes; projeto novo numa cópia | ATENDIDO | 47 regras, nenhuma faltando e todas com "Como verificar"; só BE5 perdeu a parte própria daquele projeto; suítes e checadores OK |
 | C47 | Três skills novas no kit, ligadas ao fluxo, com toda referência a skill e passo existente | script de referências; suítes; instalação numa cópia | ATENDIDO | 10 skills instaladas; 17 citações de passo conferidas, nenhuma quebrada; suítes e checadores OK. Eficácia não medida |
+| C48 | As 10 skills usadas num sistema só, com a concordância levantada e cada choque resolvido no texto | `medição/CONCORDANCIA.md` + suítes + ensaio de publicação | ATENDIDO | 5 skills ajustadas, 1 (design) refeita na forma de cobrar; suítes 46 e 47 OK |
 
 ## 3. Decisões e premissas
 
@@ -89,6 +90,7 @@
 | D17 | QA vira skill própria, `testar-sistema`: decide o que testar no plano e prova o teste na execução; `verificar-e-entregar` fica com a conferência final, inclusive do que não é sistema | as regras de teste estavam espalhadas e só eram lidas no fim | usuário | 2026-12-25 | sim |
 | D18 | Protocolos por área entram como modelos em `templates/protocolos/`, copiados só quando o projeto tem a área; não são skill nem vêm prontos no início | projeto pequeno não paga por eles, e os valores são de cada sistema | usuário (pedido) / sessão (forma) | 2026-12-25 | sim |
 | D19 | Três skills novas: `levantar-requisitos`, `tratar-dados` e `publicar-e-operar`. Arquitetura, desempenho, acessibilidade e documentação não viram skill | critério: momento próprio e ações novas; as demais só repetiriam o que já existe. Substitui o plano de adiar a de publicar | usuário (pediu a primeira e as que tivessem relevância) / sessão (quais) | 2026-12-25 | sim |
+| D20 | O padrão de design passa a ser cobrado por máquina: cada seção de `references/` lista suas **peças**, o `DESIGN.md` diz onde está cada uma e `checar_mudancas.py` acusa a que falta | a regra "siga a skill" já existia em três lugares e não foi cumprida duas vezes; reforçar o texto não resolve | usuário | 2026-12-25 | sim |
 
 ## 4. Etapas (micro-tarefas)
 
@@ -312,3 +314,14 @@
 - **Ficou para a próxima:** usar as três num projeto. O usuário pediu commit e push, sem tag.
 - **Métrica:** 79 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
 - **Versão:** o usuário pediu a `v2.9`, com as três skills novas; o README passou a apontar para ela. CI verde no `4edc51f` (execução 51849218381).
+### 2026-12-25 — S03
+- **Pedido:** evoluir o sistema do modo multiagente o bastante para usar as 10 skills e levantar a concordância; no caminho, o usuário apontou falta de cor e páginas de erro fora do padrão, e pediu análise mais assertiva do não uso.
+- **Feito:** S06 do Estoque; `medição/CONCORDANCIA.md`; regra `padrao-de-tela` no checador; peças em `telas.md` e `componentes.md`; ajustes em planejar, executar, verificar, testar, dados, requisitos, publicar, protocolo, prompts de delegação, modelo de front e EVOLUIR_KIT.
+- **Decidido:** D20.
+- **Verificado:** C48.
+- **Skills no fechamento:** depurar-falha e proteger-sistema, nada novo (nenhuma brecha; a causa provada desta sessão virou checador). Design, testar, dados, requisitos e publicar: ver CONCORDANCIA.
+- **Ficou para a próxima:** homologação do Estoque pelo usuário; usar a trava num projeto novo. Sem commit: não foi pedido.
+- **Métrica:** 83 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
+- **Correção da métrica:** a linha acima foi tirada antes de abrir a S03 e soma a S02. A da S03, até aqui: 1 checagens nesta sessão, 0 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: nenhum.
+- **Depois:** a trava deixava passar `DESIGN.md` que não cita a skill (corrigido, com teste) e as listas de peças tinham sete esquecidas, achadas pelo Qoder (corrigido).
+- **Ajuste pedido pelo usuário (20:34):** `telas.md` e o exemplo da skill de design com o número das páginas de erro três vezes maior.

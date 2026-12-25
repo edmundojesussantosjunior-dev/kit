@@ -75,7 +75,7 @@ Pedido claro não espera aprovação: mostre e siga. Espere só quando o engano 
 
 ## Passo 6 — Homologação
 
-Na entrega, monte um roteiro para **a pessoa** usar o sistema, de 5 a 10 minutos:
+Na entrega, monte um roteiro para **a pessoa** usar o sistema, de 5 a 10 minutos. Ele fica em `HOMOLOGACAO.md`, na raiz do projeto, com a situação do aceite no fim:
 
 | # | Situação | Faça | Deve acontecer | Deu certo? |
 | --- | --- | --- | --- | --- |

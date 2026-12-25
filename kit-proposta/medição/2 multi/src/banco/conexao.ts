@@ -1,4 +1,4 @@
-import { closeSync, openSync, rmSync } from "node:fs";
+import { closeSync, existsSync, openSync, rmSync } from "node:fs";
 import { backup, DatabaseSync } from "node:sqlite";
 import { migracoes as publicadas, type Migracao } from "./migracoes.ts";
 
@@ -106,3 +106,64 @@ export async function copiar(db: DatabaseSync, destino: string): Promise<void> {
     throw erro;
   }
 }
+
+/** O resultado de conferirBanco: só leitura, nada muda no arquivo. */
+export interface BancoConferido {
+  versao: number;
+  pessoas: number;
+  produtos: number;
+  movimentos: number;
+  ultimo: string | null;
+}
+
+/**
+ * Lê sem alterar o banco. Com -wal ou -shm ao lado, abre só para leitura: abrir para escrita passaria um -wal órfão para dentro do arquivo.
+ * Sem eles, abre para escrita e liga query_only; o próprio SQLite apaga os sidecars que criou ao fechar, e os de outro processo ficam.
+ */
+export function conferirBanco(arquivo: string): BancoConferido {
+  if (!existsSync(arquivo)) throw new Error(`O arquivo ${arquivo} não existe.`);
+  const somenteLeitura = [`${arquivo}-wal`, `${arquivo}-shm`].some((caminho) => existsSync(caminho));
+  let db: DatabaseSync;
+  try {
+    db = new DatabaseSync(arquivo, somenteLeitura ? { readOnly: true } : {});
+  } catch (erro) {
+    throw traduzir(arquivo, erro);
+  }
+  try {
+    try {
+      db.exec("PRAGMA busy_timeout = " + ESPERA_MS);
+      if (!somenteLeitura) db.exec("PRAGMA query_only = ON");
+      db.exec("BEGIN");
+      const defeito = db.prepare("PRAGMA integrity_check(1)").get()?.integrity_check as string | undefined;
+      // 11 é SQLITE_CORRUPT, o mesmo código de quando o dano impede até a conferência.
+      if (defeito !== "ok") throw Object.assign(new Error(`O arquivo ${arquivo} está danificado.`), { errcode: 11 });
+      const versao = Number(db.prepare("PRAGMA user_version").get()?.user_version);
+      if (versao > publicadas.length) throw new Error(`O banco ${arquivo} está na versão ${versao}, mais nova que a deste programa (${publicadas.length}). Atualize o programa.`);
+      if (versao < 1) throw new Error(`O arquivo ${arquivo} não é um banco do Estoque. Confira o caminho.`);
+      const tabela = db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'movimentos'").get();
+      if (tabela === undefined) throw new Error(`O arquivo ${arquivo} não é um banco do Estoque. Confira o caminho.`);
+      const pessoas = Number(db.prepare("SELECT count(*) AS n FROM usuarios").get()?.n);
+      const produtos = Number(db.prepare("SELECT count(*) AS n FROM produtos").get()?.n);
+      const movimentos = Number(db.prepare("SELECT count(*) AS n FROM movimentos").get()?.n);
+      const linha = db.prepare("SELECT criado_em FROM movimentos ORDER BY id DESC LIMIT 1").get() as { criado_em: string } | undefined;
+      db.exec("ROLLBACK");
+      return { versao, pessoas, produtos, movimentos, ultimo: linha?.criado_em ?? null };
+    } catch (erro) {
+      throw traduzir(arquivo, erro);
+    }
+  } finally {
+    db.close();
+  }
+}
+
+function traduzir(arquivo: string, erro: unknown): unknown {
+  // O byte baixo é o código principal do SQLite.
+  const frase = frases(arquivo)[Number((erro as { errcode?: number }).errcode) & 0xff];
+  return frase === undefined ? erro : new Error(frase, { cause: erro });
+}
+
+// 26 é SQLITE_NOTADB: o arquivo nem é um banco de todo.
+const frases = (arquivo: string): Record<number, string> => ({
+  14: `Não deu para abrir o arquivo ${arquivo}. Confira se ele é um arquivo, e não uma pasta, e se você tem permissão de lê-lo.`,
+  26: `O arquivo ${arquivo} não é um banco. Confira o caminho.`,
+});

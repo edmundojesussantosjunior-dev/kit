@@ -213,7 +213,7 @@ cp -r node_modules "$D"/ 2>/dev/null    # ou o equivalente da stack, para a chec
 # 2. Chamada: em segundo plano, com tempo-limite, stdin fechado e só o arquivo permitido liberado.
 (cd "$D" && timeout 600 <cli> <libera só arquivo e checagem> -p "$(cat prompt.txt)" < /dev/null > ../saida.txt 2>&1; echo "exit=$?")
 # 3. Conferência: o que mudou e se é só o permitido.
-(cd "$D" && git status --short && git diff HEAD --stat)
+(cd "$D" && git add -N . && git diff HEAD --stat)
 (cd "$D" && python tools/checar_mudancas.py)   # régua de qualidade: precisa sair OK
 # 4. Integração: patch contra a base da cópia, aplicado no projeto; depois checagem, teste oculto e suíte.
 (cd "$D" && git diff HEAD -- <pastas do código>) > frente.patch
@@ -264,7 +264,7 @@ Para cada finding:
 
 ### Fase E — Revisão independente
 
-Em etapa de front (trilha F), o revisor confere a tela renderizada contra o `DESIGN.md` (tokens, catálogo de componentes, tamanhos e estados) e contra a skill `padrao-design-sistemas` (checklist §14, nos dois temas e em 375 px), e não só o código. Sem navegador ou screenshot disponível, registre essa limitação como "não verificado".
+Em etapa de front (trilha F), o revisor confere a tela renderizada **contra a seção da skill `padrao-design-sistemas`, peça por peça** (e o checklist §14, nos dois temas e em 375 px), porque o `DESIGN.md` é o resumo de quem fez, e não só o código. Sem navegador ou screenshot disponível, registre essa limitação como "não verificado".
 
 1. Acione um revisor (instância nova, diferente do executor e, se possível, do autor) com o **prompt de Revisão**. O revisor verifica conforme o tipo de resultado, como no Passo 1 da skill `verificar-e-entregar`. Ele também confere a régua de `CONSTRAINTS.md`, inclusive o que o checador não vê (segredos no código e exceções sem autorização). Preencha o campo MEIOS do prompt com o que cada critério exige: comando, script de medida, navegador. Critério sem meio volta `INCONCLUSIVE`.
 2. **Ordem anti-viés:** o revisor recebe primeiro o finding, os critérios e o diff ou os arquivos (etapa 1, cega). Ele forma a sua conclusão inspecionando e testando por conta própria. Só depois recebe a evidência declarada pelo executor e compara (etapa 2, enviada à mesma instância revisora). Se a ferramenta não permitir continuar a instância, registre no Ledger que a ordem foi parcial.

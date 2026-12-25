@@ -1,7 +1,7 @@
 export type CodigoDeErro =
   | "invalido" | "credenciais" | "sem-sessao" | "proibido" | "nao-encontrado"
   | "sku-repetido" | "usuario-repetido" | "saldo-insuficiente" | "tem-saldo"
-  | "ja-estornado" | "estorno-de-estorno" | "versao-antiga" | "chave-repetida" | "ultimo-admin"
+  | "ja-estornado" | "estorno-de-estorno" | "versao-antiga" | "chave-repetida" | "ultimo-admin" | "ja-desfeita"
   | "muitas-tentativas";
 
 /** Recusa esperada de uma regra: a mensagem vai para a tela como está. Qualquer outro erro é defeito e vira 500. */

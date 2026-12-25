@@ -44,19 +44,37 @@ export function acharProduto(db: DatabaseSync, id: number): Produto {
   return { ...linha } as unknown as Produto;
 }
 
-export function criarProduto(db: DatabaseSync, dados: unknown): Produto {
+export type Cadastro = { sku: string; nome: string; unidade: string; minimo: number };
+
+export function lerCadastro(dados: unknown): Cadastro {
   const campos = objeto(dados, ["sku", "nome", "unidade", "minimo"]);
   // Duas vezes porque a maiúscula pode ser mais longa que a minúscula ("ß" vira "SS").
   const sku = texto({ sku: codigo(campos, "sku", "SKU", 1, 30).toUpperCase() }, "sku", "SKU", 1, 30);
-  const { nome, unidade, minimo } = cadastro(campos);
+  return { sku, ...cadastro(campos) };
+}
+
+export function criarProduto(db: DatabaseSync, dados: unknown): Produto {
+  const novo = lerCadastro(dados);
   return emTransacao(db, () => {
-    if (db.prepare("SELECT 1 FROM produtos WHERE sku = ?").get(sku) !== undefined) {
-      throw new ErroDeRegra("sku-repetido", `O SKU ${sku} já está em uso, talvez por um produto arquivado.`, "sku");
+    if (db.prepare("SELECT 1 FROM produtos WHERE sku = ?").get(novo.sku) !== undefined) {
+      throw new ErroDeRegra("sku-repetido", `O SKU ${novo.sku} já está em uso, talvez por um produto arquivado.`, "sku");
     }
-    const { lastInsertRowid } = db.prepare("INSERT INTO produtos (sku, nome, busca, unidade, minimo, saldo, versao, ativo, criado_em) VALUES (?, ?, ?, ?, ?, 0, 1, 1, ?)")
-      .run(sku, nome, textoDeBusca(sku, nome), unidade, minimo, new Date().toISOString());
-    return acharProduto(db, Number(lastInsertRowid));
+    return inserirProduto(db, novo);
   });
+}
+
+/** Quem chama já abriu a transação e já viu que o SKU está livre. */
+export function inserirProduto(db: DatabaseSync, { sku, nome, unidade, minimo }: Cadastro): Produto {
+  const { lastInsertRowid } = db.prepare("INSERT INTO produtos (sku, nome, busca, unidade, minimo, saldo, versao, ativo, criado_em) VALUES (?, ?, ?, ?, ?, 0, 1, 1, ?)")
+    .run(sku, nome, textoDeBusca(sku, nome), unidade, minimo, new Date().toISOString());
+  return acharProduto(db, Number(lastInsertRowid));
+}
+
+/** Volta um produto arquivado, com o cadastro novo. Só a importação usa; quem chama já abriu a transação e já viu que pode. */
+export function reativarProduto(db: DatabaseSync, id: number, { sku, nome, unidade, minimo }: Cadastro): Produto {
+  db.prepare("UPDATE produtos SET nome = ?, busca = ?, unidade = ?, minimo = ?, ativo = 1, versao = versao + 1 WHERE id = ?")
+    .run(nome, textoDeBusca(sku, nome), unidade, minimo, id);
+  return acharProduto(db, id);
 }
 
 export function mudarProduto(db: DatabaseSync, id: number, dados: unknown): Produto {
@@ -73,11 +91,14 @@ export function mudarProduto(db: DatabaseSync, id: number, dados: unknown): Prod
 }
 
 export function arquivarProduto(db: DatabaseSync, id: number): void {
-  emTransacao(db, () => {
-    const { saldo } = acharProduto(db, id);
-    if (saldo !== 0) throw new ErroDeRegra("tem-saldo", `Só dá para arquivar produto com saldo 0; este tem ${comMilhar(saldo)}.`);
-    db.prepare("UPDATE produtos SET ativo = 0 WHERE id = ?").run(id);
-  });
+  emTransacao(db, () => arquivarNaTransacao(db, id));
+}
+
+/** Quem chama já abriu a transação. */
+export function arquivarNaTransacao(db: DatabaseSync, id: number): void {
+  const { saldo } = acharProduto(db, id);
+  if (saldo !== 0) throw new ErroDeRegra("tem-saldo", `Só dá para arquivar produto com saldo 0; este tem ${comMilhar(saldo)}.`);
+  db.prepare("UPDATE produtos SET ativo = 0 WHERE id = ?").run(id);
 }
 
 function cadastro(campos: Record<string, unknown>) {

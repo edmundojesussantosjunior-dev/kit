@@ -5,9 +5,9 @@ description: Padrão obrigatório de design para todo sistema web (painéis, Saa
 
 # Padrão de Design de Sistemas
 
-Referência: o código-fonte do **Kan** (`github.com/kanbn/kan`, `apps/web/src`; Next.js 16 + React 19 + Tailwind v4 + Headless UI). Os valores abaixo vêm desse código e do CSS compilado de uma instância rodando; para conferir, leia o arquivo no GitHub (o caminho está na marca "conferida com o Kan" de cada regra). Quando algo não estiver aqui, copie como o Kan faz — nunca invente um estilo novo.
+Referência: o código-fonte do **Kan** (`github.com/kanbn/kan`, `apps/web/src`; Next.js 16 + React 19 + Tailwind v4 + Headless UI). Os valores abaixo vêm desse código e do CSS compilado de uma instância rodando; para conferir, leia o arquivo indicado em "conferida com o Kan". O que não estiver aqui, copie do Kan; nunca invente estilo.
 
-Princípios: **sóbrio, monocromático, denso, sem enfeite**. Quase tudo é cinza; cor só para estado (ativo, erro, sucesso) e para o acento índigo. Textos pequenos, muitos espaços em branco, bordas finas em vez de sombras.
+Princípios: **sóbrio, denso, sem enfeite, com cor nos pontos certos**. Superfície é cinza; marca, pessoas, item atual, links, estados, indicadores e gráfico têm cor. **Tela toda cinza está incompleta** (`references/telas.md`, Onde a cor aparece). Textos pequenos, muitos espaços em branco, bordas finas em vez de sombras.
 
 ---
 
@@ -149,7 +149,8 @@ Ordem fixa, de cima para baixo:
 
 **Estados**
 - Carregando: blocos `animate-pulse rounded bg-light-300 dark:bg-dark-300` (colunas grandes `bg-light-200 dark:bg-dark-100`) no formato do conteúdo, nunca spinner de tela inteira.
-- Vazio: `flex flex-col items-center justify-center pb-[150px]`, ícone Heroicon outline 28–40 px `text-light-800 dark:text-dark-800`, título `text-sm font-medium text-light-1000 dark:text-dark-1000` (`mt-3 mb-1`), frase `text-xs text-light-900 dark:text-dark-900`, botão primário abaixo (`space-y-5`).
+- Vazio: `flex flex-col items-center justify-center pb-[150px]`, ícone Heroicon outline 28–40 px índigo, título `text-sm font-medium text-light-1000 dark:text-dark-1000` (`mt-3 mb-1`), frase `text-xs text-light-900 dark:text-dark-900`, botão primário abaixo (`space-y-5`).
+- Falha: igual, em vermelho e com "Tentar de novo".
 
 **Em `references/telas.md` (leia a seção antes de fazer a tela ou o componente):** Alternador de visão (Listas / Calendário) · Calendário (mês) · Formulário de página inteira (cadastro longo) · Autenticação (login, cadastro, recuperar senha) · Páginas de erro (404, 500, sem permissão) · Painel inicial com indicadores (dashboard) · Assistente em etapas (wizard) · Tabela de dados.
 
@@ -208,7 +209,7 @@ Ordem fixa, de cima para baixo:
 
 - Biblioteca: **Heroicons v2 via `react-icons/hi2`**. Use a versão `HiOutline…` por padrão; versão sólida só para marcas de estado (`HiCheck`, `HiXMark`, `HiPlus`, `HiChevronDown`, `HiEllipsisHorizontal`, `HiMagnifyingGlass`).
 - Tamanhos: 12 px em dropdown, 14 px (`h-3.5`) em ações pequenas, 16 px (`h-4 w-4`) em botões e campos, 18 px em ações de coluna, 20 px em toasts.
-- Cor sempre cinza (`text-light-900` / `dark:text-dark-900` ou `light-800`), nunca colorida, exceto estados de sucesso/erro.
+- Cinza (`text-light-900` / `dark:text-dark-900`), exceto estado, item atual do menu e selo de indicador (índigo; decisão do usuário, além do Kan).
 - Mapeamento usado: Conta `HiOutlineUser` · Workspace `HiOutlineRectangleGroup` · Permissões `HiOutlineShieldCheck` · Cobrança `HiOutlineBanknotes` · API `HiOutlineCodeBracketSquare` · Webhooks/Integrações `HiOutlineBolt` · Novo `HiOutlinePlusSmall` · Importar `HiArrowDownTray` · Etiqueta `HiOutlineTag` · Excluir `HiOutlineTrash` · Descrição `HiBars3BottomLeft` · Breadcrumb `IoChevronForwardSharp`.
 - Ícones do menu lateral: animados (Lottie), tocam no hover, versão clara e escura.
 - `aria-hidden="true"` em todo ícone decorativo; botão só de ícone leva `<span class="sr-only">`.
@@ -233,17 +234,17 @@ Ordem fixa, de cima para baixo:
 ## 14. Checklist antes de entregar uma tela
 
 - [ ] Fonte Plus Jakarta Sans, raiz 14 px, escala da §2.
-- [ ] Só cores das escalas `light-*`/`dark-*` + acentos permitidos; modo escuro completo.
+- [ ] Superfícies só com `light-*`/`dark-*`; acento presente na tela, não só na moldura; modo escuro completo.
 - [ ] Layout mestre: moldura cinza com `p-3`, sidebar 256 px sem borda, painel arredondado com borda.
 - [ ] Sidebar na ordem: nome → divisória → workspace + busca → navegação (Configurações por último) → novidades + usuário no rodapé.
 - [ ] Página em container de 1100 px, H1 à esquerda, ação principal no canto superior direito.
 - [ ] Formulários com ring de 1 px, foco 2 px, erro em vermelho abaixo; configurações em SettingsRow.
 - [ ] Modais alinhados ao topo, rodapé com borda e botões à direita.
-- [ ] Ícones Heroicons outline, cinza, nos tamanhos da §10.
+- [ ] Ícones Heroicons outline, nas cores e tamanhos da §10.
 - [ ] Skeleton no carregamento, estado vazio com ação, toasts no canto inferior direito.
 - [ ] Testado em mobile (gavetas) e desktop; toda gaveta ou menu aberto fecha pelo fundo, por Esc, pelo botão e ao escolher um item.
 - [ ] Controles mostrados em todos os estados da §8.
-- [ ] Tipo de tela conferido no catálogo (§15); se era novo ou parcial, a skill foi atualizada (§16).
+- [ ] Toda **peça** da seção em `references/` está na tela; tela nova ou parcial atualizou a skill (§16).
 
 ## 15. Catálogo de telas (cobertura)
 
@@ -291,7 +292,7 @@ Máximo de 10 linhas; para entrar outra, junte duas ou tire a menos útil.
 
 - Gaveta mobile que só abre é o defeito mais comum: teste fechar pelo fundo, por Esc, pelo botão e ao clicar num item.
 - Tela de validação (`Exemplo/validacao-tema.html`) só prova o padrão se mostrar os dois temas e os estados lado a lado; o estado padrão sozinho esconde falhas.
-- Usar as classes da skill (Tailwind) diverge menos do padrão do que traduzir os valores para CSS à mão.
+- Classe da skill (Tailwind) diverge menos do padrão que CSS à mão.
 - Em CSS à mão, seletor genérico vaza para o componente novo sem erro no console (`.sel` do select virou a linha da tabela; `svg{stroke}` dos ícones contornou o gráfico): prefixe estados (`is-sel`), isole o componente (`#chart svg *{stroke:none}`) e confira posição e captura. O mesmo vale para `display` de classe vencendo o atributo `hidden` (inclua `[hidden]{display:none!important}`) e para texto `sr-only` absoluto escapando de área rolável sem `position:relative`.
 - Indicador: seta vermelha aponta para baixo e 0% leva traço, não seta; métrica em que subir é ruim gera seta verde para cima com sentido de alerta — troque a métrica pelo seu oposto.
 - Controle que muda um estado precisa atualizar tudo o que depende dele, não só a própria aparência: o alternador troca a visão, "marcar todas como lidas" apaga o ponto do sino. Na validação, clique e confira o efeito, não o botão.

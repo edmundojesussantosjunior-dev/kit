@@ -139,6 +139,18 @@ test("BD2: migração que falha no meio volta inteira, e as anteriores ficam", (
   assert.deepEqual(conteudo(depois), antes);
 });
 
+test("BD1: banco publicado na versão 2 ganha a importação e não perde nada", (t) => {
+  const { abrir, arquivo } = preparar(t);
+  const antigo = abrir(arquivo(), migracoes.slice(0, 2));
+  semear(antigo);
+  const antes = conteudo(antigo);
+  antigo.close();
+  const novo = abrir(arquivo());
+  assert.equal(valor(novo, "PRAGMA user_version"), 3);
+  assert.deepEqual(conteudo(novo), antes);
+  assert.equal(valor(novo, "SELECT count(*) FROM importacoes"), 0);
+});
+
 test("BD2: migração que deixa registro sem dono volta inteira", (t) => {
   const { abrir, arquivo } = preparar(t);
   const antigo = abrir(arquivo(), versao1);
@@ -177,7 +189,7 @@ test("BD3: PRAGMAs ligados em toda conexão e tabelas STRICT", (t) => {
   }
   const db = abrir(arquivo());
   const tabelas = db.prepare("SELECT name, strict FROM pragma_table_list WHERE schema = 'main' AND name NOT LIKE 'sqlite_%'").all();
-  assert.deepEqual(tabelas.map((l) => l.name).sort(), [...TABELAS].sort());
+  assert.deepEqual(tabelas.map((l) => l.name).sort(), [...TABELAS, "importacoes", "importacao_linhas"].sort());
   for (const l of tabelas) assert.equal(l.strict, 1, String(l.name));
   semear(db);
   assert.throws(() => inserir(db, "produtos", produto({ sku: "B", saldo: "muito" })), /cannot store TEXT/);

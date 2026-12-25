@@ -94,7 +94,7 @@ function conferirCabecalhos(r: Resposta) {
 test("AP1/SG7: toda rota não pública pede sessão, e as de admin recusam operador", async (t) => {
   const { pedir, entrar } = await preparar(t);
   assert.deepEqual(rotasDeAcesso.map(({ metodo, caminho, quem }) => `${metodo} ${caminho} ${quem}`),
-    ["POST /api/entrar publica", "POST /api/sair operador", "GET /api/eu operador", "POST /api/senha operador"]);
+    ["POST /api/entrar publica", "POST /api/sair operador", "GET /api/eu operador", "GET /api/saude publica", "POST /api/senha operador"]);
   const beto = await entrar("beto");
   for (const { metodo, caminho, quem } of [...rotasDeAcesso, ...rotas]) {
     if (quem === "publica") continue;
@@ -242,7 +242,7 @@ test("AP6: cada código responde com o status da tabela", async (t) => {
   const status: Record<CodigoDeErro, number> = {
     "invalido": 400, "credenciais": 401, "sem-sessao": 401, "proibido": 403, "nao-encontrado": 404,
     "sku-repetido": 409, "usuario-repetido": 409, "saldo-insuficiente": 409, "tem-saldo": 409, "ja-estornado": 409,
-    "estorno-de-estorno": 409, "versao-antiga": 409, "chave-repetida": 409, "ultimo-admin": 409, "muitas-tentativas": 429,
+    "estorno-de-estorno": 409, "versao-antiga": 409, "chave-repetida": 409, "ultimo-admin": 409, "ja-desfeita": 409, "muitas-tentativas": 429,
   };
   for (const [codigo, esperado] of Object.entries(status)) {
     const r = await pedir("GET", `/api/recusa?codigo=${codigo}`);

@@ -8,6 +8,7 @@ Uso (de qualquer pasta do projeto):
 Olha só o que mudou, inclusive arquivos novos, e nunca mostra o conteúdo das linhas (pode haver segredo).
 É uma busca por padrões: pega os atalhos comuns, não substitui a revisão. Não roda os comandos de
 CONSTRAINTS.md; esses são executados à parte.
+Confere também se o DESIGN.md cumpre, peça por peça, a skill de design que ele cita ("Padrão por tela").
 Só usa a biblioteca padrão (Python 3.8+) e o git.
 Saída: 0 = nada afrouxado (leia os AVISOS), 1 = há ERRO, 2 = não pôde rodar (não conta como aprovado).
 
@@ -17,6 +18,7 @@ import argparse
 import collections
 import datetime
 import fnmatch
+import glob
 import os
 import re
 import subprocess
@@ -45,6 +47,7 @@ O_QUE_FAZER = {
     "assercao-removida": "o arquivo tem menos asserções que antes; reponha a verificação",
     "limite-afrouxado": "volte ao limite anterior e corrija o código",
     "regra-removida": "restaure a regra",
+    "padrao-de-tela": "leia a seção citada em references/ da skill de design e complete 'Padrão por tela' no DESIGN.md",
     "excecao-invalida": "preencha regra, caminho específico, motivo, quem autorizou e validade futura (AAAA-MM-DD)",
 }
 
@@ -195,6 +198,92 @@ def achados_no_codigo(novas, removidas, apagados):
             yield Achado("assercao-removida", arquivo, "")
 
 
+def secao(texto, titulo):
+    achada = re.search(rf"^## {re.escape(titulo)}[ \t]*\n(.*?)(?=^## |\Z)", texto, re.M | re.S)
+    return achada[1] if achada else None
+
+
+def tabela(texto):
+    linhas = [[c.strip() for c in re.split(r"(?<!\\)\|", l.strip())[1:-1]] for l in (texto or "").splitlines()
+              if l.strip().startswith("|")]
+    return [l for l in linhas[2:] if l]
+
+
+def pecas_da_skill():
+    """{seção: [peças]} de references/*.md da skill de design; vazio se o projeto não a tem."""
+    pecas = {}
+    for arquivo in sorted(glob.glob(os.path.join(glob.escape(RAIZ), ".claude", "skills", "**", "padrao-design-sistemas",
+                                                 "references", "*.md"), recursive=True)):
+        texto = (ler_arquivo(arquivo) or "").replace("\r\n", "\n")
+        for titulo in re.findall(r"^## (.+?)[ \t]*$", texto, re.M):
+            lista = re.search(r"^\*\*Peças:\*\* (.+)$", secao(texto, titulo) or "", re.M)
+            if lista:
+                pecas[titulo] = [p.strip() for p in lista[1].split(" · ")]
+    return pecas
+
+
+def achados_no_padrao():
+    """A skill promete peças; o DESIGN.md que a cita diz onde cada uma está. Resumo sem a peça já perdeu a tela."""
+    design = (ler_arquivo("DESIGN.md") or "").replace("\r\n", "\n")
+    pecas = pecas_da_skill()
+    if not pecas or not design:
+        return
+    def achado(detalhe):
+        return Achado("padrao-de-tela", "DESIGN.md", f": {detalhe}")
+    decisoes = set(re.findall(r"^\|\s*(D\d+)\s*\|", ler_arquivo("PLAN.md") or "", re.M))
+    proprio = re.search(r"padrão próprio \((D\d+)\)", design)
+    if proprio and proprio[1] in decisoes:
+        return
+    linhas = tabela(secao(design, "Padrão por tela"))
+    if not linhas:
+        yield achado("não tem a tabela 'Padrão por tela'; se o projeto não segue a skill de design, "
+                     "escreva 'padrão próprio (D<n>)' com a decisão no PLAN.md")
+        return
+    estilos = "\n".join(ler_arquivo(a) or "" for a in git("ls-files", "-z", "-co", "--exclude-standard").split("\0")
+                        if a.endswith((".css", ".scss")))
+    feitas = collections.defaultdict(set)
+    for celulas in linhas:
+        tela, parte, peca, onde = (celulas + [""] * 4)[:4]
+        if parte not in pecas:
+            yield achado(f"{tela}: a skill não tem a seção '{parte}'")
+            continue
+        if tela in VAZIO:
+            if not re.match(r"não se aplica: \S", onde):
+                yield achado(f"'{parte}': diga 'não se aplica: <motivo>'")
+            feitas[parte].add("")
+            continue
+        if peca not in pecas[parte]:
+            yield achado(f"{tela}: '{parte}' não tem a peça '{peca}'")
+            continue
+        feitas[parte].add(tela)
+        feitas[parte, tela].add(peca)
+        if onde.startswith("diverge"):
+            decisao = re.match(r"diverge \((D\d+)\): \S", onde)
+            if not decisao or decisao[1] not in decisoes:
+                yield achado(f"{tela}, '{peca}': diverge sem motivo ou sem decisão do PLAN.md")
+            continue
+        arquivo, *provas = re.findall(r"`([^`]+)`", onde) or [""]
+        fonte = ler_arquivo(arquivo) if arquivo else None
+        if fonte is None or not provas:
+            yield achado(f"{tela}, '{peca}': cite o arquivo e, depois dele, a classe ou o texto que a cumpre")
+            continue
+        for prova in provas:
+            classe = prova.startswith(".")
+            if prova.lstrip(".") not in fonte or (classe and estilos and not re.search(re.escape(prova) + r"(?![\w-])", estilos)):
+                yield achado(f"{tela}, '{peca}': {prova} não está em {arquivo}" + (" ou no estilo" if classe else ""))
+    for parte, lista in pecas.items():
+        if not feitas[parte]:
+            yield achado(f"a seção '{parte}' da skill não foi usada nem marcada 'não se aplica'")
+        for tela in sorted(feitas[parte] - {""}):
+            for falta in [p for p in lista if p not in feitas[parte, tela]]:
+                yield achado(f"{tela}: falta a peça '{falta}' de '{parte}'")
+    # Uma linha pode valer para várias telas: "Produtos, Usuários".
+    cobertas = {t for l in linhas for t in l[0].split(", ")}
+    for celulas in tabela(secao(design, "Catálogo de telas")):
+        if celulas[0] not in cobertas:
+            yield achado(f"a tela '{celulas[0]}' do catálogo não cita nenhuma seção da skill")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Acusa mudanças que baixam a régua de qualidade.")
     ap.add_argument("--base", default="HEAD", help="commit ou branch de comparação (padrão: último commit)")
@@ -213,7 +302,7 @@ def main():
         texto = ler_arquivo(nome)
         novas += [Linha(nome, i, t) for i, t in enumerate((texto or "").split("\n"), 1)]
 
-    achados = list(achados_no_codigo(novas, removidas, apagados))
+    achados = list(achados_no_codigo(novas, removidas, apagados)) + list(achados_no_padrao())
     avisos = []
     campos = {}
     for l in novas:

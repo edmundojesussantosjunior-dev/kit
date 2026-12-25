@@ -5,10 +5,11 @@ import type { AddressInfo } from "node:net";
 import { dirname } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { criarServidor } from "./api/servidor.ts";
-import { abrirBanco, copiar } from "./banco/conexao.ts";
+import { abrirBanco, copiar, conferirBanco as conferirArquivoBanco, type BancoConferido } from "./banco/conexao.ts";
 import { criarUsuario, definirSenha } from "./regras/usuarios.ts";
+import { comMilhar } from "./regras/validar.ts";
 
-const USO = "Use: iniciar | criar-admin <usuario> <nome, entre aspas se tiver espaço> | nova-senha <usuario> | copia <destino>";
+const USO = "Use: iniciar | criar-admin <usuario> <nome, entre aspas se tiver espaço> | nova-senha <usuario> | copia <destino> | conferir <arquivo>";
 // "||" e não "??": com BANCO vazio, o SQLite abriria um banco temporário e perderia tudo ao fechar.
 const BANCO = process.env.BANCO || "estoque.db";
 const PORTA = process.env.PORTA || "3210";
@@ -65,6 +66,9 @@ async function comBanco(fazer: (db: DatabaseSync) => Promise<void>, arquivo = BA
 async function iniciar(): Promise<void> {
   if (!/^\d{1,5}$/.test(PORTA) || Number(PORTA) > 65535) throw new Error("PORTA precisa ser um número de 0 a 65535.");
   await comBanco(async (db) => {
+    // O banco tem de estar íntegro antes de abrir a porta: um dano silencioso só apareceria no log de quem usa a tela.
+    const verifica = db.prepare("PRAGMA quick_check(1)").get()?.quick_check;
+    if (verifica !== "ok") throw Object.assign(new Error(String(verifica)), { errcode: 11 });
     const servidor = criarServidor(db);
     // Só esta máquina alcança o sistema; expor na rede é decisão do usuário (SG10).
     servidor.listen(Number(PORTA), "127.0.0.1");
@@ -104,6 +108,17 @@ async function novaSenha(usuario: string): Promise<void> {
   });
 }
 
+async function conferir(arquivo: string): Promise<void> {
+  const bd = conferirArquivoBanco(arquivo);
+  console.log(`O arquivo ${arquivo} está íntegro.`);
+  console.log(`Versão do banco: ${bd.versao}`);
+  console.log(`Pessoas: ${comMilhar(bd.pessoas)}`);
+  console.log(`Produtos: ${comMilhar(bd.produtos)}`);
+  console.log(`Movimentos: ${comMilhar(bd.movimentos)}`);
+  const ultimo = bd.ultimo === null ? "nenhum" : new Date(bd.ultimo).toLocaleString("pt-BR");
+  console.log(`Último movimento: ${ultimo}`);
+}
+
 async function copia(destino: string): Promise<void> {
   conferirBanco();
   conferirPasta(destino);
@@ -117,6 +132,7 @@ function executar([comando, ...valores]: string[]): Promise<void> {
   if (comando === "criar-admin" && valores.length === 2) return criarAdmin(primeiro, segundo);
   if (comando === "nova-senha" && valores.length === 1) return novaSenha(primeiro);
   if (comando === "copia" && valores.length === 1 && primeiro !== "") return copia(primeiro);
+  if (comando === "conferir" && valores.length === 1 && primeiro !== "") return conferir(primeiro);
   throw new Error(USO);
 }
 

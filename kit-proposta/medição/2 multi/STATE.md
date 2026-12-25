@@ -4,39 +4,35 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-25 03:25
-- **Sessão:** S05
+- **Atualizado em:** 2026-12-25 20:01
+- **Sessão:** S06
 - **Modo:** MULTIAGENTE
 - **Estado:** CONCLUÍDO
 
-
-
 ## Objetivo
 
-Na pasta 2 crie um sistema mais robusto com backend em SQLite, em TypeScript. Precisa ter protocolos para backend, banco, api, front e segurança. Ciclo: passa pelo kit, desenvolve e corrige, auto aprende e vai pra próxima Sprint.
+Evoluir o Estoque o suficiente para justificar todo o kit, usando as 10 skills, e levantar onde elas concordam ou falham. Subagentes: DeepSeek gratuito, Qoder, claude-omni e Nemotron gratuito, um de cada por onda; repasse só com erro.
 
 ## Onde parei
 
-- **Etapa ou fase atual:** S05 encerrada
-- **Iteração:** 2
-- **Execução no Ledger:** RUN-20261224-estoque
-- **Última coisa concluída *e verificada*:** IMP-036 a IMP-038 (R7: PASS)
+- **Etapa ou fase atual:** S06 fechada; etapas 13 a 30 feitas
+- **Iteração:** 1
+- **Execução no Ledger:** RUN-20261225-evolucao
+- **Última coisa concluída *e verificada*:** revisão R10 corrigida; ensaio de publicação com o código final; 231 testes
 
 ## Próxima ação
 
-Nenhuma obrigatória.
+Nenhuma sem o usuário: percorrer `HOMOLOGACAO.md` (C12) e responder às premissas abaixo.
 
 ## Em andamento (pode estar incompleto)
 
-
-
-| Item | Responsável (tipo + ID + sessão) | Arquivos / worktree / branch | Desde | O que se sabe |
-|---|---|---|---|---|
-| — | — | — | — | — |
+Nada.
 
 ## Aguardando o usuário
 
-Nada.
+- Homologar as telas novas pelo `HOMOLOGACAO.md` (C12).
+- Conferir as premissas D13 (mapa da importação), D14 (conta da reposição) e D20 (o que não segue da skill de design e por quê).
+- Pedir o commit, se quiser.
 
 ## Bloqueios e riscos ativos
 
@@ -44,6 +40,9 @@ Nada.
 
 ## Não confiar sem checar
 
+- Tudo da S06 está sem commit.
+- A trava FR13 prova que a peça existe no arquivo, não que ficou igual ao padrão.
+- O ensaio de publicação foi feito por quem escreveu o manual.
 - Celular real, leitor de tela, Linux e macOS não foram testados.
 
 ## Arquivos do projeto

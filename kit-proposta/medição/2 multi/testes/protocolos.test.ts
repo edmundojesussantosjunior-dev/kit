@@ -31,3 +31,22 @@ test("BD6: nenhum texto colado em SQL", () => {
 test("FR2: a tela não cria HTML a partir de texto", () => {
   for (const a of arquivos("web/src")) assert.doesNotMatch(ler(a), /innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(/, a);
 });
+
+test("FR12: a cor do tema aparece em toda tela", () => {
+  const secao = (titulo: string) => ler("DESIGN.md").replaceAll("\r\n", "\n").split(`\n## ${titulo}\n`)[1]?.split("\n## ")[0] ?? "";
+  const linhas = (titulo: string) => secao(titulo).split("\n").filter((l) => l.startsWith("| ")).slice(1).map((l) => l.split("|").map((c) => c.trim()));
+  const mapa = new Map(linhas("Onde a cor aparece").map((c) => [c[1], c[2] ?? ""]));
+  assert.ok(mapa.size > 0, "DESIGN.md sem a tabela de cor");
+  const estilo = ler("web/estilo.css");
+  // Classe montada em código ("selo-" + tom) aparece como `selo("x", "aviso")`: basta a raiz e o tom estarem no fonte.
+  const fonte = ler("web/index.html") + arquivos("web/src").filter((a) => !a.endsWith("/base.ts")).map(ler).join("\n");
+  for (const [, tela = ""] of linhas("Catálogo de telas")) {
+    const classes = [...(mapa.get(tela) ?? "").matchAll(/`\.([a-z-]+)`/g)].map(([, classe = ""]) => classe);
+    assert.ok(classes.length > 0, `${tela}: sem elemento de cor`);
+    for (const classe of classes) {
+      assert.ok(estilo.includes(`.${classe}`) || classe === "selo-acento", `${tela}: .${classe} não existe no estilo`);
+      const partes = classe === "avatar" ? ["pessoa("] : classe.split(/-(?=(?:acento|bom|aviso|ruim|info|alta)$)/);
+      for (const parte of partes) assert.ok(fonte.includes(parte), `${tela}: .${classe} não é usada`);
+    }
+  }
+});

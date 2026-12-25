@@ -31,6 +31,14 @@ export function el<K extends keyof HTMLElementTagNameMap>(nome: K, atributos: Re
 
 /** Traços do Heroicons v2 (outline, licença MIT). */
 const ICONES = {
+  inicio: "m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25",
+  subiu: "M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941",
+  caiu: "M2.25 6 9 12.75l4.286-4.286a11.948 11.948 0 0 1 4.306 6.43l.776 2.898m0 0 3.182-5.511m-3.182 5.51-5.511-3.181",
+  igual: "M5 12h14",
+  lupa: "m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z",
+  seta: "M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3",
+  feito: "m4.5 12.75 6 6 9-13.5",
+  avancar: "m8.25 4.5 7.5 7.5-7.5 7.5",
   menu: "M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5",
   fechar: "M6 18 18 6M6 6l12 12",
   mais: "M12 4.5v15m7.5-7.5h-15",
@@ -43,24 +51,36 @@ const ICONES = {
   alerta: "M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z",
   editar: "m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125",
   arquivar: "m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z",
+  importar: "M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5",
+  exportar: "M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3",
+  reposicao: "M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
   estornar: "M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3",
   ver: "M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
 };
 export type Icone = keyof typeof ICONES;
 
+/** O `el` dos desenhos: cria elemento de SVG. Medida e posição vão em atributo, cor em classe (a CSP barra `style`). */
+export function svg<K extends keyof SVGElementTagNameMap>(nome: K, atributos: Record<string, string | number> = {}, ...filhos: Filho[]): SVGElementTagNameMap[K] {
+  const criado = document.createElementNS("http://www.w3.org/2000/svg", nome);
+  for (const [atributo, valor] of Object.entries(atributos)) criado.setAttribute(atributo, String(valor));
+  criado.append(...filhos.filter((filho) => filho !== null));
+  return criado;
+}
+
+export type Tom = "acento" | "bom" | "aviso" | "ruim" | "info" | "neutro";
+/** Ícone num quadrado de cor suave. */
+export const selo = (nome: Icone, tom: Tom = "acento") => el("span", { class: `selo selo-${tom}`, "aria-hidden": "true" }, icone(nome));
+
 export function icone(nome: Icone): SVGSVGElement {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("class", "icone");
-  svg.setAttribute("aria-hidden", "true");
-  const traco = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  traco.setAttribute("d", ICONES[nome]);
-  svg.append(traco);
-  return svg;
+  return svg("svg", { viewBox: "0 0 24 24", class: "icone", "aria-hidden": "true" }, svg("path", { d: ICONES[nome] }));
 }
 
 export function botao(rotulo: string, aoClicar: () => void, { primario = false, icone: nome, id }: { primario?: boolean; icone?: Icone; id?: string } = {}): HTMLButtonElement {
   return el("button", { type: "button", id, class: primario ? "botao botao-primario" : "botao", onclick: aoClicar }, nome === undefined ? null : icone(nome), rotulo);
+}
+
+export function linkBotao(rotulo: string, href: string, { primario = false, icone: nome }: { primario?: boolean; icone?: Icone } = {}): HTMLAnchorElement {
+  return el("a", { href, class: primario ? "botao botao-primario" : "botao" }, rotulo, nome === undefined ? null : icone(nome));
 }
 
 /** O rótulo é lido em voz alta e aparece ao passar o mouse: diga também de quem é ("Editar Parafuso"). */
@@ -73,8 +93,24 @@ export function cabecalho(titulo: string, ...acoes: Filho[]): HTMLElement {
   return el("div", { class: "cabecalho" }, el("h1", { tabindex: -1 }, titulo), acoes.length === 0 ? null : el("div", { class: "acoes" }, ...acoes));
 }
 
-export function etiqueta(texto: string, tom: "neutro" | "bom" | "aviso" | "ruim" = "neutro"): HTMLElement {
+export function etiqueta(texto: string, tom: "neutro" | "acento" | "bom" | "aviso" | "ruim" = "neutro"): HTMLElement {
   return el("span", { class: `etiqueta etiqueta-${tom}` }, texto);
+}
+
+/** Primeira letra do primeiro e do último nome. */
+export function iniciais(nome: string): string {
+  const partes = nome.trim().split(/\s+/);
+  const letra = (parte = "") => [...parte][0] ?? "";
+  return (letra(partes[0]) + (partes.length > 1 ? letra(partes.at(-1)) : "")).toLocaleUpperCase("pt-BR");
+}
+
+const CORES_DE_PESSOA = 6;
+/** A mesma pessoa tem sempre a mesma cor. */
+export const classeDeAvatar = (id: number) => `avatar avatar-${(id - 1) % CORES_DE_PESSOA + 1}`;
+
+/** Nome com as iniciais ao lado; o leitor de tela ouve só o nome. */
+export function pessoa(id: number, nome: string): HTMLElement {
+  return el("span", { class: "pessoa" }, el("span", { class: classeDeAvatar(id), "aria-hidden": "true" }, iniciais(nome)), nome);
 }
 
 /** `numero` alinha à direita: serve para números e para a coluna de ações. */
@@ -114,8 +150,25 @@ export function falha(erro: unknown, tentarDeNovo: () => void): HTMLElement {
   return el("div", { class: "estado", role: "alert" }, icone("alerta"), el("h2", {}, "Não deu para carregar"), el("p", {}, mensagemDe(erro)), botao("Tentar de novo", tentarDeNovo));
 }
 
+/** Aviso em linha, ligado à tarefa: a cor fica só no ícone. */
+export function alerta(titulo: string, texto: Filho, acao: Filho = null): HTMLElement {
+  return el("div", { class: "alerta", role: "alert" },
+    icone("alerta"),
+    el("div", { class: "alerta-conteudo" }, el("p", { class: "alerta-titulo" }, titulo), el("p", { class: "alerta-texto" }, texto)),
+    acao);
+}
+
+export function paginaDeErro(codigo: 403 | 404 | 500, titulo: string, frase: Filho[], ...acoes: Filho[]): HTMLElement {
+  return el("div", { class: "erro-pagina" },
+    el("div", { class: "erro-codigo", "aria-hidden": "true" }, String(codigo)),
+    el("span", { class: "so-leitor" }, `Erro ${codigo}`),
+    el("h1", { class: "erro-titulo", tabindex: -1 }, titulo),
+    el("p", { class: "erro-frase" }, ...frase),
+    acoes.length === 0 ? null : el("div", { class: "erro-acoes" }, ...acoes));
+}
+
 /** Erro da API fala com a pessoa; qualquer outro é defeito da tela e vai para o console. */
-function mensagemDe(erro: unknown): string {
+export function mensagemDe(erro: unknown): string {
   if (erro instanceof ErroDaApi) return erro.message;
   console.error(erro);
   return "Algo deu errado nesta tela. Recarregue a página e tente de novo.";
@@ -196,7 +249,7 @@ export interface OpcoesDeCampo {
   /** O mesmo nome que a API usa em `campo`: é por ele que o erro acha o lugar. */
   nome: string;
   rotulo: string;
-  tipo?: "text" | "search" | "password";
+  tipo?: "text" | "search" | "password" | "file";
   valor?: string | number;
   ajuda?: string;
   /** Com opções, vira uma lista: pares de valor e rótulo. */

@@ -1,0 +1,12 @@
+﻿SKU;Nome;Unidade;Mínimo;Saldo;Observação
+0012;Café torrado 500 g;pct;10;120;
+0013;Açúcar cristal 1 kg;pct;20;1.000;chega às terças
+0014;"Filtro de papel nº 103; caixa";cx;5;30;
+0015;Pão de queijo congelado;kg;;12;
+0016;Leite integral 1 L;un;24;0;acabou
+;Produto sem código;un;1;5;
+0017;Chá de erva-cidreira;cx;3;;não contaram
+0012;Café repetido;pct;10;7;
+0018;Copo descartável 200 ml;pct;8;45;
+0019;Guardanapo;pct;15;60;
+0020;Sabão líquido 5 L;gl;2;4;
