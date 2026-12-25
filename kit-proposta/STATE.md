@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-25 03:10
+- **Atualizado em:** 2026-12-25 03:25
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -15,14 +15,14 @@ Medir o kit em uso real: dois sistemas em TypeScript em `medição/`, um no modo
 
 ## Onde parei
 
-- **Etapa ou fase atual:** medição encerrada (C41 a C44)
+- **Etapa ou fase atual:** medição encerrada (C41 a C44) e pendências dela executadas
 - **Iteração:** —
 - **Execução no Ledger:** —
 - **Última coisa concluída *e verificada*:** sprint 4 de `medição/2 multi`, conclusões e custo em `medição/LEIA.md`
 
 ## Próxima ação
 
-Nenhuma sem o usuário. No kit, falta o checador acusar autor igual a executor no Ledger. Recomendada: mandar IMP-036 a IMP-038 de `medição/2 multi` a outro modelo (Qoder, claude-omni ou opencode), com revisão independente, e comparar defeitos e custo com `medição/LEIA.md`.
+Nenhuma sem o usuário. Se ele quiser publicar: push do `main` e, se pedir, versão nova.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,8 +32,7 @@ Nenhuma sem o usuário. No kit, falta o checador acusar autor igual a executor n
 
 ## Aguardando o usuário
 
-- Commit da medição e das mudanças do kit (e versão nova, se quiser).
-- Se IMP-036 a IMP-038 vão para o Qoder (a memória do agente diz como chamá-lo).
+- Push dos commits locais (publica também `medição/`) e versão nova, se quiser.
 
 ## Bloqueios e riscos ativos
 
@@ -41,8 +40,8 @@ Nenhuma sem o usuário. No kit, falta o checador acusar autor igual a executor n
 
 ## Não confiar sem checar
 
-- Sem commit: `medição/` e o que as sprints mudarem em `kit/`, `PLAN.md` e `STATE.md`.
-- O CI em PR só foi provado num clone, nunca com um PR aberto.
+- Os commits da medição são só locais, sem push.
+- O Qoder foi medido só em ajustes pequenos.
 
 ## Arquivos do projeto
 

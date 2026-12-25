@@ -195,7 +195,12 @@ escolhaDeTema.addEventListener("change", () => {
   }
 });
 
-observarSessao(mostrarEntrada, () => void conferirSessao());
+observarSessao(() => {
+  const haviaPessoa = usuario !== null;
+  mostrarEntrada();
+  // Avisa só quem perdeu a sessão no meio do uso, não na abertura nem ao sair.
+  if (haviaPessoa) avisar("Sua sessão terminou. Entre de novo e confira se a última mudança foi gravada.", "erro");
+}, () => void conferirSessao());
 addEventListener("hashchange", () => {
   mostrarRota();
   area.querySelector<HTMLElement>("h1")?.focus();

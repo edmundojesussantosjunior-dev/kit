@@ -72,6 +72,15 @@ def campo(texto, nome):
     return m.group(1).strip() if m else None
 
 
+def instancias(texto):
+    """IDs de instância num campo do Ledger: os inconfundíveis e o do formato 'tipo · ID · sessão'."""
+    ids = set(re.findall(r"\b(?=[a-f-]*\d)[0-9a-f][0-9a-f-]{11,}\b", texto))
+    partes = [p.strip() for p in texto.split("·")]
+    if len(partes) == 3 and partes[1] not in ("", "—", "-"):
+        ids.add(partes[1])
+    return ids
+
+
 def secoes(texto, nivel):
     """Divide o texto em {título: corpo} pelos cabeçalhos do nível dado (2 = '## ')."""
     marca = "#" * nivel + " "
@@ -200,6 +209,14 @@ else:
         revisor = campo(corpo, "Revisor") or ""
         findings[fid] = {"status": st, "ultimo": destinos[-1] if destinos else None,
                          "executor": executor, "revisor": revisor, "reaberturas": destinos.count("REOPENED")}
+        autor = campo(corpo, "Autor") or ""
+        if instancias(executor) & instancias(revisor):
+            erro("IMPROVEMENT_LEDGER.md", f"{fid}: Executor e Revisor são a mesma instância; peça a revisão a outra.")
+        if instancias(autor) & instancias(executor):
+            # Trabalho já revisado não se desfaz: aí o registro só pode ser explicado.
+            (aviso if st == "VERIFIED" else erro)(
+                "IMPROVEMENT_LEDGER.md", f"{fid}: Autor e Executor são a mesma instância; quem acha não corrige "
+                                         "(§1 do protocolo).")
         if st not in STATUS:
             erro("IMPROVEMENT_LEDGER.md", f"{fid}: campo Status inválido '{st}'.")
         elif destinos and destinos[-1] != st:

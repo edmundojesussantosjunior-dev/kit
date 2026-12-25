@@ -26,6 +26,7 @@ Executa uma tarefa uma etapa por vez, com a menor mudança que cumpre o pedido. 
 - **Limpe só o que sujou.** Remova imports, variáveis e funções que as suas mudanças deixaram sem uso. O que já estava lá fica.
 - **Preserve os originais.** Arquivos enviados pelo usuário ficam intactos: trabalhe em uma cópia e devolva o resultado.
 - **Calcule, não estime.** Leve os dados para arquivos e rode as contas em código. Número estimado em prosa parece certo e pode estar errado.
+- **Resposta perdida não é recusa:** se a conexão cai depois do envio, o servidor pode ter gravado. Repetir usa a mesma chave, e fechar o formulário busca o estado atual, também quando ele foi fechado antes de a falha chegar.
 - **Arquivos longos em estágios.** Primeiro a estrutura, depois as seções.
 - **O que roda em toda inicialização se mede com base grande.** Migração, preenchimento ou índice criado no arranque parece instantâneo numa base de teste e pode levar minutos numa base real (subconsulta correlacionada sem índice é O(n²)). Antes de integrar, rode contra uma base do tamanho esperado e cronometre.
 - **Texto em português se ordena com acento.** O banco costuma comparar só letras sem acento, e "Água" cai depois de "Zinco", na última página. Ordene por uma coluna normalizada ou com `Intl.Collator`, e teste com nomes acentuados e nas duas formas do acento (NFC e NFD).

@@ -65,7 +65,7 @@ export function mudarProduto(db: DatabaseSync, id: number, dados: unknown): Prod
   const versao = inteiro(campos, "versao", "Versão", 1, Number.MAX_SAFE_INTEGER);
   return emTransacao(db, () => {
     const atual = acharProduto(db, id);
-    if (atual.versao !== versao) throw new ErroDeRegra("versao-antiga", "Este produto foi alterado por outra pessoa. Abra de novo para ver os dados atuais.");
+    if (atual.versao !== versao) throw new ErroDeRegra("versao-antiga", "Este produto foi alterado por outra pessoa.");
     db.prepare("UPDATE produtos SET nome = ?, busca = ?, unidade = ?, minimo = ?, versao = versao + 1 WHERE id = ?")
       .run(nome, textoDeBusca(atual.sku, nome), unidade, minimo, id);
     return acharProduto(db, id);

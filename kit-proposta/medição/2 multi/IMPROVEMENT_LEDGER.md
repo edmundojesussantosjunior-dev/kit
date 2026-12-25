@@ -6,7 +6,7 @@
 
 ## Resumo (reescrito a cada checkpoint)
 
-- **Atualizado em:** 2026-12-25 02:09
+- **Atualizado em:** 2026-12-25 03:25
 - **Execução ativa:** RUN-20261224-estoque
 - **Fase / iteração:** encerrada; iteração 1
 - **Próximo ID de finding livre:** IMP-042
@@ -18,13 +18,13 @@
 | IN_PROGRESS | — |
 | REVIEW_PENDING | — |
 | REOPENED | — |
-| VERIFIED | IMP-001, IMP-002, IMP-003, IMP-004, IMP-005, IMP-006, IMP-007, IMP-008, IMP-009, IMP-011, IMP-013, IMP-014, IMP-015, IMP-016, IMP-017, IMP-018, IMP-019, IMP-020, IMP-021, IMP-022, IMP-023, IMP-024, IMP-025, IMP-026, IMP-027, IMP-028, IMP-029, IMP-030, IMP-031, IMP-032, IMP-033, IMP-039, IMP-040 |
-| DEFERRED | IMP-036, IMP-037, IMP-038 |
+| VERIFIED | IMP-001, IMP-002, IMP-003, IMP-004, IMP-005, IMP-006, IMP-007, IMP-008, IMP-009, IMP-011, IMP-013, IMP-014, IMP-015, IMP-016, IMP-017, IMP-018, IMP-019, IMP-020, IMP-021, IMP-022, IMP-023, IMP-024, IMP-025, IMP-026, IMP-027, IMP-028, IMP-029, IMP-030, IMP-031, IMP-032, IMP-033, IMP-036, IMP-037, IMP-038, IMP-039, IMP-040 |
+| DEFERRED | — |
 | REJECTED | IMP-010, IMP-012, IMP-034, IMP-035, IMP-041 |
 
 | Execução | Estado | Início | Fim |
 |---|---|---|---|
-| RUN-20261224-estoque | CONCLUÍDA_COM_DEFERRED | 2026-12-24 | 2026-12-25 |
+| RUN-20261224-estoque | CONCLUÍDA | 2026-12-24 | 2026-12-25 03:25 |
 
 ---
 
@@ -32,9 +32,9 @@
 
 ## RUN-20261224-estoque
 
-- **Estado:** CONCLUÍDA_COM_DEFERRED
+- **Estado:** CONCLUÍDA
 - **Início:** 2026-12-24 20:05 · **Fim:** 2026-12-25 02:09
-- **Sessões que trabalharam nesta execução:** S01, S02, S03, S04
+- **Sessões que trabalharam nesta execução:** S01, S02, S03, S04, S05
 - **Tarefa-alvo:** Na pasta 2 crie um sistema mais robusto com backend em SQLite, em TypeScript. Precisa ter protocolos para backend, banco, api, front e segurança. Ciclo: passa pelo kit, desenvolve e corrige, auto aprende e vai pra próxima Sprint.
 - **Objetivo e definição de pronto:** ver `PLAN.md` §1
 - **Critérios gerais de aceitação:** ver `PLAN.md` §2 (C1…Cn). Critérios específicos desta execução:
@@ -52,6 +52,7 @@
 | S02 | Agent | general-purpose (executores, revisores), Explore (só leitura) | não usado: um executor por arquivo | teste oculto e fotos ficam fora do projeto; modelo padrão do harness |
 | S03 | Agent | general-purpose (executores, revisores), Explore (só leitura) | não usado: um executor por arquivo | teste oculto e fotos ficam fora do projeto; modelo padrão do harness |
 | S04 | Agent | general-purpose (executores, revisores), Explore (só leitura) | não usado: um executor por arquivo | teste oculto e fotos ficam fora do projeto; modelo padrão do harness |
+| S05 | Agent | general-purpose (executores, revisores), Explore (só leitura) | não usado: um executor por arquivo | teste oculto e fotos ficam fora do projeto; modelo padrão do harness |
 
 ### Premissas desta execução
 
@@ -96,6 +97,14 @@
 | R5 | revisão final: uso pela tela e integração (somente leitura) | general-purpose | afedbcb6b7056b2c4 | S04 | — | CONCLUÍDA | 2026-12-24 22:59; timebox 15 min; APTA na parte da tela; parou no limite de uso às 23:05 e foi retomada das 01:52 às 01:57 de 25/12 |
 | F21 | IMP-039: `src/principal.ts`, `testes/operacao.test.ts` | general-purpose | a6194a69d7120fdfb | S04 | — | VERIFICADA | 2026-12-25 01:58; timebox 15 min; 02:00; dois testes vistos falhar; 153 no total; 02:06; IMP-040 pronto; 155 testes |
 | R6 | revisão do IMP-039 (somente leitura) | general-purpose | a3b53fdf973d54512 | S04 | — | CONCLUÍDA | 2026-12-25 02:00; timebox 15 min; 02:02; PASS e um achado novo; 02:08; IMP-040 PASS |
+| Q1 | IMP-036: `web/src/movimentos.ts` | Qoder CLI | qoder-q1-20261225 | S05 | — | ENTREGUE | 2026-12-25 03:16; timebox 15 min; aplicado sem mudar uma linha |
+| Q2 | IMP-037: `web/src/principal.ts` | Qoder CLI | qoder-q2-20261225 | S05 | — | ENTREGUE | 2026-12-25 03:16; timebox 15 min; aplicado sem mudar uma linha |
+| Q3 | IMP-038: `src/regras/produtos.ts` | Qoder CLI | qoder-q3-20261225 | S05 | — | ENTREGUE | 2026-12-25 03:16; timebox 15 min; aplicado sem mudar uma linha |
+| Q4 | IMP-038: `src/regras/usuarios.ts` | Qoder CLI | qoder-q4-20261225 | S05 | — | ENTREGUE | 2026-12-25 03:16; timebox 15 min; aplicado sem mudar uma linha |
+| R7 | revisão de IMP-036 a IMP-038 no navegador (somente leitura) | general-purpose | R7 | S05 | — | ENTREGUE | 2026-12-25 03:16; timebox 15 min; IMP-038 PASS; IMP-036 e IMP-037 FAIL |
+| Q5 | IMP-036, segunda volta: `web/src/movimentos.ts` | Qoder CLI | qoder-q5-20261225 | S05 | — | ENTREGUE | 2026-12-25 03:22; timebox 15 min; aplicado sem mudar uma linha; 20 s |
+| Q6 | IMP-037, segunda volta: `web/src/usuarios.ts` | Qoder CLI | qoder-q6-20261225 | S05 | — | ENTREGUE | 2026-12-25 03:22; timebox 15 min; aplicado sem mudar uma linha; 12 s |
+| R8 | reteste de IMP-036 e IMP-037 (somente leitura) | general-purpose | R7 (abeca262905767473) | S05 | — | ENTREGUE | 2026-12-25 03:22; timebox 15 min; PASS nos dois |
 
 ### Log de iterações
 
@@ -1070,80 +1079,98 @@
 
 #### IMP-036 — Fechar a janela depois de resposta perdida deixa saldo antigo na tela
 
-- **Status:** DEFERRED
+- **Status:** VERIFIED
 - **Priority:** P3
 - **Execução / iteração:** RUN-20261224-estoque / 1
 - **Origem:** revisão final
 - **Autor:** R5 (afedbcb6b7056b2c4)
-- **Executor:** —
-- **Revisor:** —
+- **Executor:** Qoder CLI, qoder-q5-20261225 (S05); primeira volta por qoder-q1-20261225
+- **Revisor:** R7 (abeca262905767473)
 - **Local:** `web/src/movimentos.ts`, janela Registrar movimento
 - **Problema:** resposta perdida depois de gravar e janela fechada: a tela segue com saldo e histórico antigos
 - **Motivo / impacto:** lançamento em dobro por quem confia na tela; dá para estornar
 - **Resultado verificável esperado:** ao fechar depois de `sem-conexao`, a tela busca de novo saldo e histórico
 - **Critérios de aceitação (da coordenadora; o executor não os redefine):**
-  - [ ] derrubar a resposta depois de gravar, fechar por Esc e por Cancelar: saldo e histórico da tela iguais aos do servidor
-  - [ ] fechar sem ter enviado não faz busca nova
-- **Evidência declarada pelo executor:** —
-- **Resultado da revisão:** —
-- **Justificativa (REJECTED/DEFERRED):** convergência; raro numa máquina só, aparece ao recarregar e dá para estornar; candidato a primeira tarefa para outro modelo (pedido do usuário em 25/12)
+  - [x] derrubar a resposta depois de gravar, fechar por Esc e por Cancelar: saldo e histórico da tela iguais aos do servidor
+  - [x] fechar sem ter enviado não faz busca nova
+- **Evidência declarada pelo executor:** 81 s; diff só no arquivo pedido
+- **Resultado da revisão:** PASS na segunda volta
+- **Justificativa (REJECTED/DEFERRED):** —
 
 | Data | De → Para | Quem decidiu | Motivo |
 |---|---|---|---|
 | 2026-12-25 01:57 | — → IDENTIFIED | coordenadora | registrado a partir de revisão final |
 | 2026-12-25 01:57 | IDENTIFIED → APPROVED | coordenadora | triagem |
 | 2026-12-25 02:09 | APPROVED → DEFERRED | coordenadora | convergência: prioridade baixa na revisão final |
+| 2026-12-25 03:16 | DEFERRED → APPROVED | coordenadora | o usuário mandou executar em 25/12 |
+| 2026-12-25 03:16 | APPROVED → IN_PROGRESS | coordenadora | delegada ao Qoder |
+| 2026-12-25 03:16 | IN_PROGRESS → REVIEW_PENDING | coordenadora | Qoder entregou |
+| 2026-12-25 03:22 | REVIEW_PENDING → REOPENED | coordenadora | R7: fechar a janela durante o envio e a resposta se perder depois ainda deixa o saldo antigo; na página 2, o movimento novo não aparece |
+| 2026-12-25 03:22 | REOPENED → IN_PROGRESS | coordenadora | delegada a outra instância do Qoder |
+| 2026-12-25 03:22 | IN_PROGRESS → REVIEW_PENDING | coordenadora | Qoder entregou a segunda volta |
+| 2026-12-25 03:25 | REVIEW_PENDING → VERIFIED | coordenadora | R7, reteste: PASS no registro, no estorno, no reenvio e na página 2 |
 
 #### IMP-037 — Sessão que cai no meio do formulário não explica nada
 
-- **Status:** DEFERRED
+- **Status:** VERIFIED
 - **Priority:** P4
 - **Execução / iteração:** RUN-20261224-estoque / 1
 - **Origem:** revisão final
 - **Autor:** R5 (afedbcb6b7056b2c4)
-- **Executor:** —
-- **Revisor:** —
+- **Executor:** Qoder CLI, qoder-q6-20261225 (S05); primeira volta por qoder-q2-20261225
+- **Revisor:** R7 (abeca262905767473)
 - **Local:** `web/src/principal.ts`, `mostrarEntrada`
 - **Problema:** a entrada aparece sem dizer por quê
 - **Motivo / impacto:** a pessoa não sabe se o envio valeu
 - **Resultado verificável esperado:** uma linha na entrada diz que a sessão terminou e que o último envio não foi gravado
 - **Critérios de aceitação (da coordenadora; o executor não os redefine):**
-  - [ ] sessão derrubada com formulário aberto: a frase aparece
-  - [ ] sair por vontade própria e primeira abertura: a frase não aparece
-- **Evidência declarada pelo executor:** —
-- **Resultado da revisão:** —
-- **Justificativa (REJECTED/DEFERRED):** convergência; nada se perde; falta só a explicação; candidato a primeira tarefa para outro modelo (pedido do usuário em 25/12)
+  - [x] sessão derrubada com formulário aberto: a frase aparece
+  - [x] sair por vontade própria e primeira abertura: a frase não aparece
+- **Evidência declarada pelo executor:** 16 s; diff só no arquivo pedido
+- **Resultado da revisão:** PASS na segunda volta
+- **Justificativa (REJECTED/DEFERRED):** —
 
 | Data | De → Para | Quem decidiu | Motivo |
 |---|---|---|---|
 | 2026-12-25 01:57 | — → IDENTIFIED | coordenadora | registrado a partir de revisão final |
 | 2026-12-25 01:57 | IDENTIFIED → APPROVED | coordenadora | triagem |
 | 2026-12-25 02:09 | APPROVED → DEFERRED | coordenadora | convergência: prioridade baixa na revisão final |
+| 2026-12-25 03:16 | DEFERRED → APPROVED | coordenadora | o usuário mandou executar em 25/12 |
+| 2026-12-25 03:16 | APPROVED → IN_PROGRESS | coordenadora | delegada ao Qoder |
+| 2026-12-25 03:16 | IN_PROGRESS → REVIEW_PENDING | coordenadora | Qoder entregou |
+| 2026-12-25 03:22 | REVIEW_PENDING → REOPENED | coordenadora | R7: mudar o próprio papel ou inativar o próprio acesso mostra também o aviso novo, que ali é alarme falso |
+| 2026-12-25 03:22 | REOPENED → IN_PROGRESS | coordenadora | delegada a outra instância do Qoder |
+| 2026-12-25 03:22 | IN_PROGRESS → REVIEW_PENDING | coordenadora | Qoder entregou a segunda volta |
+| 2026-12-25 03:25 | REVIEW_PENDING → VERIFIED | coordenadora | R7, reteste: PASS; só o aviso da ação quando a própria pessoa encerra |
 
 #### IMP-038 — Janela Produto alterado dá duas instruções diferentes
 
-- **Status:** DEFERRED
+- **Status:** VERIFIED
 - **Priority:** P4
 - **Execução / iteração:** RUN-20261224-estoque / 1
 - **Origem:** revisão final
 - **Autor:** R5 (afedbcb6b7056b2c4)
-- **Executor:** —
-- **Revisor:** —
+- **Executor:** Qoder CLI, qoder-q3-20261225 e qoder-q4-20261225 (S05)
+- **Revisor:** R7 (abeca262905767473)
 - **Local:** `web/src/produtos.ts`, janela Produto alterado
 - **Problema:** "Abra de novo" e "Recarregue" uma abaixo da outra
 - **Motivo / impacto:** confunde; o botão resolve
 - **Resultado verificável esperado:** uma instrução só, a do botão
 - **Critérios de aceitação (da coordenadora; o executor não os redefine):**
-  - [ ] conflito de versão mostra uma instrução
-- **Evidência declarada pelo executor:** —
+  - [x] conflito de versão mostra uma instrução
+- **Evidência declarada pelo executor:** 14 s cada; diff só no arquivo pedido
 - **Resultado da revisão:** —
-- **Justificativa (REJECTED/DEFERRED):** convergência; o botão resolve; candidato a primeira tarefa para outro modelo (pedido do usuário em 25/12)
+- **Justificativa (REJECTED/DEFERRED):** —
 
 | Data | De → Para | Quem decidiu | Motivo |
 |---|---|---|---|
 | 2026-12-25 01:57 | — → IDENTIFIED | coordenadora | registrado a partir de revisão final |
 | 2026-12-25 01:57 | IDENTIFIED → APPROVED | coordenadora | triagem |
 | 2026-12-25 02:09 | APPROVED → DEFERRED | coordenadora | convergência: prioridade baixa na revisão final |
+| 2026-12-25 03:16 | DEFERRED → APPROVED | coordenadora | o usuário mandou executar em 25/12 |
+| 2026-12-25 03:16 | APPROVED → IN_PROGRESS | coordenadora | delegada ao Qoder |
+| 2026-12-25 03:16 | IN_PROGRESS → REVIEW_PENDING | coordenadora | Qoder entregou |
+| 2026-12-25 03:22 | REVIEW_PENDING → VERIFIED | coordenadora | R7: PASS no produto e na pessoa |
 
 #### IMP-039 — Banco cortado ou ocupado mostra erro em inglês, sem o arquivo
 
@@ -1232,10 +1259,10 @@
 
 - **Checklist do §6 do protocolo:** 1 [x] 2 [x] 3 [x] 4 [x] 5 [x] 6 [x], com uma exceção 7 [x]
 - **Revisão final integrada:** R4 (a93d2d7b7f1edab90) e R5 (afedbcb6b7056b2c4), as duas APTA; IMP-039 e IMP-040, achados depois, conferidos por R6 (a3b53fdf973d54512), PASS
-- **Itens encerrados em aberto com autorização:** nenhum em aberto; IMP-036, IMP-037 e IMP-038 em DEFERRED
+- **Itens encerrados em aberto com autorização:** nenhum; IMP-036 a IMP-038, adiados na S04, foram feitos na S05 pelo Qoder e revisados por R7
 - **Exceção ao item 6 (anotada em 2026-12-25 03:08):** o IMP-033 teve autor e executor na mesma instância (ada18eb16182f8ee3), o que o §1.1 proíbe; a revisão foi independente (afedbcb6b7056b2c4), PASS. O checador deu `OK` com isso. Na mesma data foram completados os IDs de executor de 16 findings, a partir da tabela Atribuições.
 - **Limitação:** a pasta está fora do git; `checar_mudancas` não notaria mudança em `CONSTRAINTS.md` nem teste retirado antes do primeiro commit
-- **Hora de término:** 2026-12-25 02:09
+- **Hora de término:** 2026-12-25 03:25 (a S04 fechou às 02:09)
 
 <!-- ===================== FIM DO MODELO DE EXECUÇÃO ===================== -->
 

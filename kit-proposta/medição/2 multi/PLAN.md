@@ -26,7 +26,7 @@
 | C3 | S02: a API cumpre `protocolos/api.md` e `seguranca.md`, com os abusos listados virando teste | `npm test` + teste oculto + abuso em servidor de teste | ATENDIDO | 103 testes, 12 ocultos, R2 e R2b no Ledger |
 | C4 | S03: as telas cumprem `protocolos/front.md`, nos dois temas, em 1280 e 375 px | navegador | ATENDIDO | R3 e R3b no Ledger; 2 temas, 375 a 1280 px |
 | C5 | Tipos sem erro, testes verdes e `checar_mudancas` OK em toda sprint | comandos | ATENDIDO | 155 testes, 12 + 17 ocultos, tipos e checar_mudancas OK em 25/12 às 02:07; nas outras sprints, ver Diário |
-| C6 | S04: achados do Discovery triados e tratados; revisão final integrada APTA | Ledger | ATENDIDO | 15 achados na S04: 9 VERIFIED, 3 DEFERRED de prioridade baixa, 3 REJECTED; R4 e R5 APTA |
+| C6 | S04: achados do Discovery triados e tratados; revisão final integrada APTA | Ledger | ATENDIDO | 15 achados na S04: 12 VERIFIED (3 deles na S05), 3 REJECTED; R4 e R5 APTA |
 | C7 | Quem segue o `LEIA.md` numa cópia limpa abre o sistema e entra | cópia limpa | ATENDIDO | R4: cópia limpa com PowerShell restrito; abriu, entrou pela tela e voltou uma cópia de segurança |
 
 Status: `PENDENTE` · `ATENDIDO` (verificado, com evidência) · `FALHOU`
@@ -88,7 +88,7 @@ Status: `PENDENTE` · `EM_ANDAMENTO` · `FEITA` (não verificada) · `VERIFICADA
 
 | Entrega | Onde está | Como usar / rodar | Verificado (evidência) | Não verificado / limitações |
 |---|---|---|---|---|
-| Estoque, sistema completo | esta pasta | `LEIA.md` | 155 testes, 29 ocultos, tipos, revisão final APTA nas duas metades | sobe com banco danificado por dentro, e a causa só sai no log; rajada de pedaços minúsculos atrasa as rotas por segundos; só esta máquina; Windows; celular real e leitor de tela não testados; IMP-036 a IMP-038 adiados |
+| Estoque, sistema completo | esta pasta | `LEIA.md` | 155 testes, 29 ocultos, tipos, revisão final APTA nas duas metades | sobe com banco danificado por dentro, e a causa só sai no log; rajada de pedaços minúsculos atrasa as rotas por segundos; só esta máquina; Windows; celular real e leitor de tela não testados |
 | Protocolos | `protocolos/` | ler antes de mudar a parte correspondente | regras conferidas nas revisões | — |
 
 ## 7. Diário de sessões (só acrescenta)
@@ -128,3 +128,12 @@ Status: `PENDENTE` · `EM_ANDAMENTO` · `FEITA` (não verificada) · `VERIFICADA
 - **Métrica:** 24 checagens nesta sessão, 0 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: nenhum. Ledger: 41 finding(s), 33 VERIFIED, 1 reabertura(s) antes do PASS; 34 atribuição(ões) na execução ativa, 0 abortada(s) por timebox, 0 substituída(s).
 - **Aprendizado levado ao kit:** número no formato da pessoa (com aviso no checador); quantidade de pedaços no envio; volta para senha esquecida; decisão também é lição; cópia de segurança se prova voltando; o checador diz quantos arquivos conferiu
 - **Ficou para a próxima:** nada obrigatório; ver STATE.md
+
+### 2026-12-25 — S05
+
+- **Feito:** IMP-036 a IMP-038 pelo Qoder, seis pedidos de um arquivo; duas voltas em IMP-036 e IMP-037
+- **Verificado:** 155 testes, 12 + 17 ocultos, tipos; R7 PASS no navegador, com resposta perdida simulada
+- **Decidido:** nada novo
+- **Métrica:** 2 checagens nesta sessão, 0 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: nenhum. Ledger: 41 finding(s), 36 VERIFIED, 3 reabertura(s) antes do PASS; 41 atribuição(ões) na execução ativa, 0 abortada(s) por timebox, 0 substituída(s).
+- **Aprendizado levado ao kit:** resposta perdida não é recusa; o checador acusa quem acha e corrige e quem corrige e revisa
+- **Ficou para a próxima:** nada obrigatório

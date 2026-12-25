@@ -27,8 +27,9 @@ export const telaDeUsuarios: Tela = ({ area, usuario: eu, conferirConta, sinal }
     }
     // Quem deixou de ser admin não pode voltar para cá ao entrar de novo.
     history.replaceState(null, "", "#/produtos");
-    // O servidor já encerrou a sessão: esta busca leva à entrada, que apaga os avisos. Por isso o aviso vem depois.
+    // Esta busca leva à entrada, que pode deixar o aviso de sessão encerrada. Limpamos os avisos para ficar só o da ação, que vem depois.
     await recarregar();
+    document.getElementById("avisos")?.replaceChildren();
     avisar(mensagem);
   }
 

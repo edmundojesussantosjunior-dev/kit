@@ -81,7 +81,7 @@ export function mudarUsuario(db: DatabaseSync, id: number, dados: unknown): Usua
     const linha = porId(db, id);
     if (linha === undefined) throw new ErroDeRegra("nao-encontrado", "Esta pessoa não existe.");
     const antes = paraUsuario(linha);
-    if (antes.versao !== versao) throw new ErroDeRegra("versao-antiga", "Este usuário foi alterado por outra pessoa. Abra de novo para ver os dados atuais.");
+    if (antes.versao !== versao) throw new ErroDeRegra("versao-antiga", "Este usuário foi alterado por outra pessoa.");
     db.prepare("UPDATE usuarios SET nome = ?, papel = ?, ativo = ?, versao = versao + 1 WHERE id = ?").run(nome, papel, ativo ? 1 : 0, id);
     if (antes.ativo && antes.papel === "admin" && !db.prepare("SELECT 1 FROM usuarios WHERE papel = 'admin' AND ativo = 1").get()) {
       throw new ErroDeRegra("ultimo-admin", "Esta é a última pessoa com papel de admin ativa. Escolha outra antes de mudar esta.");

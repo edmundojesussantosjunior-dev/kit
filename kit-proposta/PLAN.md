@@ -269,3 +269,10 @@
 - **Decidido:** D16.
 - **Ficou para a próxima:** comparar outros modelos na execução; as 3 skills que faltam na conta; CI com PR aberto; commit aguarda o usuário.
 - **Métrica:** 59 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
+
+### 2026-12-25 — S02 (pendências da medição)
+- **Feito:** a pedido do usuário, commit local da medição (`c035869`); o checador acusa Autor igual a Executor e Executor igual a Revisor; IMP-036 a IMP-038 pelo Qoder; CI provado com PR real; 16 pastas de teste apagadas do Temp.
+- **Verificado:** suíte do checador com casos ruins falhando e limpos passando; R7 PASS no navegador; no GitHub, o PR 1 foi barrado com um teste pulado (execução 51738214029) e passou sem ele (51738303519), depois fechado sem mesclar e com o ramo apagado.
+- **Kit:** lição "resposta perdida não é recusa" em executar-tarefa.
+- **Ficou para a próxima:** as 3 skills que faltam na conta (o usuário deixou de fora); push aguarda o usuário.
+- **Métrica:** 64 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).

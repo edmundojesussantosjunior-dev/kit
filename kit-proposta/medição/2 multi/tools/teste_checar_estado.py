@@ -383,6 +383,30 @@ class Testes(unittest.TestCase):
         r = subprocess.run([sys.executable, SCRIPT, self.dir, "--metrica"], capture_output=True, encoding="utf-8")
         self.assertIn("1 finding(s), 1 VERIFIED, 1 reabertura(s) antes do PASS", r.stdout)
 
+    def _papeis(self, status, autor, executor, revisor="—"):
+        return finding(status).replace("- **Executor:** E1 · S01",
+                                       f"- **Autor:** {autor}\n- **Executor:** {executor}\n- **Revisor:** {revisor}")
+
+    A, B = "general-purpose a1b2c3d4e5f60718 (S01)", "F2 (a99999999e5f60718)"
+
+    def test_quem_achou_nao_corrige(self):
+        cod, saida = self.rodar(blocos=self._papeis("REVIEW_PENDING", "F1 (a1b2c3d4e5f60718)", self.A))
+        self.assertIn("ERRO [IMPROVEMENT_LEDGER.md] IMP-001: Autor e Executor são a mesma instância", saida)
+        self.assertEqual(cod, 1, saida)
+
+    def test_quem_achou_e_corrigiu_no_passado_so_avisa(self):
+        saida = self.rodar(blocos=self._papeis("VERIFIED", self.A, self.A, self.B))[1]
+        self.assertIn("AVISO [IMPROVEMENT_LEDGER.md] IMP-001: Autor e Executor são a mesma instância", saida)
+
+    def test_quem_corrigiu_nao_revisa(self):
+        self.acusa("IMP-001: Executor e Revisor são a mesma instância",
+                   blocos=self._papeis("VERIFIED", self.B, "opencode · ses_xyz · S01", "opencode · ses_xyz · S02"))
+
+    def test_instancias_diferentes_do_mesmo_modelo_passam(self):
+        cod, saida = self.rodar(blocos=self._papeis("VERIFIED", "claude-opus-5-6 · a1 · S01", "claude-opus-5-6 · a2 · S01", self.B))
+        self.assertEqual(cod, 0, saida)
+        self.assertNotIn("mesma instância", saida)
+
     def test_metrica_nao_conta_o_cabecalho_como_atribuicao(self):
         self.rodar(blocos=finding("VERIFIED"))
         caminho = os.path.join(self.dir, "IMPROVEMENT_LEDGER.md")

@@ -42,7 +42,7 @@ Passa pelo kit (plano e régua) → desenvolve → tenta quebrar e corrige → c
 2. **O pior erro para o dia a dia passou por várias revisões.** "1.000" virava 1, e quem testou usou "1.500", que era recusado e escondia o defeito. Só apareceu quando alguém usou o sistema inteiro sem lista de itens.
 3. **Lição que fica só no projeto se perde.** O sistema simples já tratava o ponto como milhar. Isso ficou no plano dele, e o segundo sistema repetiu o erro. O kit agora procura lições também nas decisões.
 4. **Correção também cria defeito.** Uma delas abriu o laço entre abas; a revisão independente depois de cada correção se pagou.
-5. **O kit também tinha defeitos.** Quatro só apareceram por ser usado de verdade: acusava a si mesmo, criava um Ledger inválido, dizia `OK` sem ter o que comparar e contava uma delegação a mais na métrica (nos Diários de `2 multi/`, tire uma de cada total). Um continua aberto: o checador não percebe quando a mesma instância acha e corrige um defeito.
+5. **O kit também tinha defeitos.** Quatro só apareceram por ser usado de verdade: acusava a si mesmo, criava um Ledger inválido, dizia `OK` sem ter o que comparar e contava uma delegação a mais na métrica (nos Diários de `2 multi/`, tire uma de cada total). Um quinto foi corrigido depois: o checador não percebia quando a mesma instância acha e corrige um defeito.
 6. **O modo multiagente é caro.** Foram 33 delegações na execução do multi, e o limite de 5 horas acabou no meio da revisão final. Para sistema pequeno, o modo simples bastou: 3 sprints em 11 minutos.
 
 **Não verificado:** celular de verdade, leitor de tela, Linux e macOS; uso por várias pessoas em rede (o sistema só atende a própria máquina).
@@ -70,10 +70,19 @@ São 112,6 milhões de tokens, 93% deles releitura de contexto em cache, que é 
 
 **Onde economizar**
 
-1. Execução em outro modelo (Qoder, claude-omni, opencode): mexe em até 41% do gasto. Não foi medido aqui; o que se perde em defeitos precisa ser comparado.
+1. Execução em outro modelo (Qoder, claude-omni, opencode): mexe em até 41% do gasto. Primeira amostra abaixo.
 2. Menos conectores e plugins ligados na sessão que delega: baixa o custo fixo de todos os subagentes.
 3. Juntar correções pequenas da mesma parte num pedido só.
 4. Uma sessão por sprint, retomada pelo `STATE.md`, em vez de uma sessão para as quatro.
 5. Modo simples para sistema pequeno.
 
 A revisão independente é a última que eu cortaria: custou 23% e achou o que os testes não pegavam.
+
+## Primeira amostra com outro modelo (S05 do multi, 25/12)
+
+Os três ajustes adiados foram ao Qoder: seis pedidos, um arquivo cada, em cópia isolada, com revisão no Claude.
+
+- **Tempo:** de 12 a 81 segundos por pedido. Todos os diffs foram aplicados sem mudar uma linha.
+- **Defeitos:** dois dos três ajustes voltaram da revisão (saldo antigo ao fechar durante o envio; aviso falso ao mudar o próprio papel). Nos dois, o Qoder fez o que foi pedido: o caso faltava no pedido, escrito pela coordenadora. Os testes passavam com os dois defeitos.
+- **Custo:** o Qoder usa os créditos da conta dele, não medidos aqui. A coordenação e a revisão continuaram no Claude.
+- **Limite:** são ajustes pequenos. Não diz como ele se sai numa parte inteira do sistema.
