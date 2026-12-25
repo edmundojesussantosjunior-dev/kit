@@ -32,7 +32,7 @@ Nada.
 
 - Homologar as telas novas pelo `HOMOLOGACAO.md` (C12).
 - Conferir as premissas D13 (mapa da importação), D14 (conta da reposição) e D20 (o que não segue da skill de design e por quê).
-- Pedir o commit, se quiser.
+- Pedir push e tag, se quiser.
 
 ## Bloqueios e riscos ativos
 
@@ -40,7 +40,7 @@ Nada.
 
 ## Não confiar sem checar
 
-- Tudo da S06 está sem commit.
+- No commit `626f505`, só local: sem push e sem tag; a `v2.9` publicada não tem estas mudanças.
 - A trava FR13 prova que a peça existe no arquivo, não que ficou igual ao padrão.
 - O ensaio de publicação foi feito por quem escreveu o manual.
 - Celular real, leitor de tela, Linux e macOS não foram testados.

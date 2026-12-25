@@ -22,7 +22,7 @@ Justificar o kit inteiro num sistema real: usar as 10 skills no Estoque, levanta
 
 ## Próxima ação
 
-Nenhuma sem o usuário: homologar o Estoque (`medição/2 multi/HOMOLOGACAO.md`), conferir as divergências de design (D20 do Estoque) e pedir o commit.
+Nenhuma sem o usuário: homologar o Estoque (`medição/2 multi/HOMOLOGACAO.md`), conferir as divergências de design (D20 do Estoque) e pedir push e tag.
 
 ## Em andamento (pode estar incompleto)
 
@@ -33,7 +33,7 @@ Nenhuma sem o usuário: homologar o Estoque (`medição/2 multi/HOMOLOGACAO.md`)
 ## Aguardando o usuário
 
 - Homologação do Estoque e premissas D13, D14 e D20 de lá.
-- Commit das mudanças, se quiser.
+- Push e tag, se quiser.
 
 ## Bloqueios e riscos ativos
 
@@ -41,7 +41,7 @@ Nenhuma sem o usuário: homologar o Estoque (`medição/2 multi/HOMOLOGACAO.md`)
 
 ## Não confiar sem checar
 
-- Todas as mudanças desta sessão estão sem commit; a `v2.9` publicada não as tem.
+- No commit `626f505`, só local: sem push e sem tag; a `v2.9` publicada não tem estas mudanças.
 - A regra `padrao-de-tela` só foi usada no Estoque, e prova que a peça existe, não que ficou bonita.
 - Peças do padrão foram listadas por quem escreveu a regra; nenhum outro agente comparou com o texto das seções.
 - Skills de dados e publicação: usadas num sistema só, com SQLite.
