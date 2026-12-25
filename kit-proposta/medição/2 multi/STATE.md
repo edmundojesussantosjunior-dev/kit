@@ -7,7 +7,7 @@
 - **Atualizado em:** 2026-12-25 20:48
 - **Sessão:** S06
 - **Modo:** MULTIAGENTE
-- **Estado:** AGUARDANDO_USUARIO
+- **Estado:** AGUARDANDO_USUÁRIO
 
 ## Objetivo
 
