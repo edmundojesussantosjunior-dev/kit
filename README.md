@@ -36,6 +36,7 @@ Mantém a base da 1.0 e acrescenta:
   - `proteger-sistema`: entradas de fora, login, segredos, dependências;
   - `padrao-design-sistemas`: regras concretas de tela para claro, escuro e celular, com catálogo de componentes e tela de validação.
 - **Checador mais rigoroso**: acusa datas inválidas, histórico apagado, findings repetidos, arquivo de controle fora do git, arquivo citado no `STATE.md` que não existe e arquivo do kit acima do orçamento de tamanho. Tem testes em `tools/teste_*.py`.
+- **Protocolos por área** (`templates/protocolos/`): modelos de regras de backend, banco, API, front e segurança, cada uma com a forma de verificar. O projeto copia só os que usa.
 - **Modo leve**: um pedido que só pergunta ou lê não passa pela rotina completa de início.
 - **Arquivos de controle versionados**: `STATE.md`, `PLAN.md`, ledger e `CONSTRAINTS.md` vão para o git junto com o código.
 - **Evolução no fechamento**: a cada fim de sessão, o que se aprendeu e serve para qualquer projeto entra nas skills e nos checadores, com teto de tamanho para o kit não engordar.

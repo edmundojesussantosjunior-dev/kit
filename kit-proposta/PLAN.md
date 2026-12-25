@@ -63,6 +63,7 @@
 | C44 | As lições das sprints estão em `kit/`, com checadores e testes OK | checar_estado + checar_mudancas + as duas suítes | ATENDIDO | suítes 42 e 45 OK e os dois checadores OK em 25/12; lições em executar, verificar, proteger, design, EVOLUIR_KIT, delegation-prompts e nos checadores |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 | C45 | Skill `testar-sistema` criada sem perder regra da `verificar-e-entregar` | comparação frase a frase com a versão do git; suítes; instalação numa cópia | ATENDIDO | 163 trechos conferidos: nenhuma regra perdida, 2 redações mudadas de propósito; suítes e checadores OK; 7 skills instaladas na cópia |
+| C46 | Cinco modelos de protocolo no kit, sem perder regra dos originais nem levar regra do Estoque | comparação por ID e leitura; suítes; projeto novo numa cópia | ATENDIDO | 47 regras, nenhuma faltando e todas com "Como verificar"; só BE5 perdeu a parte própria daquele projeto; suítes e checadores OK |
 
 ## 3. Decisões e premissas
 
@@ -85,6 +86,7 @@
 | D16 | Levantamento do custo da medição entra na fila, depois de fechar; Qoder, claude-omni e opencode são os candidatos para as próximas delegações. As duas revisões já começadas terminam nas mesmas instâncias | o limite de 5 horas acabou antes do esperado; retomar aproveita o que já foi lido | usuário (a fila e os modelos); sessão (terminar as duas) | 2026-12-25 | sim |
 | D4 | Telas sem modelo no Kan (tabela, erros, banner) são derivadas das regras existentes da skill, sem estilo novo | §16 da skill | sessão | 2026-12-24 | sim |
 | D17 | QA vira skill própria, `testar-sistema`: decide o que testar no plano e prova o teste na execução; `verificar-e-entregar` fica com a conferência final, inclusive do que não é sistema | as regras de teste estavam espalhadas e só eram lidas no fim | usuário | 2026-12-25 | sim |
+| D18 | Protocolos por área entram como modelos em `templates/protocolos/`, copiados só quando o projeto tem a área; não são skill nem vêm prontos no início | projeto pequeno não paga por eles, e os valores são de cada sistema | usuário (pedido) / sessão (forma) | 2026-12-25 | sim |
 
 ## 4. Etapas (micro-tarefas)
 
@@ -290,3 +292,10 @@
 - **Verificado:** C45. A comparação foi feita por quem moveu as regras, não por outro agente.
 - **Ficou para a próxima:** usar a skill num projeto; publicar e operar; protocolos por área como modelos. O usuário pediu commit e push, sem tag.
 - **Métrica:** 72 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
+
+### 2026-12-25 — S02 (protocolos por área)
+- **Feito:** a pedido do usuário, `templates/protocolos/` com backend, banco, API, front e segurança, tirados da medição; ligados em AGENTS, planejar, executar, verificar e no prompt de Execução. O de front ganhou a lição da resposta perdida.
+- **Decidido:** D18.
+- **Verificado:** C46.
+- **Ficou para a próxima:** usar os modelos num projeto, de preferência com outro banco; publicar e operar. O usuário pediu commit e push, sem tag.
+- **Métrica:** 75 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).

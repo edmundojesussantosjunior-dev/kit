@@ -43,6 +43,8 @@ Se o projeto tiver `CONSTRAINTS.md`, confira também a régua, que vale além do
 - rode os comandos de "Limites com número" e "Medido hoje" previstos para este momento e compare com o limite;
 - procure segredos no código (senha, token, chave) com os comandos do Passo 3 de `/proteger-sistema`: o checador só acusa os de formato conhecido.
 
+Se o projeto tiver `protocolos/`, confira cada regra das áreas tocadas pelo que a coluna "Como verificar" manda. Regra que ninguém conferiu vai para o que não foi verificado.
+
 Em trabalho de alto risco, passe a revisão para um agente separado, que não viu a produção, quando o ambiente permitir. Assim o trabalho não avalia a si mesmo.
 
 O que a revisão deve cobrir, segundo o que a prática mostrou:

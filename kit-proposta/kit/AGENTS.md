@@ -67,6 +67,7 @@ O teste: **uma sessão nova, só com o `STATE.md`, sabe qual é a próxima açã
 | `PLAN.md` | Objetivo, critérios, decisões, etapas, diário | Etapas e critérios no lugar; Diário só acrescenta |
 | `IMPROVEMENT_LEDGER.md` | Findings do modo multiagente | Só acrescenta; o `Resumo`, o `Status` de cada finding e o `Estado` das atribuições mudam no lugar, sempre com linha nova no Histórico |
 | `CONSTRAINTS.md` | Régua: piso, limites, exceções | Edições pontuais; afrouxar só com o usuário |
+| `protocolos/` (se houver) | Regras e contratos de backend, banco, API, front e segurança | Junto com o contrato que muda; afrouxar só com o usuário |
 | `templates/`, `tools/`, skills | O kit | Só no fechamento, via `EVOLUIR_KIT.md` |
 
 Quem escreve é a sessão principal (a coordenadora, no modo multiagente). Subagentes **nunca** editam arquivos de controle: devolvem relatórios e a coordenadora transcreve. Linha de histórico nunca é alterada: se estava errada, acrescente outra explicando. O detalhe do Ledger (o que muda no lugar e o que só acrescenta) está no §3 do protocolo.

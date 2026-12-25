@@ -101,6 +101,7 @@ Transforme o pedido em um objetivo verificável e em etapas, cada uma com a sua 
 
   Se esses arquivos já existem, a etapa é conferir se ainda valem. Cada etapa de tela seguinte cita os componentes do `DESIGN.md` que usa e não inventa cor nem tamanho fora dele.
 - **Skills de design, se o ambiente tiver.** Use uma skill de direção de arte e auditoria para gerar o `PRODUCT.md`, o `DESIGN.md` e auditar as telas; em sistemas, prefira o modo voltado a aplicações. Use uma skill de acabamento de interação só depois que a direção existe. Skills feitas para landing pages ou sites de marketing servem para essas páginas, não para as telas do sistema. Sem skills de design, siga o checklist acima à mão.
+- **Protocolos por área.** Sistema com banco, API, login ou mais de uma parte: copie de `templates/protocolos/` para `protocolos/` só os que se aplicam (`backend`, `banco`, `api`, `front`, `seguranca`) e ajuste-os antes da primeira etapa da área; adaptar é uma etapa do plano. Protocolo que já existe se edita, não se recopia. Programa pequeno de um arquivo não precisa deles.
 - Tela que surgir durante a trilha B (por exemplo, para testar um fluxo) é provisória: registre-a como etapa da trilha F para alinhar ao `DESIGN.md` depois.
 
 Para trabalho com mais de dois passos ou com arquivo no final, registre o plano em uma lista de tarefas visível ao usuário, se o ambiente tiver uma. A última tarefa da lista é sempre a verificação.

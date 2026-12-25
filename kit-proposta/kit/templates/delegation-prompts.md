@@ -105,6 +105,7 @@ O QUE FAZER:
 
 ARQUIVOS PERMITIDOS: <lista; cobre todos os itens do contrato>. Qualquer outro arquivo é proibido; se precisar dele, pare e relate.
 ISOLAMENTO: <worktree/branch, ou "você é o único executor nestes arquivos agora">
+PROTOCOLOS: <se houver: leia `protocolos/<área>.md` e cumpra as regras <IDs>; ou "n/a">
 LIMITES: <sem dependências novas / sem mudar interfaces públicas / prazo de tentativas etc.>
 
 <Se for retomada de um item órfão, inclua:>

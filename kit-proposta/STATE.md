@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-25 17:57
+- **Atualizado em:** 2026-12-25 18:02
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -15,14 +15,14 @@ Medir o kit em uso real: dois sistemas em TypeScript em `medição/`, um no modo
 
 ## Onde parei
 
-- **Etapa ou fase atual:** medição encerrada (C41 a C44), versão `v2.7` publicada e skill `testar-sistema` criada
+- **Etapa ou fase atual:** medição encerrada (C41 a C44), versão `v2.7` publicada e skill `testar-sistema` e protocolos por área criados
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** skill `testar-sistema` (C45)
+- **Última coisa concluída *e verificada*:** modelos em `kit/templates/protocolos/` (C46)
 
 ## Próxima ação
 
-Nenhuma sem o usuário. A versão atual é a tag `v2.7`; a skill `testar-sistema` entrou depois dela, sem tag.
+Nenhuma sem o usuário. A versão atual é a tag `v2.7`; a skill `testar-sistema` e os protocolos por área vieram depois dela, sem tag.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,7 +32,7 @@ Nenhuma sem o usuário. A versão atual é a tag `v2.7`; a skill `testar-sistema
 
 ## Aguardando o usuário
 
-- Se quer as outras duas lacunas: skill de publicar e operar; protocolos por área como modelos.
+- Se quer fechar a última lacuna principal: skill de publicar e operar.
 
 ## Bloqueios e riscos ativos
 
@@ -41,6 +41,7 @@ Nenhuma sem o usuário. A versão atual é a tag `v2.7`; a skill `testar-sistema
 ## Não confiar sem checar
 
 - Lição dos casos de falha em `kit/templates/delegation-prompts.md`: entrou na `v2.7` e ainda não foi usada numa delegação.
+- Protocolos por área: nasceram num sistema só, com SQLite, e os modelos ainda não foram usados.
 - Skill `testar-sistema`: ainda não usada num projeto, e a comparação das regras movidas não teve outro agente.
 - O Qoder foi medido só em ajustes pequenos.
 
