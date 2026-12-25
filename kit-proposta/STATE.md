@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-25 18:02
+- **Atualizado em:** 2026-12-25 18:04
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -15,14 +15,14 @@ Medir o kit em uso real: dois sistemas em TypeScript em `medição/`, um no modo
 
 ## Onde parei
 
-- **Etapa ou fase atual:** medição encerrada (C41 a C44), versão `v2.7` publicada e skill `testar-sistema` e protocolos por área criados
+- **Etapa ou fase atual:** medição encerrada (C41 a C44), skill `testar-sistema` e protocolos por área criados, versão `v2.8` pedida pelo usuário
 - **Iteração:** —
 - **Execução no Ledger:** —
 - **Última coisa concluída *e verificada*:** modelos em `kit/templates/protocolos/` (C46)
 
 ## Próxima ação
 
-Nenhuma sem o usuário. A versão atual é a tag `v2.7`; a skill `testar-sistema` e os protocolos por área vieram depois dela, sem tag.
+Nenhuma sem o usuário. A versão atual é a tag `v2.8`; o plano é usá-la no próximo projeto antes de criar a skill de publicar e operar.
 
 ## Em andamento (pode estar incompleto)
 

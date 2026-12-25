@@ -299,3 +299,4 @@
 - **Verificado:** C46.
 - **Ficou para a próxima:** usar os modelos num projeto, de preferência com outro banco; publicar e operar. O usuário pediu commit e push, sem tag.
 - **Métrica:** 75 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
+- **Versão:** o usuário pediu a `v2.8`, com a skill `testar-sistema` e os protocolos por área; o README passou a apontar para ela. CI verde no `f941159` (execução 51847570641).
