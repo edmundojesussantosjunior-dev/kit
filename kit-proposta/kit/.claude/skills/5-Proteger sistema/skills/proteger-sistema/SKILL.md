@@ -44,12 +44,13 @@ Use só as linhas que a mudança toca. Prefira o recurso pronto do framework a u
 | --- | --- |
 | Entrada de dados | Validada no servidor por formato, tamanho e valores permitidos. Validação na tela é conforto, não proteção |
 | Banco e comandos | Consulta com parâmetros; nunca texto do usuário colado em SQL, comando de sistema, script de CI ou `eval` |
-| Tela | Texto do usuário sai pelo escape automático do framework; nada de HTML cru sem limpeza |
+| Tela | Texto do usuário sai pelo escape automático do framework; nada de HTML cru sem limpeza. Em terminal e log, tire antes quebra de linha e caractere de controle: eles forjam uma linha falsa. Em CSV exportado, ponha apóstrofo antes de texto que começa com `=`, `+`, `-` ou `@`: a planilha o executaria como fórmula |
 | Permissão | Toda rota confere **quem é** e **se pode mexer neste registro**, no servidor |
 | Senha | Guardada com argon2id, scrypt ou bcrypt, por biblioteca conhecida; nunca em texto nem com hash simples |
 | Sessão | Cookie `httpOnly`, `secure` e `sameSite`, com validade; nada de token em `localStorage` |
-| Login | Limite de tentativas por conta e origem (valor usual: 10 erros em 15 minutos, depois `429`), com a tentativa contada **antes** de conferir a senha; usuário inexistente e senha errada têm a mesma mensagem e o mesmo cálculo de senha, para o tempo não revelar quem tem conta |
+| Login | Limite de tentativas por conta e origem (valor usual: 10 erros em 15 minutos, depois `429`), com a tentativa contada **antes** de conferir a senha; usuário inexistente e senha errada têm a mesma mensagem e o mesmo cálculo de senha, para o tempo não revelar quem tem conta. O limite vale em todo lugar que confere senha, como a troca de senha, com contagem própria para não travar a entrada. Quem esquece a senha precisa de um caminho de volta ao mesmo acesso, inclusive o único admin |
 | Conferir e depois gravar | Entre a checagem (limite, cadastro repetido, permissão) e a gravação, nenhuma espera (`await`, consulta, arquivo). Se houver, confira de novo logo antes de gravar. Teste com requisições ao mesmo tempo |
+| Tela aberta antes | Edição que grava o registro inteiro exige a versão que a pessoa leu e recusa a antiga. Sem isso, quem salva só o nome devolve o acesso que outro admin acabou de cortar |
 | Upload | Tipo permitido, tamanho máximo, nome gerado pelo sistema, guardado fora da pasta pública |
 | Endereço informado pelo usuário | Só destinos permitidos; bloqueie rede interna e redirecionamento |
 | Apagar ou mover arquivo | Resolva o caminho real, confirme que está **dentro** da pasta permitida e que não é a própria pasta. Na dúvida, recuse |
@@ -134,5 +135,6 @@ Uma linha por aprendizado provado em uso, no máximo 10. É atualizada a cada en
 - **Duas contas no mesmo navegador:** as abas dividem o cookie. A aba antiga mostrava uma pessoa e gravava na conta da outra. Entrar ou sair numa aba precisa atualizar as demais.
 - **Nome de arquivo no cabeçalho de download:** tirar aspas e quebras de linha fechava a injeção, mas um emoji no nome derrubava o download com erro 500. Use `filename*=UTF-8''` com o nome codificado e teste com acento, emoji e aspas.
 - **Texto de fora em script de CI:** o nome de um branch entrava direto no comando (`${{ … }}` dentro de `run:`), onde um nome com `$(…)` seria executado. Branch de origem, título e mensagem de commit são escritos por quem abre o PR: passe-os por variável de ambiente, use-a entre aspas e dê ao job só a permissão de que ele precisa.
+- **Limite de tamanho do envio:** responder "grande demais" com o envio em curso derrubava a conexão em 13 de 80 vezes, e a pessoa não via a mensagem. Passado o limite, descarte o que chega, responda no fim e dê prazo ao envio. Teste a memória usada, não só o status: guardar 300 MB e responder 413 passava em todos os testes. Limite também a quantidade: 64 KB em pedaços de 1 byte, abaixo do limite, viravam 65 mil objetos e derrubavam o servidor sem login; copie para um bloco só.
 
 <!-- Adaptado de "security-and-hardening", de addyosmani/agent-skills (licença MIT, © 2025 Addy Osmani). -->

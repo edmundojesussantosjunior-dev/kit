@@ -319,6 +319,16 @@ class Testes(unittest.TestCase):
         self.assertIn("agenda de contatos", state)
         self.assertNotIn("<", state)
 
+    def test_iniciar_projeto_multiagente_abre_a_execucao_e_passa(self):
+        r = self._iniciar("--modo", "MULTIAGENTE")
+        self.assertNotIn("ERRO", r.stdout + r.stderr)
+        self.assertIn("OK:", r.stdout)
+        with open(os.path.join(self.dir, "IMPROVEMENT_LEDGER.md"), encoding="utf-8") as f:
+            ledger = f.read()
+        self.assertRegex(ledger, r"\*\*Execução ativa:\*\* RUN-\d{8}-agenda\n")
+        self.assertRegex(ledger, r"\n## RUN-\d{8}-agenda\n")
+        self.assertNotIn("RUN-AAAAMMDD-slug", ledger)
+
     def test_iniciar_projeto_nao_sobrescreve(self):
         with open(os.path.join(self.dir, "PLAN.md"), "w", encoding="utf-8") as f:
             f.write("meu plano")
@@ -372,6 +382,19 @@ class Testes(unittest.TestCase):
         self.rodar(blocos=bloco)
         r = subprocess.run([sys.executable, SCRIPT, self.dir, "--metrica"], capture_output=True, encoding="utf-8")
         self.assertIn("1 finding(s), 1 VERIFIED, 1 reabertura(s) antes do PASS", r.stdout)
+
+    def test_metrica_nao_conta_o_cabecalho_como_atribuicao(self):
+        self.rodar(blocos=finding("VERIFIED"))
+        caminho = os.path.join(self.dir, "IMPROVEMENT_LEDGER.md")
+        with open(caminho, encoding="utf-8") as f:
+            texto = f.read().replace("**Execução ativa:** —", "**Execução ativa:** RUN-20260101-teste")
+        tabela = ("### Atribuições\n\n| Frente | Escopo | Tipo | ID | Sessão | Isolamento | Estado | Data |\n"
+                  "|---|---|---|---|---|---|---|---|\n| F1 | x | t | a1 | S01 | — | ENTREGUE | hoje |\n\n")
+        self.assertIn("### Findings", texto)
+        with open(caminho, "w", encoding="utf-8") as f:
+            f.write(texto.replace("### Findings", tabela + "### Findings", 1))
+        r = subprocess.run([sys.executable, SCRIPT, self.dir, "--metrica"], capture_output=True, encoding="utf-8")
+        self.assertIn("; 1 atribuição(ões)", r.stdout)
 
     def _escrever(self, caminho, texto):
         p = os.path.join(self.dir, caminho)

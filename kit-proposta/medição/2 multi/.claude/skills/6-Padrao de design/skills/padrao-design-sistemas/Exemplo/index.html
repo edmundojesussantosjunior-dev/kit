@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Validação — Padrão de Design de Sistemas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"] },
+    fontSize: { sm: "0.8rem" },
+    boxShadow: {
+      xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      "3xl-dark": "0px 16px 70px rgba(0,0,0,0.5)",
+      "3xl-light": "rgba(0,0,0,0.12) 0px 4px 30px, rgba(0,0,0,0.04) 0px 3px 17px, rgba(0,0,0,0.04) 0px 2px 8px, rgba(0,0,0,0.04) 0px 1px 1px"
+    },
+    colors: {
+      light: {50:"hsl(0 0% 98.8%)",100:"hsl(0 0% 97.3%)",200:"hsl(0 0% 95.3%)",300:"hsl(0 0% 92.9%)",400:"hsl(0 0% 91%)",500:"hsl(0 0% 88.6%)",600:"hsl(0 0% 85.9%)",700:"hsl(0 0% 78%)",800:"hsl(0 0% 44%)",900:"hsl(0 0% 44%)",950:"hsl(0 0% 35%)",1000:"hsl(0 0% 9%)"},
+      dark: {50:"#0e0e10",100:"#141416",200:"#1a1b1d",300:"#202123",400:"#27282b",500:"#2d2e31",600:"#38393d",700:"#4d4e53",800:"#7c8088",900:"#8f939b",950:"#d0d6e0",1000:"#f7f8f8"}
+    }
+  } }
+};
+</script>
+<style>
+  html { font-size: 14px; }
+  .pane { background: hsl(0 0% 97.3%); }
+  .dark.pane, .dark .pane { background: #0e0e10; }
+  .dark .pane { background:#141416 }
+</style>
+</head>
+<body class="font-sans antialiased bg-neutral-300">
+<div class="flex items-center justify-between px-4 py-2 text-sm">
+  <span class="font-semibold">Tela de validação — claro (esquerda) e escuro (direita). Cada lado é uma "janela" 1280×900.</span>
+  <button id="sw" class="rounded-md bg-light-1000 px-3 py-2 text-sm font-semibold text-light-50">Mostrar só um tema</button>
+</div>
+<div id="wrap" class="flex flex-wrap gap-4 p-4"></div>
+
+<template id="app">
+<div class="theme w-[1280px] shrink-0 overflow-hidden rounded-lg">
+<div class="relative flex h-[900px] bg-light-100 text-neutral-900 dark:bg-dark-100 dark:text-dark-1000 md:p-3">
+  <!-- SIDEBAR -->
+  <aside class="flex h-full w-64 flex-col justify-between bg-light-100 p-3 md:py-0 md:pl-0 dark:bg-dark-100">
+    <div>
+      <div class="flex h-[45px] items-center justify-between">
+        <h1 class="pl-2 text-[16px] font-bold tracking-tight text-neutral-900 dark:text-dark-1000">kan.bn</h1>
+        <button class="flex h-8 w-8 items-center justify-center rounded-md text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"><i data-i="sidebar" class="h-4 w-4"></i><span class="sr-only">Recolher</span></button>
+      </div>
+      <div class="mx-1 mb-4 border-b border-light-300 dark:border-dark-400"></div>
+      <div class="mb-3 flex items-center gap-1">
+        <button class="flex flex-1 items-center gap-2 rounded-md p-1.5 text-sm hover:bg-light-200 dark:hover:bg-dark-200">
+          <span class="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-700 text-xs font-bold text-white">A</span>
+          <span class="flex-1 truncate text-left font-medium">Acme Ltda</span><i data-i="chevdown" class="h-3 w-3 text-light-900 dark:text-dark-900"></i>
+        </button>
+        <button class="rounded-md p-1.5 text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"><i data-i="search" class="h-4 w-4"></i><span class="sr-only">Buscar</span></button>
+      </div>
+      <ul class="space-y-1">
+        <li><a class="group flex h-[34px] items-center justify-between rounded-md bg-light-200 p-1.5 text-sm leading-6 text-light-1000 dark:bg-dark-200 dark:text-dark-1000"><span class="flex items-center gap-x-3"><i data-i="boards" class="h-5 w-5"></i>Quadros</span><span class="inline-flex gap-1"><kbd class="rounded border border-light-600 px-1 text-[10px] dark:border-dark-600">G</kbd><kbd class="rounded border border-light-600 px-1 text-[10px] dark:border-dark-600">B</kbd></span></a></li>
+        <li><a class="flex h-[34px] items-center rounded-md p-1.5 text-sm leading-6 text-neutral-600 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"><span class="flex items-center gap-x-3"><i data-i="templates" class="h-5 w-5"></i>Modelos</span></a></li>
+        <li><a class="flex h-[34px] items-center rounded-md p-1.5 text-sm leading-6 text-neutral-600 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"><span class="flex items-center gap-x-3"><i data-i="users" class="h-5 w-5"></i>Membros</span></a></li>
+        <li><a class="flex h-[34px] items-center rounded-md p-1.5 text-sm leading-6 text-neutral-600 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"><span class="flex items-center gap-x-3"><i data-i="cog" class="h-5 w-5"></i>Configurações</span></a></li>
+      </ul>
+    </div>
+    <div class="space-y-1 pb-3">
+      <a class="flex h-[34px] items-center gap-x-3 rounded-md p-1.5 text-sm leading-6 text-neutral-600 dark:text-dark-900"><i data-i="sparkles" class="h-4 w-4"></i>Novidades</a>
+      <button class="flex w-full items-center gap-2 rounded-md p-1.5 text-sm hover:bg-light-200 dark:hover:bg-dark-200"><span class="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-700 text-[10px] font-bold text-white">MS</span>Maria Souza</button>
+    </div>
+  </aside>
+
+  <!-- PAINEL -->
+  <main class="relative h-full flex-1 overflow-y-auto rounded-lg border border-light-300 bg-light-50 dark:border-dark-300 dark:bg-dark-50">
+    <div class="m-auto max-w-[1100px] px-5 py-8 md:px-28 md:py-12">
+      <!-- Listagem -->
+      <div class="mb-6 flex items-center justify-between">
+        <h1 class="font-bold tracking-tight sm:text-base">Quadros</h1>
+        <div class="flex gap-2">
+          <button class="inline-flex items-center gap-1 rounded-md border border-light-600 bg-light-50 px-3 py-2 text-sm font-semibold text-light-1000 shadow-xs dark:border-dark-600 dark:bg-dark-300 dark:text-dark-1000"><i data-i="download" class="h-4 w-4"></i>Importar</button>
+          <button class="inline-flex items-center gap-1 rounded-md bg-light-1000 px-3 py-2 text-sm font-semibold text-light-50 shadow-xs dark:bg-dark-1000 dark:text-dark-50"><i data-i="plus" class="h-4 w-4"></i>Novo quadro</button>
+        </div>
+      </div>
+      <!-- Abas -->
+      <div class="mb-6 border-b border-light-300 dark:border-dark-300"><nav class="flex space-x-6">
+        <a class="border-b border-light-1000 px-0 pb-3 pt-2 text-xs font-medium text-light-1000 dark:border-dark-1000 dark:text-dark-1000">Ativos</a>
+        <a class="border-b border-transparent px-0 pb-3 pt-2 text-xs font-medium text-light-900 dark:text-dark-900">Arquivados</a>
+      </nav></div>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="rounded-lg bg-light-50 px-3 py-2 text-sm shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/5 dark:bg-dark-200 dark:ring-white/5">Roadmap 2027 <span class="ml-1 rounded-full px-2 py-1 text-[10px] font-medium text-neutral-600 ring-1 ring-inset ring-light-600 dark:text-dark-1000 dark:ring-dark-800">Público</span></div>
+        <!-- skeleton -->
+        <div class="h-9 animate-pulse rounded bg-light-300 dark:bg-dark-300"></div>
+        <div class="h-9 animate-pulse rounded bg-light-300 dark:bg-dark-300"></div>
+      </div>
+
+      <!-- Estado vazio -->
+      <div class="mt-6 flex h-40 flex-col items-center justify-center rounded-lg border border-dashed border-light-300 dark:border-dark-300">
+        <i data-i="boards" class="mb-2 h-6 w-6 text-light-800 dark:text-dark-800"></i>
+        <p class="mb-3 text-sm text-light-900 dark:text-dark-900">Nenhum quadro arquivado.</p>
+        <button class="rounded-md bg-light-1000 px-3 py-2 text-sm font-semibold text-light-50 shadow-xs dark:bg-dark-1000 dark:text-dark-50">Novo quadro</button>
+      </div>
+
+      <!-- Configurações -->
+      <h1 class="mb-4 mt-10 font-bold tracking-tight sm:text-base">Configurações</h1>
+      <div class="mb-2 border-b border-light-300 dark:border-dark-300"><nav class="flex space-x-6">
+        <a class="flex items-center gap-1.5 border-b border-light-1000 pb-3 pt-2 text-xs font-medium dark:border-dark-1000"><i data-i="user" class="h-4 w-4"></i>Conta</a>
+        <a class="flex items-center gap-1.5 border-b border-transparent pb-3 pt-2 text-xs font-medium text-light-900 dark:text-dark-900"><i data-i="group" class="h-4 w-4"></i>Workspace</a>
+        <a class="flex items-center gap-1.5 border-b border-transparent pb-3 pt-2 text-xs font-medium text-light-900 dark:text-dark-900"><i data-i="shield" class="h-4 w-4"></i>Permissões</a>
+        <a class="flex items-center gap-1.5 border-b border-transparent pb-3 pt-2 text-xs font-medium text-light-900 dark:text-dark-900"><i data-i="bolt" class="h-4 w-4"></i>Webhooks</a>
+      </nav></div>
+      <div class="divide-y divide-light-300 dark:divide-dark-300">
+        <div class="flex items-center justify-between gap-6 py-3"><div><p class="text-sm font-medium">Nome de exibição</p><p class="mt-1 max-w-[440px] text-xs text-light-900 dark:text-dark-900">Como você aparece para os membros.</p></div>
+          <div class="flex w-64 shrink-0 flex-col gap-1"><input value="Maria" class="block w-full rounded-md border-0 bg-transparent py-1.5 text-sm ring-1 ring-inset ring-light-600 focus:ring-2 focus:ring-light-700 dark:ring-dark-600 dark:focus:ring-dark-700"><span class="text-xs text-red-500">Mínimo de 3 caracteres.</span></div></div>
+        <div class="flex items-center justify-between gap-6 py-3"><div><p class="text-sm font-medium">Idioma</p><p class="mt-1 max-w-[440px] text-xs text-light-900 dark:text-dark-900">Idioma da interface.</p></div>
+          <button class="relative w-64 shrink-0 rounded-lg bg-light-50 py-2 pl-3 pr-10 text-left text-sm shadow-xs ring-1 ring-light-300 dark:bg-dark-50 dark:ring-dark-300">Português (Brasil)<i data-i="chevdown" class="absolute right-3 top-2 h-4 w-4 text-light-900 dark:text-dark-900"></i></button></div>
+        <div class="flex items-center justify-between gap-6 py-3"><div><p class="text-sm font-medium">Notificações por e-mail</p><p class="mt-1 max-w-[440px] text-xs text-light-900 dark:text-dark-900">Receba um resumo diário.</p></div>
+          <div class="flex items-center gap-6"><span class="relative inline-flex h-4 w-6 shrink-0 rounded-full border-2 border-transparent bg-indigo-600"><span class="inline-block h-3 w-3 translate-x-2 rounded-full bg-white shadow-sm"></span></span><span class="relative inline-flex h-4 w-6 shrink-0 rounded-full border-2 border-transparent bg-light-800 dark:bg-dark-800"><span class="inline-block h-3 w-3 rounded-full bg-white shadow-sm"></span></span></div></div>
+        <div class="flex items-center justify-between gap-6 py-3"><div><p class="text-sm font-medium">Mostrar arquivados</p><p class="mt-1 max-w-[440px] text-xs text-light-900 dark:text-dark-900">Exibe quadros arquivados na lista.</p></div>
+          <div class="flex gap-3"><input type="checkbox" checked class="h-[14px] w-[14px] appearance-none rounded-[4px] border border-light-500 bg-transparent text-indigo-600 checked:bg-indigo-600 focus:ring-0 dark:border-dark-500"><input type="checkbox" class="h-[14px] w-[14px] rounded-[4px] border border-light-500 bg-transparent focus:ring-0 dark:border-dark-500"></div></div>
+      </div>
+
+      <!-- Botões -->
+      <h2 class="mb-3 mt-10 text-sm font-semibold">Botões — variantes × tamanhos</h2>
+      <div class="space-y-3" data-buttons></div>
+    </div>
+
+    <!-- Dropdown aberto (menu do usuário, abre para cima) -->
+    <div class="absolute bottom-3 left-3 w-56 rounded-md border border-light-200 bg-white p-1 shadow-lg ring-1 ring-black/5 dark:border-dark-400 dark:bg-dark-300">
+      <p class="px-2.5 py-1.5 text-xs text-light-900 dark:text-dark-900">maria@acme.com.br</p>
+      <a class="flex items-center gap-2 rounded-[5px] px-2.5 py-1.5 text-xs text-neutral-900 dark:text-dark-950">Sistema</a>
+      <a class="flex items-center gap-2 rounded-[5px] bg-light-200 px-2.5 py-1.5 text-xs text-neutral-900 dark:bg-dark-400 dark:text-dark-950">Claro<i data-i="check" class="ml-auto h-3 w-3"></i></a>
+      <a class="flex items-center gap-2 rounded-[5px] px-2.5 py-1.5 text-xs text-neutral-900 dark:text-dark-950">Escuro</a>
+      <div class="my-1 border-t border-light-200 dark:border-dark-400"></div>
+      <a class="flex items-center gap-2 rounded-[5px] px-2.5 py-1.5 text-xs text-neutral-900 dark:text-dark-950"><i data-i="logout" class="h-3 w-3 text-light-900 dark:text-dark-900"></i>Sair</a>
+    </div>
+  </main>
+
+  <!-- Modal aberto -->
+  <div class="absolute inset-0 z-10 bg-light-50/40 dark:bg-dark-50/60"></div>
+  <div class="absolute inset-x-0 top-0 z-20 flex justify-center">
+    <div class="mt-[12vh] w-full max-w-[550px] rounded-xl border border-light-600 bg-white shadow-3xl-light dark:border-dark-600 dark:bg-dark-100 dark:shadow-3xl-dark dark:ring-1 dark:ring-white/10">
+      <div class="flex items-center justify-between px-5 pb-4 pt-5"><h2 class="text-sm font-semibold">Novo quadro</h2><button class="rounded-md p-1 text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"><i data-i="x" class="h-4 w-4"></i><span class="sr-only">Fechar</span></button></div>
+      <div class="flex flex-col gap-4 px-5">
+        <div class="flex flex-col gap-1"><label class="text-sm font-medium">Nome</label><input placeholder="Ex.: Roadmap" class="block w-full rounded-md border-0 bg-transparent py-1.5 text-sm ring-1 ring-inset ring-light-600 dark:ring-dark-600"></div>
+        <div class="flex flex-col gap-1"><label class="text-sm font-medium">Descrição</label><textarea class="block min-h-[70px] w-full rounded-md border-0 bg-transparent px-3 py-1.5 text-sm ring-2 ring-inset ring-light-700 dark:ring-dark-700"></textarea></div>
+        <div class="flex gap-2"><button class="flex items-center gap-1 rounded-md px-2 py-1 text-xs text-light-900 ring-1 ring-inset ring-light-500 hover:bg-light-200 dark:text-dark-900 dark:ring-dark-500"><i data-i="tag" class="h-3.5 w-3.5"></i>Etiquetas</button></div>
+      </div>
+      <div class="mt-5 flex justify-end space-x-4 border-t border-light-400 px-5 py-4 dark:border-dark-400">
+        <button class="rounded-md border border-light-600 bg-light-50 px-3 py-2 text-sm font-semibold text-light-1000 shadow-xs dark:border-dark-600 dark:bg-dark-300 dark:text-dark-1000">Cancelar</button>
+        <button class="rounded-md bg-light-1000 px-3 py-2 text-sm font-semibold text-light-50 shadow-xs dark:bg-dark-1000 dark:text-dark-50">Criar quadro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="absolute bottom-6 right-6 z-30 w-full max-w-[350px] rounded-xl border border-light-400 bg-light-50 shadow-lg dark:border-dark-300 dark:bg-dark-100">
+    <div class="relative flex items-start p-4"><i data-i="checkcircle" class="mt-1 h-5 w-5 shrink-0 text-green-400"></i>
+      <div class="ml-3 flex-1 pt-0.5"><p class="text-[12px] font-bold text-neutral-900 dark:text-dark-950">Quadro criado</p><p class="mt-1 text-[12px] text-neutral-500 dark:text-dark-900">"Roadmap 2027" foi criado com sucesso.</p></div>
+      <button class="absolute right-3 top-3 rounded-md p-1 hover:bg-light-100 dark:hover:bg-dark-200"><i data-i="x" class="h-4 w-4 text-dark-900"></i></button></div>
+  </div>
+</div>
+</div>
+</template>
+
+<script>
+const P = {
+ sidebar:'M3.75 5.25h16.5v13.5H3.75zM9 5.25v13.5',
+ chevdown:'m19.5 8.25-7.5 7.5-7.5-7.5',
+ search:'m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z',
+ boards:'M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v12a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18V6ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v6A2.25 2.25 0 0 1 18 14.25h-2.25a2.25 2.25 0 0 1-2.25-2.25V6Z',
+ templates:'M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5',
+ users:'M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z',
+ cog:'M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+ sparkles:'M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z',
+ download:'M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3',
+ plus:'M12 6v12m6-6H6',
+ user:'M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z',
+ group:'M2.25 7.125C2.25 6.504 2.754 6 3.375 6h6c.621 0 1.125.504 1.125 1.125v3.75c0 .621-.504 1.125-1.125 1.125h-6a1.125 1.125 0 0 1-1.125-1.125v-3.75ZM14.25 8.625c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v8.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 0 1-1.125-1.125v-8.25ZM3.75 16.125c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125h-5.25a1.125 1.125 0 0 1-1.125-1.125v-2.25Z',
+ shield:'M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z',
+ bolt:'m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z',
+ check:'m4.5 12.75 6 6 9-13.5',
+ logout:'M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9',
+ x:'M6 18 18 6M6 6l12 12',
+ tag:'M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z M6 6h.008v.008H6V6Z',
+ checkcircle:'M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z'
+};
+function btns(){
+  const v={primary:'bg-light-1000 text-light-50 dark:bg-dark-1000 dark:text-dark-50',
+    secondary:'border border-light-600 bg-light-50 text-light-1000 dark:border-dark-600 dark:bg-dark-300 dark:text-dark-1000',
+    ghost:'bg-none text-light-1000 shadow-none hover:bg-light-300 dark:text-dark-1000 dark:hover:bg-dark-200',
+    danger:'bg-red-600 text-white'};
+  const s={xs:'text-xs px-2 py-1',sm:'text-xs',md:'',lg:'py-[0.65rem]'};
+  const ic={xs:'h-6 w-6',sm:'h-8 w-8',md:'h-9 w-9',lg:'h-10 w-10'};
+  return Object.entries(v).map(([k,c])=>`<div class="flex items-center gap-2"><span class="w-20 text-xs text-light-900 dark:text-dark-900">${k}</span>`+
+   Object.entries(s).map(([sz,sc])=>`<button class="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold shadow-xs ${c} ${sc}"><i data-i="plus" class="h-4 w-4"></i>${sz}</button>`).join('')+
+   Object.entries(ic).map(([sz,cc])=>`<button class="inline-flex items-center justify-center rounded-md shadow-xs ${c} ${cc}"><i data-i="plus" class="h-4 w-4"></i></button>`).join('')+
+   `<button disabled class="rounded-md px-3 py-2 text-sm font-semibold opacity-60 ${c}">desab.</button></div>`).join('');
+}
+function render(){
+  const wrap=document.getElementById('wrap'); const t=document.getElementById('app');
+  ['light','dark'].forEach(m=>{const n=t.content.cloneNode(true); const root=n.querySelector('.theme'); if(m==='dark') root.classList.add('dark'); root.dataset.mode=m; wrap.appendChild(n);});
+  document.querySelectorAll('[data-buttons]').forEach(e=>e.innerHTML=btns());
+  document.querySelectorAll('i[data-i]').forEach(i=>{const svg=`<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="${i.className}"><path stroke-linecap="round" stroke-linejoin="round" d="${P[i.dataset.i]}"/></svg>`; i.outerHTML=svg;});
+}
+render();
+const q=new URLSearchParams(location.search).get('mode');
+function only(m){document.querySelectorAll('.theme').forEach(e=>e.style.display=(!m||e.dataset.mode===m)?'':'none');}
+if(q) only(q);
+let st=0; document.getElementById('sw').onclick=()=>{st=(st+1)%3; only([null,'light','dark'][st]);};
+</script>
+</body>
+</html>

@@ -321,6 +321,30 @@ class Execucao(Base):
         self.limpo()
 
     # Os segredos falsos são montados em partes para este arquivo não ser confundido com um vazamento.
+    def copiar_kit(self, destino):
+        origem = os.path.dirname(AQUI)
+        sem_cache = shutil.ignore_patterns("__pycache__")
+        for pasta in ("tools", "templates", ".claude"):
+            if os.path.isdir(os.path.join(origem, pasta)):
+                shutil.copytree(os.path.join(origem, pasta), os.path.join(self.dir, destino, pasta),
+                                ignore=sem_cache, dirs_exist_ok=True)
+
+    def test_kit_recem_copiado_nao_acusa_a_si_mesmo(self):
+        self.gravar("src/a.ts", "const a = 1;\n")
+        self.commit()
+        self.copiar_kit(".")
+        self.limpo()
+
+    def test_kit_copiado_numa_subpasta_nao_acusa_a_si_mesmo(self):
+        self.commit()
+        self.copiar_kit("apps/loja com espaço")
+        self.limpo()
+
+    def test_ignorar_o_kit_nao_esconde_o_codigo_vizinho(self):
+        self.commit()
+        self.gravar("apps/loja/tools/gerar.py", "x = 1  # noqa\n")
+        self.acusa("verificador-silenciado", "apps/loja/tools/gerar.py:1")
+
     def test_segredo_com_formato_conhecido(self):
         self.commit()
         falsos = {"a.mjs": "sk-" + "x1" * 16, "b.py": "AKIA" + "ABCDEFGH12345678", "c.json": "ghp_" + "a1" * 18,
@@ -346,6 +370,24 @@ class Execucao(Base):
                                  "const id = 'risk-assessment-for-the-new-project';\nconst senha = form.senha.value;\n")
         self.gravar("docs/uso.md", "Use `sk-...` ou `ghp_<sua chave>` no arquivo `.env`.\n")
         self.limpo()
+
+    def test_ok_diz_quanto_conferiu_e_avisa_quando_nao_ha_o_que_comparar(self):
+        self.commit()
+        self.assertIn("AVISO nenhuma mudança para conferir", self.limpo())
+        self.gravar("src/a.py", "x = 1\ny = 2\n")
+        saida = self.limpo()
+        self.assertIn("1 arquivo(s) mudado(s)", saida)
+        self.assertNotIn("nenhuma mudança", saida)
+
+    def test_campo_de_numero_do_navegador_e_so_aviso(self):
+        self.commit()
+        self.gravar("web/a.html", '<p>oi</p>\n<input type="number" min="0">\n<input type="number">\n')
+        self.gravar("web/b.tsx", "x = <input type={'number'} />;\n")
+        self.gravar("src/esquema.ts", 'const e = { type: "number" };\nconst t = typeof v === "number";\n')
+        saida = self.limpo()
+        self.assertEqual(saida.count("[campo-numero]"), 2, saida)
+        self.assertIn("AVISO [campo-numero] web/a.html:2", saida)
+        self.assertIn("AVISO [campo-numero] web/b.tsx:1", saida)
 
 
 if __name__ == "__main__":

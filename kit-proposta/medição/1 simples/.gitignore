@@ -1,0 +1,7 @@
+# Gerados pelos checadores do kit; não versionar.
+__pycache__/
+*.pyc
+.checkpoint/
+node_modules/
+# dados pessoais de quem usa
+gastos.json*

@@ -18,6 +18,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -42,6 +43,22 @@ def gravar(destino, texto):
     with open(destino, "w", encoding="utf-8", newline="\n") as f:
         f.write(texto)
     print(f"criado: {os.path.basename(destino)}")
+
+
+def abrir_execucao(ledger, a, hoje, hora):
+    """Troca os campos do modelo de execução pelos reais, para o Ledger já nascer coerente com o STATE."""
+    sem_acento = unicodedata.normalize("NFKD", a.nome.split(":")[0]).encode("ascii", "ignore").decode().lower()
+    slug = "-".join(re.findall(r"[a-z0-9]+", sem_acento)[:3]) or "projeto"
+    ledger = ledger.replace("RUN-AAAAMMDD-slug", f"RUN-{hoje.replace('-', '')}-{slug}")
+    ledger = re.sub(r"(\*\*Execução ativa:\*\* ).*", rf"\g<1>RUN-{hoje.replace('-', '')}-{slug}", ledger, count=1)
+    ledger = re.sub(r"(\*\*Fase / iteração:\*\* ).*", r"\1preparação (§2 do protocolo), iteração 0", ledger, count=1)
+    ledger = ledger.replace("IMP-<NNN>", "IMP-001", 1).replace("| <IDs> |\n", "| — |\n")
+    ledger = ledger.replace("EM_ANDAMENTO | PAUSADA | CONCLUÍDA | CONCLUÍDA_COM_DEFERRED | CANCELADA", "EM_ANDAMENTO", 1)
+    ledger = ledger.replace("S<NN>, …", "S01", 1).replace("<como o usuário pediu>", a.pedido, 1)
+    ledger = re.sub(r"\| S<NN> \| <ex\.: Agent>.*", "| S01 | — | — | — | ainda não verificados: preencher antes de delegar |", ledger, count=1)
+    ledger = re.sub(r"\n\| F1 \| <escopo>.*", "", ledger, count=1)
+    ledger = re.sub(r"\n\| 1 \| <data> \| <IDs>.*", "", ledger, count=1)
+    return ledger.replace("<data real>", hora, 1).replace("<data real>", hora, 1).replace("| <data> | — |", f"| {hoje} | — |", 1)
 
 
 def main():
@@ -97,8 +114,8 @@ def main():
     gravar(os.path.join(raiz, "STATE.md"), state)
     gravar(os.path.join(raiz, "CONSTRAINTS.md"), regua)
     if a.modo == "MULTIAGENTE":
-        gravar(os.path.join(raiz, "IMPROVEMENT_LEDGER.md"), ler_modelo("ledger.md"))
-        print("O Ledger veio do template: abra a execução nele (§3 do protocolo) antes de delegar.")
+        gravar(os.path.join(raiz, "IMPROVEMENT_LEDGER.md"), abrir_execucao(ler_modelo("ledger.md"), a, hoje, hora))
+        print("Execução aberta no Ledger: preencha os mecanismos de delegação (§2.4 do protocolo) antes de delegar.")
 
     checador = os.path.join(KIT, "tools", "checar_estado.py")
     if os.path.exists(checador) and shutil.which(sys.executable or "python"):

@@ -1,7 +1,7 @@
 # PLAN — Padrão de design de sistemas: cobrir as telas que faltam
 
 - **Criado em:** 2026-12-24
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 
 > As seções são atualizadas no lugar, exceto o **Diário**, que só recebe acréscimos (a entrada mais recente fica no fim).
 > Critérios e decisões registrados aqui não mudam em silêncio: mudar exige registro em "Decisões" com o motivo.
@@ -57,6 +57,10 @@
 | C38 | O checador avisa regra duplicada entre arquivos do kit que o mesmo leitor lê junto, sem reprovar | teste_checar_estado + duplicata plantada no kit real | ATENDIDO | 5 testes; 40/40; a duplicata plantada no EVOLUIR_KIT foi apontada com arquivo e linha; kit sem avisos |
 | C39 | O CI roda no GitHub Actions de verdade, passa no que está certo e reprova o que está errado | execução no GitHub + passos do workflow num clone com erro plantado | ATENDIDO | execução 51668808674 verde em 11 s (commit 4e4e980); no clone, teste pulado reprova em push, PR e push sem commit anterior; STATE quebrado e teste falhando também reprovam |
 | C40 | As três lições do CI e do enxugamento estão no kit, cada uma no arquivo lido na hora em que serve | leitura + checar_estado (teto e regra duplicada) | ATENDIDO | verificar-e-entregar ("Teste o teste"), proteger-sistema (tabela e prática, 8 de 10 linhas), EVOLUIR_KIT ("Encurtou, juntou ou moveu regras?") |
+| C41 | `medição/1 simples`: sistema pequeno em TypeScript feito no modo simples, em sprints, com testes e tipos conferidos | testes + tsc + uso real pela linha de comando | ATENDIDO | 3 sprints (19:52 a 20:03); 34 testes e tipos OK; cópia limpa abre; ver `medição/LEIA.md` |
+| C42 | `medição/2 multi`: sistema com SQLite, API e front em TypeScript, no modo multiagente, com protocolos de backend, banco, API, front e segurança | testes + tsc + navegador + Ledger com revisão independente | ATENDIDO | 4 sprints; 155 testes, 29 ocultos, tipos; Ledger com 41 findings (33 VERIFIED, 3 DEFERRED, 5 REJECTED); revisão final APTA nas duas metades |
+| C43 | Cada sprint fecha o ciclo kit → desenvolve e corrige → aprende, com defeitos e lição registrados | leitura de `medição/LEIA.md` | ATENDIDO | `medição/LEIA.md`: 7 sprints, com defeitos, quem achou e lição |
+| C44 | As lições das sprints estão em `kit/`, com checadores e testes OK | checar_estado + checar_mudancas + as duas suítes | ATENDIDO | suítes 42 e 45 OK e os dois checadores OK em 25/12; lições em executar, verificar, proteger, design, EVOLUIR_KIT, delegation-prompts e nos checadores |
 | C5 | AGENTS.md e as skills planejar-tarefa e verificar-e-entregar acionam `padrao-design-sistemas`; a rodada de evolução do fim de sessão a confere | leitura + `python tools/checar_estado.py` OK | ATENDIDO | AGENTS.md (tabela de situações + fim de sessão), planejar-tarefa (trilha F), verificar-e-entregar (tela de sistema), templates/plan.md (linha do Diário) |
 
 ## 3. Decisões e premissas
@@ -73,6 +77,11 @@
 | D9 | O pacote copiável fica em `kit/`; a raiz do kit-proposta é a oficina (regras curtas, STATE/PLAN/CONSTRAINTS do kit) e `exemplo/` mostra um uso real. Os checadores acham a oficina sozinhos | avaliação do Codex (ponto 3): quem copiava a pasta levava a memória do kit | usuário (pediu a implementação) | 2026-12-24 | sim |
 | D10 | O hook de pre-commit é instalado por comando (`instalar_hook.py`) e só com o sim do usuário; não substitui hook alheio; `--no-verify` é decisão do usuário | é configuração persistente do repositório | sessão (premissa) | 2026-12-24 | sim |
 | D11 | Teto do AGENTS.md sobe de 20 mil para 24 mil caracteres | estava em 19.997; subir o teto é decisão do usuário | usuário | 2026-12-24 | sim |
+| D12 | Pastas `medição/1 simples` e `medição/2 multi`, com os nomes do usuário, cada uma com sua cópia de `kit/`; "multi" = modo MULTIAGENTE | pedido do usuário; é o uso real do kit | usuário (modo: leitura da sessão) | 2026-12-24 | sim |
+| D13 | Sem commit (não foi pedido) e sem repositório git dentro de `medição/`: entre sprints, fotos num git temporário fora do projeto servem de base ao checador | repositório dentro de repositório não entra no commit do usuário | sessão | 2026-12-24 | sim |
+| D14 | TypeScript e tipos do Node como dependência de desenvolvimento, do cache local do npm, sem baixar nada; em produção, só o Node | o usuário pediu TypeScript | sessão | 2026-12-24 | sim |
+| D15 | A medição não tem grupo de controle: relata o que o kit pegou, deixou passar e custou, não que ele "melhora" o resultado | honestidade da medida | sessão | 2026-12-24 | sim |
+| D16 | Levantamento do custo da medição entra na fila, depois de fechar; Qoder, claude-omni e opencode são os candidatos para as próximas delegações. As duas revisões já começadas terminam nas mesmas instâncias | o limite de 5 horas acabou antes do esperado; retomar aproveita o que já foi lido | usuário (a fila e os modelos); sessão (terminar as duas) | 2026-12-25 | sim |
 | D4 | Telas sem modelo no Kan (tabela, erros, banner) são derivadas das regras existentes da skill, sem estilo novo | §16 da skill | sessão | 2026-12-24 | sim |
 
 ## 4. Etapas (micro-tarefas)
@@ -248,3 +257,15 @@
 - **Métrica:** 38 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
 - **Depois:** o usuário pediu commit e push das três lições; sem tag nova.
 - **Versão:** o usuário pediu a `v2.5`, com as três lições; o README passou a apontar para ela. CI verde no `66040b7` (execução 51680200189).
+
+### 2026-12-24 — S02 (medição: dois sistemas feitos com o kit)
+- **Pedido:** pasta `medição` com "1 simples" (sistema pequeno, modo simples) e "2 multi" (mais robusto, SQLite, protocolos de backend, banco, API, front e segurança), ambos em TypeScript; em sprints, sempre kit → desenvolve e corrige → aprende → próxima.
+- **Decidido:** D12 a D15.
+
+### 2026-12-25 — S02 (medição encerrada)
+- **Feito:** quatro sprints de `medição/2 multi`; conclusões e custo em `medição/LEIA.md`.
+- **Verificado:** C41 a C44.
+- **Kit:** aviso de campo numérico e contagem de arquivos conferidos em `checar_mudancas.py`; lições de número em português, envio em pedaços, senha esquecida, cópia de segurança, decisão como lição e custo fixo por instância.
+- **Decidido:** D16.
+- **Ficou para a próxima:** comparar outros modelos na execução; as 3 skills que faltam na conta; CI com PR aberto; commit aguarda o usuário.
+- **Métrica:** 59 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).

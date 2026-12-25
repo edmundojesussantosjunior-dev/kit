@@ -1,0 +1,22 @@
+{
+  "name": "estoque",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "iniciar": "npm run -s front && node src/principal.ts iniciar",
+    "criar-admin": "node src/principal.ts criar-admin",
+    "nova-senha": "node src/principal.ts nova-senha",
+    "copia": "node src/principal.ts copia",
+    "front": "tsc -p web",
+    "test": "node --test \"testes/*.test.ts\"",
+    "tipos": "tsc --noEmit && tsc -p web --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3"
+  }
+}

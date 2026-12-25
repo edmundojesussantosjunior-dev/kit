@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estoque</title>
+  <!-- Sem "defer": aplica o tema guardado antes da primeira pintura. -->
+  <script src="/dist/tema.js"></script>
+  <link rel="stylesheet" href="/estilo.css">
+  <script type="module" src="/dist/principal.js"></script>
+</head>
+<body>
+  <div id="moldura" class="moldura" hidden>
+    <header id="barra" class="barra">
+      <button id="abrir-menu" class="botao-icone" type="button" aria-expanded="false" aria-controls="menu"><span class="so-leitor">Abrir menu</span></button>
+      <span class="marca">Estoque</span>
+    </header>
+    <div id="fundo-do-menu" class="fundo-do-menu" hidden></div>
+    <div id="menu" class="menu">
+      <div class="menu-topo">
+        <span class="marca">Estoque</span>
+        <button id="fechar-menu" class="botao-icone so-celular" type="button"><span class="so-leitor">Fechar menu</span></button>
+      </div>
+      <nav aria-label="Principal"><ul id="itens-do-menu" class="menu-itens"></ul></nav>
+      <div class="menu-rodape">
+        <p class="menu-pessoa"><strong id="nome-da-pessoa"></strong><span id="papel-da-pessoa"></span></p>
+        <label class="menu-tema" for="tema">Tema
+          <select id="tema" class="controle">
+            <option value="sistema">Sistema</option>
+            <option value="claro">Claro</option>
+            <option value="escuro">Escuro</option>
+          </select>
+        </label>
+        <button id="sair" class="menu-item" type="button">Sair</button>
+      </div>
+    </div>
+    <main id="conteudo" class="painel"><div id="tela" class="pagina"></div></main>
+  </div>
+  <main id="entrada" class="entrada" hidden></main>
+  <div id="avisos" class="avisos" role="status"></div>
+  <noscript>O Estoque precisa de JavaScript ligado neste navegador.</noscript>
+</body>
+</html>

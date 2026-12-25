@@ -663,7 +663,7 @@ td .ra{opacity:0}tbody tr:hover td .ra{opacity:1}
     else{const ol=document.createElement('ol');dl.forEach(([cor,t])=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#';const dot=document.createElement('span');dot.className='dot';dot.style.background=cor;const tt=document.createElement('span');tt.textContent=t;a.append(dot,tt);li.append(a);ol.append(li)});cdl.append(ol)}
   }
   window.calGo=k=>{cur=k===0?new Date(today.getFullYear(),today.getMonth(),1):new Date(cur.getFullYear(),cur.getMonth()+k,1);sel=k===0?new Date(today):new Date(cur);draw()};
-  document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vt button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('v-lst').hidden=b.dataset.v!=='lst';document.getElementById('v-cal').hidden=b.dataset.v!=='cal';const u=new URL(location.href);b.dataset.v==='cal'?u.searchParams.set('view','calendar'):u.searchParams.delete('view');try{history.replaceState(null,'',u)}catch(e){}});
+  document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vt button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('v-lst').hidden=b.dataset.v!=='lst';document.getElementById('v-cal').hidden=b.dataset.v!=='cal';const u=new URL(location.href);b.dataset.v==='cal'?u.searchParams.set('view','calendar'):u.searchParams.delete('view');try{history.replaceState(null,'',u)}catch(e){/* aberto como arquivo: o endereço não muda */}});
   draw();
 })();
 </script>

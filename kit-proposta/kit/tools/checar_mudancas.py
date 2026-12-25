@@ -23,10 +23,8 @@ import subprocess
 import sys
 
 for fluxo in (sys.stdout, sys.stderr):
-    try:
+    if hasattr(fluxo, "reconfigure"):
         fluxo.reconfigure(encoding="utf-8")
-    except Exception:
-        pass
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Na oficina do kit, os checadores ficam em kit/tools e o CONSTRAINTS.md uma pasta acima.
@@ -34,8 +32,8 @@ if not os.path.exists(os.path.join(RAIZ, "CONSTRAINTS.md")) and \
         os.path.exists(os.path.join(os.path.dirname(RAIZ), "CONSTRAINTS.md")):
     RAIZ = os.path.dirname(RAIZ)
 LIMITES = "CONSTRAINTS.md"
-# Contêm os próprios padrões procurados.
-IGNORADOS = {"tools/checar_mudancas.py", "tools/teste_checar_mudancas.py"}
+# Contêm os próprios padrões procurados, em qualquer pasta: o kit pode estar num subprojeto.
+IGNORADOS = re.compile(r"(^|/)tools/(teste_)?checar_mudancas\.py$")
 NAO_CODIGO = {".md", ".txt", ".rst", ".json", ".csv", ".lock", ".log"}
 
 O_QUE_FAZER = {
@@ -66,6 +64,8 @@ SEGREDO = re.compile(
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36}|\bgithub_pat_\w{40}|"
     r"(?<![\w-])sk-(?=[\w-]*\d)[\w-]{24}|\bxox[abprs]-[\w-]{16}|\bAIza[\w-]{35}|"
     r"\beyJ[\w-]{12,}\.eyJ[\w-]{12,}\.[\w-]{20}")
+# Só o campo da tela: `type: "number"` também é esquema JSON.
+CAMPO_NUMERO = re.compile(r"""\btype\s*=\s*[{"'\s]*number\b|\btipo:\s*["']number["']""", re.I)
 ASSERCAO = re.compile(r"\b(expect|assert\w*|should)\b", re.I)
 ARQUIVO_TESTE = re.compile(r"(^|/)(tests?|testes|__tests__)/|\.(test|spec)\.|_test\.|(^|/)teste?_")
 LIMITE = re.compile(r"^(>=|<=)\s*(\d+(?:[.,]\d+)?)(.*)$")
@@ -94,7 +94,7 @@ def git(*args, obrigatorio=True):
 
 
 def e_codigo(arquivo):
-    return arquivo not in IGNORADOS and os.path.splitext(arquivo)[1].lower() not in NAO_CODIGO
+    return not IGNORADOS.search(arquivo) and os.path.splitext(arquivo)[1].lower() not in NAO_CODIGO
 
 
 def e_teste(arquivo):
@@ -170,7 +170,7 @@ def excecao_valida(celulas):
 def achados_no_codigo(novas, removidas, apagados):
     anterior = None
     for l in novas:
-        if l.arquivo not in IGNORADOS and SEGREDO.search(l.texto):
+        if not IGNORADOS.search(l.arquivo) and SEGREDO.search(l.texto):
             yield Achado("segredo-no-codigo", l.arquivo, f":{l.numero}")
         if e_codigo(l.arquivo):
             onde = f":{l.numero}"
@@ -215,6 +215,12 @@ def main():
 
     achados = list(achados_no_codigo(novas, removidas, apagados))
     avisos = []
+    campos = {}
+    for l in novas:
+        if e_codigo(l.arquivo) and not e_teste(l.arquivo) and CAMPO_NUMERO.search(l.texto):
+            campos.setdefault(l.arquivo, l.numero)
+    avisos += [f'[campo-numero] {a}:{n} — "1.000" digitado num campo de número do navegador vira 1, sem erro; '
+               "leia o texto no formato da pessoa ou confirme que milhar não cabe ali." for a, n in campos.items()]
 
     texto_antes = git("show", f"{base}:./{LIMITES}", obrigatorio=False)
     texto_agora = ler_arquivo(LIMITES)
@@ -262,7 +268,11 @@ def main():
         print(f"\n{erros} erro(s) desde {pedido} ({base[:7]}). Corrija a causa. Se a mudança for mesmo necessária, "
               f"peça autorização ao usuário e registre-a em {LIMITES}, na tabela Exceções.")
         sys.exit(1)
-    print(f"OK: nada afrouxado desde {pedido} ({base[:7]}).")
+    mudados = {l.arquivo for l in [*novas, *removidas]} | set(apagados)
+    if not mudados:
+        print(f"AVISO nenhuma mudança para conferir desde {pedido} ({base[:7]}): se você mudou algo, a base está errada "
+              "(trabalho já em commit pede --base; GIT_DIR definido aponta para outro repositório).")
+    print(f"OK: nada afrouxado desde {pedido} ({base[:7]}), em {len(mudados)} arquivo(s) mudado(s).")
 
 
 if __name__ == "__main__":

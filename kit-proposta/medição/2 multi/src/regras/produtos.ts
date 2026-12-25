@@ -1,0 +1,89 @@
+import type { DatabaseSync } from "node:sqlite";
+import { emTransacao } from "../banco/conexao.ts";
+import { ErroDeRegra } from "../erros.ts";
+import type { Pagina, Produto } from "../tipos.ts";
+import { codigo, comMilhar, inteiro, objeto, opcao, semInvisivel, texto } from "./validar.ts";
+
+const POR_PAGINA = 20;
+const COLUNAS = "SELECT id, sku, nome, unidade, minimo, saldo, versao FROM produtos";
+const ORDEM = " ORDER BY busca, id LIMIT ? OFFSET ?";
+const SITUACOES = {
+  todos: " WHERE ativo = 1",
+  baixo: " WHERE ativo = 1 AND minimo > 0 AND saldo <= minimo",
+};
+
+const semAcento = (valor: string) => semInvisivel(valor).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+/**
+ * O nome vem primeiro porque este texto também ordena a lista. A quebra de linha não existe em SKU, nome nem busca:
+ * separa os dois sem deixar a busca casar com a emenda, e ordena "Água" antes de "Água mineral".
+ */
+const textoDeBusca = (sku: string, nome: string) => semAcento(nome) + "\n" + semAcento(sku);
+
+export function listarProdutos(db: DatabaseSync, filtro: { busca?: string; situacao?: "todos" | "baixo"; pagina?: number }): Pagina<Produto> {
+  const campos = objeto(filtro, ["busca", "situacao", "pagina"]);
+  const busca = campos.busca === undefined ? "" : semAcento(texto(campos, "busca", "Busca", 0, 120));
+  const situacao = campos.situacao === undefined ? "todos" : opcao(campos, "situacao", "Situação", ["todos", "baixo"]);
+  const onde = SITUACOES[situacao] + (busca === "" ? "" : " AND instr(busca, ?) > 0");
+  return paginar(db, "SELECT count(*) AS total FROM produtos" + onde, COLUNAS + onde + ORDEM, busca === "" ? [] : [busca], campos.pagina, (linha) => linha as unknown as Produto);
+}
+
+/** Roda a contagem e, se a página existir, a consulta da lista, que termina em `LIMIT ? OFFSET ?`. */
+export function paginar<T>(db: DatabaseSync, contagem: string, lista: string, valores: (string | number)[], pedida: unknown, ler: (linha: Record<string, unknown>) => T): Pagina<T> {
+  const pagina = pedida === undefined ? 1 : inteiro({ pagina: pedida }, "pagina", "Página", 1, Number.MAX_SAFE_INTEGER);
+  const total = Number(db.prepare(contagem).get(...valores)?.total);
+  const inicio = (pagina - 1) * POR_PAGINA;
+  // Sem consultar além do fim: um OFFSET enorme é erro no SQLite, não lista vazia.
+  const linhas = inicio < total ? db.prepare(lista).all(...valores, POR_PAGINA, inicio) : [];
+  return { itens: linhas.map((linha) => ler({ ...linha })), total, pagina, porPagina: POR_PAGINA };
+}
+
+/** Produto arquivado conta como não encontrado. */
+export function acharProduto(db: DatabaseSync, id: number): Produto {
+  const linha = db.prepare(COLUNAS + " WHERE id = ? AND ativo = 1").get(id);
+  if (linha === undefined) throw new ErroDeRegra("nao-encontrado", "Produto não encontrado.");
+  return { ...linha } as unknown as Produto;
+}
+
+export function criarProduto(db: DatabaseSync, dados: unknown): Produto {
+  const campos = objeto(dados, ["sku", "nome", "unidade", "minimo"]);
+  // Duas vezes porque a maiúscula pode ser mais longa que a minúscula ("ß" vira "SS").
+  const sku = texto({ sku: codigo(campos, "sku", "SKU", 1, 30).toUpperCase() }, "sku", "SKU", 1, 30);
+  const { nome, unidade, minimo } = cadastro(campos);
+  return emTransacao(db, () => {
+    if (db.prepare("SELECT 1 FROM produtos WHERE sku = ?").get(sku) !== undefined) {
+      throw new ErroDeRegra("sku-repetido", `O SKU ${sku} já está em uso, talvez por um produto arquivado.`, "sku");
+    }
+    const { lastInsertRowid } = db.prepare("INSERT INTO produtos (sku, nome, busca, unidade, minimo, saldo, versao, ativo, criado_em) VALUES (?, ?, ?, ?, ?, 0, 1, 1, ?)")
+      .run(sku, nome, textoDeBusca(sku, nome), unidade, minimo, new Date().toISOString());
+    return acharProduto(db, Number(lastInsertRowid));
+  });
+}
+
+export function mudarProduto(db: DatabaseSync, id: number, dados: unknown): Produto {
+  const campos = objeto(dados, ["nome", "unidade", "minimo", "versao"]);
+  const { nome, unidade, minimo } = cadastro(campos);
+  const versao = inteiro(campos, "versao", "Versão", 1, Number.MAX_SAFE_INTEGER);
+  return emTransacao(db, () => {
+    const atual = acharProduto(db, id);
+    if (atual.versao !== versao) throw new ErroDeRegra("versao-antiga", "Este produto foi alterado por outra pessoa. Abra de novo para ver os dados atuais.");
+    db.prepare("UPDATE produtos SET nome = ?, busca = ?, unidade = ?, minimo = ?, versao = versao + 1 WHERE id = ?")
+      .run(nome, textoDeBusca(atual.sku, nome), unidade, minimo, id);
+    return acharProduto(db, id);
+  });
+}
+
+export function arquivarProduto(db: DatabaseSync, id: number): void {
+  emTransacao(db, () => {
+    const { saldo } = acharProduto(db, id);
+    if (saldo !== 0) throw new ErroDeRegra("tem-saldo", `Só dá para arquivar produto com saldo 0; este tem ${comMilhar(saldo)}.`);
+    db.prepare("UPDATE produtos SET ativo = 0 WHERE id = ?").run(id);
+  });
+}
+
+function cadastro(campos: Record<string, unknown>) {
+  return {
+    nome: texto(campos, "nome", "Nome", 1, 120),
+    unidade: codigo(campos, "unidade", "Unidade", 1, 10),
+    minimo: inteiro(campos, "minimo", "Estoque mínimo", 0, 1_000_000),
+  };
+}

@@ -6,6 +6,7 @@ Modelos usados pela coordenadora em `MULTIAGENT_IMPROVEMENT_PROTOCOL.md`. Substi
 
 - Cada prompt vai para uma **instância nova**, com contexto limpo. Nunca use `fork`, nem continue o autor de um finding para executá-lo, nem o executor para se revisar.
 - Envie **só** o que o prompt pede. Não inclua o raciocínio do autor além do texto do finding, nem a sua opinião sobre a solução.
+- **Cada instância tem um custo fixo** antes de ler uma linha do projeto: o contexto que o harness carrega (instruções, ferramentas, conectores, skills). Numa medição foram 80 mil tokens por instância, 27% do que os subagentes gastaram. Junte num só pedido as correções pequenas da mesma parte, dê os arquivos e as linhas, e meça o fixo do seu harness antes de abrir muitas.
 - Guarde o ID da instância que a ferramenta devolver e registre-o no Ledger, com a hora de início, **antes** de processar o relatório.
 - Os blocos `DEFEITO` e `SEGURANÇA` mandam ler um `SKILL.md` do projeto. Se a instância trabalha numa cópia sem a pasta `.claude`, copie esse arquivo para lá ou cole os passos no prompt.
 - Todo prompt leva o bloco comum, que traz o **timebox de 15 minutos** e o formato do Relatório Parcial. Se voltar `Estado: PARCIAL`, siga "Timebox das micro-tarefas" no §4 do protocolo: marque `PARCIAL`, quebre a tarefa e delegue as partes a instâncias novas.
@@ -185,6 +186,7 @@ MEIOS (obrigatório; confira um por critério antes de enviar): <C1 → comando 
 Se um critério não tem meio aqui ou o meio não funciona, marque INCONCLUSIVE e diga o que faltou; não o substitua por leitura.
 
 Para cada critério, verifique de forma independente: rode o teste, reproduza o cenário, leia o código. "Parece certo" não é evidência.
+Escolha você 4 proteções do código (trava, limite, dono, permissão) e, numa cópia, tire uma por vez: se nenhum teste cai, é finding.
 Aponte só defeitos reais. Para cada um: arquivo:linha, cenário passo a passo e a menor correção. Se o teste existente não pega o defeito, diga por quê.
 Régua de qualidade: rode `python tools/checar_mudancas.py <--base commit do início, se houve commits>`. Cada ERRO é FAIL; copie cada AVISO para o relatório. Confira você mesmo se há segredo no código (senha, token, chave) e aponte só o local, nunca o valor.
 <Se há correção de defeito, inclua:> Numa cópia, desfaça só a correção e confirme que o teste novo falha pelo motivo do defeito. Se ele passa sem a correção, é FAIL.

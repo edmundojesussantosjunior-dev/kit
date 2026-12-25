@@ -4,25 +4,25 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-24 19:44
+- **Atualizado em:** 2026-12-25 03:10
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
 
 ## Objetivo
 
-Levar ao kit três lições da rodada do CI e do enxugamento: provar a checagem com o caso limpo e o ruim, texto de fora fora do script de CI e comparação regra a regra ao encurtar; versão `v2.5` com elas.
+Medir o kit em uso real: dois sistemas em TypeScript em `medição/`, um no modo simples e um no multiagente, em sprints, com a lição de cada sprint levada a `kit/`.
 
 ## Onde parei
 
-- **Etapa ou fase atual:** C40 verificado
+- **Etapa ou fase atual:** medição encerrada (C41 a C44)
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** três lições no kit; checar_estado e os dois testes OK
+- **Última coisa concluída *e verificada*:** sprint 4 de `medição/2 multi`, conclusões e custo em `medição/LEIA.md`
 
 ## Próxima ação
 
-Nenhuma pendente no kit. Próximo uso: copiar `kit/` para um projeto novo e rodar `python tools/iniciar_projeto.py`; nele, medir o efeito real do kit.
+Nenhuma sem o usuário. No kit, falta o checador acusar autor igual a executor no Ledger. Recomendada: mandar IMP-036 a IMP-038 de `medição/2 multi` a outro modelo (Qoder, claude-omni ou opencode), com revisão independente, e comparar defeitos e custo com `medição/LEIA.md`.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,7 +32,8 @@ Nenhuma pendente no kit. Próximo uso: copiar `kit/` para um projeto novo e roda
 
 ## Aguardando o usuário
 
-Nada.
+- Commit da medição e das mudanças do kit (e versão nova, se quiser).
+- Se IMP-036 a IMP-038 vão para o Qoder (a memória do agente diz como chamá-lo).
 
 ## Bloqueios e riscos ativos
 
@@ -40,10 +41,8 @@ Nada.
 
 ## Não confiar sem checar
 
-- As três lições (commit `66040b7`) entram na `v2.5`; confira o envio com `git status -sb`. Hook de pre-commit instalado na oficina.
-- CI visto verde no commit 66040b7; o caminho de PR só foi provado num clone, nunca com um PR aberto.
-- A tag `v2.5` marca o commit que aponta o README para ela; confira com `git ls-remote --tags origin`.
-- Teto do AGENTS.md subiu para 24 mil (D11).
+- Sem commit: `medição/` e o que as sprints mudarem em `kit/`, `PLAN.md` e `STATE.md`.
+- O CI em PR só foi provado num clone, nunca com um PR aberto.
 
 ## Arquivos do projeto
 

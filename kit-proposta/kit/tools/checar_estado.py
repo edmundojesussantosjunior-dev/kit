@@ -23,10 +23,8 @@ import shutil
 import subprocess
 import sys
 
-try:
+if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
-except Exception:
-    pass
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 RESUMO = "--resumo" in sys.argv
@@ -265,7 +263,8 @@ else:
                                                       f"{sorted(ESTADOS_ATRIBUICAO)}.")
                 if len(cels) >= 7 and cels[6].strip() and not cels[6].startswith("<"):
                     e = cels[6].split()[0].upper().strip("*`")
-                    estados_atr[e] = estados_atr.get(e, 0) + 1
+                    if e != "ESTADO":  # cabeçalho da tabela
+                        estados_atr[e] = estados_atr.get(e, 0) + 1
                 if len(cels) >= 7 and "ATRIBUÍDA" in cels[6].upper() and "ÓRF" not in cels[6].upper():
                     atribuicoes_abertas.append(f"{cels[0]} ({cels[3]}, {cels[4]})")
                 if len(cels) >= 7 and "ATRIBUÍDA" in cels[6].upper() and "ÓRF" not in cels[6].upper() \
@@ -318,8 +317,8 @@ def referencia(nome):
         r = subprocess.run(["git", "-C", RAIZ, "show", "HEAD:" + nome], capture_output=True, timeout=20)
         if r.returncode == 0:
             return r.stdout.decode("utf-8", "replace"), f"git show HEAD:{nome}"
-    except Exception:
-        pass
+    except (OSError, subprocess.SubprocessError):
+        return None, None  # sem git ou sem resposta: não há referência para comparar
     return None, None
 
 

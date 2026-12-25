@@ -1,0 +1,142 @@
+import { api, ErroDaApi, type Produto } from "./api.js";
+import { abrirJanela, avisar, botao, botaoDeIcone, cabecalho, campo, carregar, el, etiqueta, formulario, oferecerRecarga, paginacao, tabela, vazio, type Tela } from "./base.js";
+import { formatarNumero, lerNumero } from "./numero.js";
+
+export const comUnidade = (quantidade: number, unidade: string) => `${formatarNumero(quantidade)} ${unidade}`;
+
+/** A etiqueta, ou nada quando o saldo está acima do mínimo. A regra é a do servidor: mínimo 0 desliga o aviso. */
+export const avisoDeEstoque = ({ minimo, saldo }: Produto) => (minimo > 0 && saldo <= minimo ? etiqueta("Estoque baixo", "aviso") : null);
+
+/** O que a pessoa digitou no cadastro, ainda como texto. */
+interface Digitado { nome: string; unidade: string; minimo: string }
+const comoTexto = ({ nome, unidade, minimo }: Produto): Digitado => ({ nome, unidade, minimo: formatarNumero(minimo) });
+
+/** Com `salvo`, cada campo que difere dele mostra o valor que está no servidor. */
+function camposDoCadastro(valores: Digitado, salvo: Digitado = valores): HTMLElement[] {
+  const ajuda = (nome: keyof Digitado) => (valores[nome] === salvo[nome] ? {} : { ajuda: `Salvo agora: ${salvo[nome]}` });
+  return [
+    campo({ nome: "nome", rotulo: "Nome", valor: valores.nome, ...ajuda("nome"), atributos: { required: true, maxlength: 120, autocomplete: "off" } }),
+    campo({ nome: "unidade", rotulo: "Unidade", valor: valores.unidade, ajuda: "Como se conta: un, cx, kg.", ...ajuda("unidade"), atributos: { required: true, maxlength: 10, autocomplete: "off" } }),
+    campo({ nome: "minimo", rotulo: "Estoque mínimo", limites: [0, 1_000_000], valor: valores.minimo, ajuda: "Avisa quando o saldo chega a este número. Com 0, não avisa.", ...ajuda("minimo"), atributos: { required: true, autocomplete: "off" } }),
+  ];
+}
+
+export const telaDeProdutos: Tela = ({ area, usuario, sinal }) => {
+  const admin = usuario.papel === "admin";
+  let busca = "";
+  let situacao: "todos" | "baixo" = "todos";
+  let pagina = 1;
+  let espera: ReturnType<typeof setTimeout> | undefined;
+
+  const lista = el("div");
+  const recarregar = carregar(lista, sinal, async (s) => {
+    const achados = await api.produtos({ busca, situacao, pagina }, s);
+    if (achados.itens.length > 0 || achados.total === 0) return achados;
+    // A página deixou de existir: arquivaram o último item dela.
+    pagina = Math.ceil(achados.total / achados.porPagina);
+    return api.produtos({ busca, situacao, pagina }, s);
+  }, (achados) => {
+    if (achados.total === 0) {
+      if (busca !== "" || situacao !== "todos") return vazio("Nenhum produto encontrado", "Mude a busca ou o filtro para ver outros produtos.");
+      return vazio("Nenhum produto cadastrado", admin ? "Use o botão Novo produto para cadastrar o primeiro." : "Quando um admin cadastrar produtos, eles aparecem aqui.");
+    }
+    const colunas = [{ titulo: "SKU" }, { titulo: "Nome" }, { titulo: "Saldo", numero: true }, { titulo: "Mínimo", numero: true }];
+    return el("div", {},
+      tabela("Produtos", admin ? [...colunas, { titulo: "Ações", numero: true }] : colunas, achados.itens.map((produto) => [
+        produto.sku,
+        el("span", {}, el("a", { href: `#/produtos/${produto.id}` }, produto.nome), " ", avisoDeEstoque(produto)),
+        comUnidade(produto.saldo, produto.unidade),
+        comUnidade(produto.minimo, produto.unidade),
+        ...(admin ? [el("div", { class: "acoes" },
+          botaoDeIcone("editar", `Editar ${produto.nome}`, () => editar(produto), `editar-${produto.id}`),
+          botaoDeIcone("arquivar", `Arquivar ${produto.nome}`, () => arquivar(produto), `arquivar-${produto.id}`))] : []),
+      ])),
+      paginacao(achados, (nova) => { pagina = nova; void recarregar(); }));
+  });
+
+  function filtrar(): void {
+    clearTimeout(espera);
+    pagina = 1;
+    void recarregar();
+  }
+
+  const novo = () => abrirJanela("Novo produto", (fechar) => formulario({
+    conteudo: [
+      campo({ nome: "sku", rotulo: "SKU", ajuda: "O código do produto. Não muda depois.", atributos: { required: true, maxlength: 30, autocomplete: "off" } }),
+      ...camposDoCadastro({ nome: "", unidade: "", minimo: "0" }),
+    ],
+    acao: "Salvar",
+    aoCancelar: fechar,
+    aoEnviar: async ({ sku = "", nome = "", unidade = "", minimo = "" }) => {
+      await api.criarProduto({ sku, nome, unidade, minimo: lerNumero(minimo) });
+      fechar();
+      avisar("Produto criado.");
+      await recarregar();
+    },
+  }), "media");
+
+  function editar(lido: Produto, digitado = comoTexto(lido)): void {
+    abrirJanela(`Editar ${lido.sku}`, (fechar) => {
+      const form = formulario({
+        conteudo: camposDoCadastro(digitado, comoTexto(lido)),
+        acao: "Salvar",
+        aoCancelar: fechar,
+        aoEnviar: async ({ nome = "", unidade = "", minimo = "" }) => {
+          try {
+            await api.editarProduto(lido.id, { nome, unidade, minimo: lerNumero(minimo), versao: lido.versao });
+          } catch (erro) {
+            // Janela já fechada: não abre outra por cima do que a pessoa foi fazer.
+            if (!(erro instanceof ErroDaApi) || erro.codigo !== "versao-antiga" || !form.isConnected) throw erro;
+            // O botão Salvar está travado: sem isto, ao desistir o foco não teria para onde voltar.
+            form.querySelector<HTMLElement>(".controle")?.focus();
+            // "1000" sobre "1.000" não é mudança: sem isto, passaria por cima do mínimo que a outra pessoa gravou.
+            compararComSalvo(erro.message, lido, { nome, unidade, minimo: formatarNumero(lerNumero(minimo)) }, fechar);
+            return;
+          }
+          fechar();
+          avisar("Produto salvo.");
+          await recarregar();
+        },
+      });
+      return form;
+    }, "media");
+  }
+
+  /** O que a pessoa mudou fica; o que ela não tocou recebe o valor novo. Salvar de novo continua sendo decisão dela. */
+  function compararComSalvo(mensagem: string, lido: Produto, digitado: Digitado, fecharEdicao: () => void): void {
+    oferecerRecarga("Produto alterado", mensagem, async () => (await api.produto(lido.id)).produto, (atual) => {
+      const antes = comoTexto(lido);
+      const agora = comoTexto(atual);
+      const juntar = (nome: keyof Digitado) => (digitado[nome] === antes[nome] ? agora[nome] : digitado[nome]);
+      fecharEdicao();
+      void recarregar();
+      editar(atual, { nome: juntar("nome"), unidade: juntar("unidade"), minimo: juntar("minimo") });
+    });
+  }
+
+  const arquivar = (produto: Produto) => abrirJanela("Arquivar produto", (fechar) => formulario({
+    conteudo: [el("p", {}, `Arquivar ${produto.nome} (${produto.sku})? Ele sai das listas, o SKU continua ocupado e não dá para desfazer. Só produto com saldo 0 pode ser arquivado.`)],
+    acao: "Arquivar",
+    aoCancelar: fechar,
+    aoEnviar: async () => {
+      await api.arquivarProduto(produto.id);
+      fechar();
+      avisar("Produto arquivado.");
+      await recarregar();
+    },
+  }));
+
+  area.append(
+    cabecalho("Produtos", admin ? botao("Novo produto", novo, { primario: true, icone: "mais" }) : null),
+    el("div", { class: "filtros", role: "search" },
+      campo({ nome: "busca", rotulo: "Buscar", tipo: "search", atributos: { maxlength: 120, autocomplete: "off", placeholder: "SKU ou nome", oninput: ({ target }) => {
+        clearTimeout(espera);
+        // `busca` só muda na hora de buscar: até lá, trocar de página ainda é da lista que está na tela.
+        espera = setTimeout(() => { busca = (target as HTMLInputElement).value.trim(); filtrar(); }, 250);
+      } } }),
+      campo({ nome: "situacao", rotulo: "Situação", opcoes: [["todos", "Todos"], ["baixo", "Estoque baixo"]], atributos: { oninput: ({ target }) => {
+        situacao = (target as HTMLSelectElement).value === "baixo" ? "baixo" : "todos";
+        filtrar();
+      } } })),
+    lista);
+};

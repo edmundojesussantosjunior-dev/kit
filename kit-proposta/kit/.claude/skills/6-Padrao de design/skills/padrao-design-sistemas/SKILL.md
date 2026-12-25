@@ -298,6 +298,7 @@ Máximo de 10 linhas; para entrar outra, junte duas ou tire a menos útil.
 - Gráfico de painel: valide a cor contra as duas superfícies antes de usar e mantenha cor só na marca e no ícone de variação; o número fica na cor de texto.
 - Derivar sem ler o código da referência erra o detalhe: ao conferir com o Kan, 404 era à esquerda e sem ícone, erro de login ficava abaixo do campo e a tabela não tinha caixa. Marque "derivada" e confronte com o código-fonte assim que puder; ao confrontar, procure também na tela de validação o que a própria skill proíbe (havia botão vermelho com a regra "não existe botão vermelho").
 - Quando o usuário decide diferente da referência (status com ponto de cor, código do erro como fundo), registre na regra "decisão do usuário, diferente do Kan" para a próxima conferência não desfazer a escolha.
+- Painel que rola (`overflow`) corta o anel de foco: dê folga interna do tamanho do anel. `overflow-wrap: anywhere` em tabela parte palavra curta ("Opera/dor"): dê largura mínima à coluna. A tabela vira blocos pela área que sobra ao lado do menu, não pela largura da tela.
 
 ## Fonte
 
