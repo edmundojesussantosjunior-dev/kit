@@ -251,6 +251,9 @@ label.zona { font-weight: 400; }
 
 /* Tabela */
 .tabela { width: 100%; border-collapse: collapse; transition: opacity .15s; }
+.tabela th .ordenar { display: inline-flex; align-items: center; gap: var(--e-1); min-height: var(--alvo); padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.tabela th .ordenar:hover, .tabela th[aria-sort="ascending"] .ordenar, .tabela th[aria-sort="descending"] .ordenar { color: var(--texto); }
+.tabela th .ordenar .icone { width: 12px; height: 12px; }
 .tabela th { padding: 0 var(--e-2) var(--e-2); border-bottom: 1px solid var(--borda-campo); font-size: var(--t-mini); font-weight: 500; color: var(--texto-2); text-align: left; }
 .tabela td { height: 48px; padding: var(--e-1) var(--e-2); border-bottom: 1px solid var(--borda); overflow-wrap: anywhere; }
 /* Cabe uma palavra de 12 letras: sem isto, uma coluna comprida espreme as outras até partir palavra. */

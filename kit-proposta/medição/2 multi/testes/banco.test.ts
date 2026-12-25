@@ -146,7 +146,7 @@ test("BD1: banco publicado na versão 2 ganha a importação e não perde nada",
   const antes = conteudo(antigo);
   antigo.close();
   const novo = abrir(arquivo());
-  assert.equal(valor(novo, "PRAGMA user_version"), 3);
+  assert.equal(valor(novo, "PRAGMA user_version"), migracoes.length);
   assert.deepEqual(conteudo(novo), antes);
   assert.equal(valor(novo, "SELECT count(*) FROM importacoes"), 0);
 });
@@ -404,11 +404,14 @@ test("BD8: as listas leem na ordem do índice e filtram sem abrir a tabela, e o 
     espiao.mock.restore();
     return espiao.mock.calls.map((c) => c.arguments[0]);
   };
-  for (const filtro of [{}, { busca: "par" }, { situacao: "baixo" }, { busca: "par", situacao: "baixo" }] as const) {
+  const indices = { nome: "produtos_por_nome", sku: "produtos_por_sku", saldo: "produtos_por_saldo" } as const;
+  const filtros: Parameters<typeof listarProdutos>[1][] = [{}, { busca: "par" }, { situacao: "baixo" }, { busca: "par", situacao: "baixo" },
+    ...(["nome", "sku", "saldo"] as const).flatMap((ordem) => (["asc", "desc"] as const).map((sentido) => ({ ordem, sentido, situacao: "baixo" as const })))];
+  for (const filtro of filtros) {
     const [contagem = "", lista = "", ...resto] = await preparados(() => listarProdutos(db, filtro));
     assert.deepEqual(resto, []);
-    assert.match(plano(contagem), /COVERING INDEX produtos_por_nome/, contagem);
-    assert.match(plano(lista), /INDEX produtos_por_nome/, lista);
+    assert.match(plano(contagem), /COVERING INDEX produtos_por_/, contagem);
+    assert.match(plano(lista), new RegExp(`INDEX ${indices[filtro.ordem ?? "nome"]}`), lista);
     assert.doesNotMatch(plano(lista), /TEMP B-TREE/, lista);
   }
   const [, contagem = "", lista = "", ...resto] = await preparados(() => listarMovimentos(db, 1));

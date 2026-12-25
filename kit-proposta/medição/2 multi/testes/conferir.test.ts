@@ -112,7 +112,7 @@ test("conferir banco íntegro sai 0 e mostra versão, contagens e último movime
   assert.deepEqual([codigo, erros], [0, ""], texto);
   const esperado = [
     `O arquivo ${arquivo()} está íntegro.`,
-    "Versão do banco: 3",
+    "Versão do banco: 4",
     "Pessoas: 2",
     "Produtos: 1",
     "Movimentos: 1",

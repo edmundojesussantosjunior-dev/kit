@@ -29,26 +29,35 @@ function camposDoCadastro(valores: Digitado, salvo: Digitado = valores): HTMLEle
   ];
 }
 
+type Ordem = "nome" | "sku" | "saldo";
+const ORDENS: [string, string][] = [
+  ["nome-asc", "Nome, de A a Z"], ["nome-desc", "Nome, de Z a A"],
+  ["sku-asc", "Código, crescente"], ["sku-desc", "Código, decrescente"],
+  ["saldo-asc", "Estoque, menor primeiro"], ["saldo-desc", "Estoque, maior primeiro"],
+];
+
 export const telaDeProdutos: Tela = ({ area, usuario, sinal }) => {
   const admin = usuario.papel === "admin";
   let busca = "";
   let situacao: "todos" | "baixo" = "todos";
+  let ordem: Ordem = "nome";
+  let sentido: "asc" | "desc" = "asc";
   let pagina = 1;
   let espera: ReturnType<typeof setTimeout> | undefined;
 
   const lista = el("div");
   const recarregar = carregar(lista, sinal, async (s) => {
-    const achados = await api.produtos({ busca, situacao, pagina }, s);
+    const achados = await api.produtos({ busca, situacao, ordem, sentido, pagina }, s);
     if (achados.itens.length > 0 || achados.total === 0) return achados;
     // A página deixou de existir: arquivaram o último item dela.
     pagina = Math.ceil(achados.total / achados.porPagina);
-    return api.produtos({ busca, situacao, pagina }, s);
+    return api.produtos({ busca, situacao, ordem, sentido, pagina }, s);
   }, (achados) => {
     if (achados.total === 0) {
       if (busca !== "" || situacao !== "todos") return vazio(busca === "" ? "Nenhum produto nesta situação" : `Nenhum resultado para "${busca}"`, busca === "" ? "Mude o filtro para ver outros produtos." : "Mude a busca ou o filtro para ver outros produtos.", botao("Limpar filtros", limparFiltros));
       return vazio("Nenhum produto cadastrado", admin ? "Os produtos cadastrados aparecem aqui." : "Quando um admin cadastrar produtos, eles aparecem aqui.", admin ? botao("Cadastrar o primeiro", novo, { primario: true }) : null);
     }
-    const colunas = [{ titulo: "SKU" }, { titulo: "Nome" }, { titulo: "Saldo", numero: true }, { titulo: "Mínimo", numero: true }];
+    const colunas = [{ titulo: "SKU", ordenar: ordenacao("sku") }, { titulo: "Nome", ordenar: ordenacao("nome") }, { titulo: "Saldo", numero: true, ordenar: ordenacao("saldo") }, { titulo: "Mínimo", numero: true }];
     return el("div", {},
       tabela("Produtos", admin ? [...colunas, { titulo: "Ações", numero: true }] : colunas, achados.itens.map((produto) => [
         produto.sku,
@@ -61,6 +70,21 @@ export const telaDeProdutos: Tela = ({ area, usuario, sinal }) => {
       ])),
       paginacao(achados, (nova) => { pagina = nova; void recarregar(); }));
   });
+
+  /** Clicar na coluna já escolhida inverte o sentido; outra coluna começa do menor. */
+  function ordenacao(coluna: Ordem) {
+    return { id: `ordenar-${coluna}`, sentido: ordem === coluna ? sentido : null, aoClicar: () => {
+      ordenarPor(coluna, ordem === coluna && sentido === "asc" ? "desc" : "asc");
+    } };
+  }
+
+  function ordenarPor(coluna: Ordem, novoSentido: "asc" | "desc"): void {
+    ordem = coluna;
+    sentido = novoSentido;
+    const escolha = area.querySelector<HTMLSelectElement>('select[name="ordem"]');
+    if (escolha !== null) escolha.value = `${ordem}-${sentido}`;
+    filtrar();
+  }
 
   function filtrar(): void {
     clearTimeout(espera);
@@ -160,6 +184,11 @@ export const telaDeProdutos: Tela = ({ area, usuario, sinal }) => {
       campo({ nome: "situacao", rotulo: "Situação", opcoes: [["todos", "Todos"], ["baixo", "Estoque baixo"]], atributos: { oninput: ({ target }) => {
         situacao = (target as HTMLSelectElement).value === "baixo" ? "baixo" : "todos";
         filtrar();
+      } } }),
+      // No celular a linha de títulos some: a ordem também se escolhe aqui.
+      campo({ nome: "ordem", rotulo: "Ordenar por", valor: "nome-asc", opcoes: ORDENS, atributos: { oninput: ({ target }) => {
+        const [coluna, novo] = (target as HTMLSelectElement).value.split("-") as [Ordem, "asc" | "desc"];
+        ordenarPor(coluna, novo);
       } } })),
     lista);
 };

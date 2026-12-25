@@ -108,4 +108,12 @@ export const migracoes: Migracao[] = [
       CREATE INDEX movimentos_por_data ON movimentos (tipo, criado_em, produto_id, quantidade, estorno_de);
     `,
   },
+  {
+    versao: 4,
+    sql: `
+      -- Ordenar a lista por código ou por estoque sem ordenar a tabela inteira a cada página.
+      CREATE INDEX produtos_por_sku ON produtos (ativo, sku COLLATE NOCASE, id, busca, minimo, saldo);
+      CREATE INDEX produtos_por_saldo ON produtos (ativo, saldo, id, busca, minimo);
+    `,
+  },
 ];

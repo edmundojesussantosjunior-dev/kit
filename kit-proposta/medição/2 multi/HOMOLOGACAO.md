@@ -15,6 +15,7 @@ Uns 10 minutos. Quem aceita é quem usa: escreva "sim", "não" ou o que estranho
 | 6 | Levar para o Excel | Em **Reposição**, **Exportar** | A planilha abre com acentos certos e números que somam | |
 | 7 | Desistir da importação | Em **Importar produtos**, no ícone de desfazer da linha, **Desfazer** | Os produtos que ninguém mexeu saem da lista. O que teve a saída fica, e a tela diz qual foi | |
 | 8 | Endereço errado | Escreva `#/nada` no fim do endereço | "Página não encontrada", com o 404 grande ao fundo e botão para voltar ao início | |
+| 10 | Ordenar produtos | Em **Produtos**, clique no título **Saldo**, depois de novo; no celular, use **Ordenar por** | Primeiro os de menor estoque, depois os de maior; o mesmo vale para **SKU** e **Nome** | |
 | 9 | Quem não é admin | Entre com uma pessoa operadora | Não vê **Importar produtos**, mas vê **Reposição** | |
 
 **Combinado e fácil de estranhar:** planilha não altera produto que já existe; saldo em branco é recusado, para ninguém virar zero sem querer; produto cadastrado ontem ou hoje aparece como "Produto novo".

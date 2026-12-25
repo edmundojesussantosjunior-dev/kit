@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-25 20:01
+- **Atualizado em:** 2026-12-25 20:48
 - **Sessão:** S06
 - **Modo:** MULTIAGENTE
 - **Estado:** CONCLUÍDO
@@ -18,7 +18,7 @@ Evoluir o Estoque o suficiente para justificar todo o kit, usando as 10 skills, 
 - **Etapa ou fase atual:** S06 fechada; etapas 13 a 30 feitas
 - **Iteração:** 1
 - **Execução no Ledger:** RUN-20261225-evolucao
-- **Última coisa concluída *e verificada*:** revisão R10 corrigida; ensaio de publicação com o código final; 231 testes
+- **Última coisa concluída *e verificada*:** ordenação em Produtos (D21), com 232 testes; premissas confirmadas pelo usuário
 
 ## Próxima ação
 
@@ -30,8 +30,7 @@ Nada.
 
 ## Aguardando o usuário
 
-- Homologar as telas novas pelo `HOMOLOGACAO.md` (C12).
-- Conferir as premissas D13 (mapa da importação), D14 (conta da reposição) e D20 (o que não segue da skill de design e por quê).
+- Homologar as telas pelo `HOMOLOGACAO.md` (C12), agora com a linha 10 (ordenar produtos).
 - Pedir push e tag, se quiser.
 
 ## Bloqueios e riscos ativos

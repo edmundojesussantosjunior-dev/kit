@@ -30,7 +30,7 @@ Vale para `src/api/`. JSON em tudo, sob `/api`. Este contrato é o que o front u
 | `POST /api/sair` | operador | — | 204, apaga a sessão e o cookie |
 | `GET /api/eu` | operador | — | 200 `{usuario}` |
 | `POST /api/senha` | operador | `{atual, nova}` | 204; derruba as outras sessões da pessoa. Senha atual errada: 400 `invalido` no campo `atual` (401 mandaria a pessoa para a entrada) |
-| `GET /api/produtos?busca=&situacao=&pagina=` | operador | — | 200 `Pagina<Produto>` |
+| `GET /api/produtos?busca=&situacao=&ordem=nome|sku|saldo&sentido=asc|desc&pagina=` | operador | — | 200 `Pagina<Produto>` |
 | `GET /api/produtos/:id` | operador | — | 200 `{produto}` |
 | `POST /api/produtos` | admin | `{sku, nome, unidade, minimo}` | 201 `{produto}` |
 | `PUT /api/produtos/:id` | admin | `{nome, unidade, minimo, versao}` | 200 `{produto}` |

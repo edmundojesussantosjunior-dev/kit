@@ -37,6 +37,9 @@ const ICONES = {
   igual: "M5 12h14",
   lupa: "m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z",
   seta: "M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3",
+  ordenar: "M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9",
+  subir: "m4.5 15.75 7.5-7.5 7.5 7.5",
+  descer: "m19.5 8.25-7.5 7.5-7.5-7.5",
   feito: "m4.5 12.75 6 6 9-13.5",
   avancar: "m8.25 4.5 7.5 7.5-7.5 7.5",
   menu: "M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5",
@@ -114,13 +117,22 @@ export function pessoa(id: number, nome: string): HTMLElement {
 }
 
 /** `numero` alinha à direita: serve para números e para a coluna de ações. */
-export interface Coluna { titulo: string; numero?: boolean }
+export interface Coluna { titulo: string; numero?: boolean; ordenar?: { id: string; sentido: "asc" | "desc" | null; aoClicar: () => void } }
+
+/** Título que ordena: o botão diz a ordem atual ao leitor de tela pelo `aria-sort` da célula. */
+function tituloDaColuna(c: Coluna): Filho {
+  if (c.ordenar === undefined) return c.titulo;
+  const { id, sentido, aoClicar } = c.ordenar;
+  return el("button", { type: "button", id, class: "ordenar", onclick: aoClicar },
+    c.titulo, icone(sentido === "asc" ? "subir" : sentido === "desc" ? "descer" : "ordenar"));
+}
+const ARIA_SORT = { asc: "ascending", desc: "descending" } as const;
 
 /** No celular cada linha vira um bloco; os papéis ficam escritos porque mudar o `display` pode apagá-los. */
 export function tabela(rotulo: string, colunas: Coluna[], linhas: Filho[][]): HTMLTableElement {
   const classe = (coluna: Coluna | undefined) => (coluna?.numero ? "numero" : undefined);
   return el("table", { class: "tabela", role: "table", "aria-label": rotulo },
-    el("thead", { role: "rowgroup" }, el("tr", { role: "row" }, ...colunas.map((c) => el("th", { scope: "col", role: "columnheader", class: classe(c) }, c.titulo)))),
+    el("thead", { role: "rowgroup" }, el("tr", { role: "row" }, ...colunas.map((c) => el("th", { scope: "col", role: "columnheader", class: classe(c), "aria-sort": c.ordenar === undefined ? undefined : c.ordenar.sentido === null ? "none" : ARIA_SORT[c.ordenar.sentido] }, tituloDaColuna(c))))),
     el("tbody", { role: "rowgroup" }, ...linhas.map((celulas) => el("tr", { role: "row" },
       ...celulas.map((celula, i) => el("td", { role: "cell", class: classe(colunas[i]), "data-rotulo": colunas[i]?.titulo }, celula))))));
 }

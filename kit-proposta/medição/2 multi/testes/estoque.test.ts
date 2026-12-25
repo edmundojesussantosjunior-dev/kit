@@ -72,6 +72,24 @@ test("Produto: campos fora do contrato são recusados e os limites são aceitos"
   criarProduto(db, produto({ sku: "y", nome: "y", unidade: "y", minimo: 0 }));
 });
 
+test("Produtos: a lista ordena por nome, código ou estoque, nos dois sentidos, e recusa outra ordem", (t) => {
+  const { db } = preparar(t);
+  for (const [sku, nome, saldo] of [["B-2", "Água", 5], ["A-10", "arroz", 5], ["C-1", "Feijão", 0]] as const) {
+    criarProduto(db, produto({ sku, nome }));
+    db.prepare("UPDATE produtos SET saldo = ? WHERE sku = ?").run(saldo, sku);
+  }
+  const ordem = (filtro: Parameters<typeof listarProdutos>[1]) => listarProdutos(db, filtro).itens.map((p) => p.sku);
+  assert.deepEqual(ordem({}), ["B-2", "A-10", "C-1"]);
+  assert.deepEqual(ordem({ ordem: "nome", sentido: "desc" }), ["C-1", "A-10", "B-2"]);
+  assert.deepEqual(ordem({ ordem: "sku" }), ["A-10", "B-2", "C-1"]);
+  assert.deepEqual(ordem({ ordem: "sku", sentido: "desc" }), ["C-1", "B-2", "A-10"]);
+  // Saldo igual desempata pelo cadastro, para a página não trocar itens de lugar.
+  assert.deepEqual(ordem({ ordem: "saldo" }), ["C-1", "B-2", "A-10"]);
+  assert.deepEqual(ordem({ ordem: "saldo", sentido: "desc" }), ["A-10", "B-2", "C-1"]);
+  assert.throws(() => listarProdutos(db, { ordem: "criado_em" as "nome" }), /Ordem/);
+  assert.throws(() => listarProdutos(db, { sentido: "baixo" as "asc" }), /Sentido/);
+});
+
 test("Produto: SKU é único sem diferenciar maiúsculas, mesmo com acento", (t) => {
   const { db } = preparar(t);
   criarProduto(db, produto({ sku: "ção-1" }));

@@ -6,7 +6,14 @@ import { codigo, comMilhar, inteiro, objeto, opcao, semInvisivel, texto } from "
 
 const POR_PAGINA = 20;
 const COLUNAS = "SELECT id, sku, nome, unidade, minimo, saldo, versao FROM produtos";
-const ORDEM = " ORDER BY busca, id LIMIT ? OFFSET ?";
+/** Cada ordem tem o seu índice; o `id` desempata e mantém a página estável. */
+const ORDENS = {
+  nome: { asc: " ORDER BY busca, id", desc: " ORDER BY busca DESC, id DESC", indice: "produtos_por_nome" },
+  sku: { asc: " ORDER BY sku COLLATE NOCASE, id", desc: " ORDER BY sku COLLATE NOCASE DESC, id DESC", indice: "produtos_por_sku" },
+  saldo: { asc: " ORDER BY saldo, id", desc: " ORDER BY saldo DESC, id DESC", indice: "produtos_por_saldo" },
+} as const;
+export type Ordem = keyof typeof ORDENS;
+export type Sentido = "asc" | "desc";
 const SITUACOES = {
   todos: " WHERE ativo = 1",
   baixo: " WHERE ativo = 1 AND minimo > 0 AND saldo <= minimo",
@@ -19,12 +26,14 @@ const semAcento = (valor: string) => semInvisivel(valor).normalize("NFD").replac
  */
 const textoDeBusca = (sku: string, nome: string) => semAcento(nome) + "\n" + semAcento(sku);
 
-export function listarProdutos(db: DatabaseSync, filtro: { busca?: string; situacao?: "todos" | "baixo"; pagina?: number }): Pagina<Produto> {
-  const campos = objeto(filtro, ["busca", "situacao", "pagina"]);
+export function listarProdutos(db: DatabaseSync, filtro: { busca?: string; situacao?: "todos" | "baixo"; ordem?: Ordem; sentido?: Sentido; pagina?: number }): Pagina<Produto> {
+  const campos = objeto(filtro, ["busca", "situacao", "ordem", "sentido", "pagina"]);
   const busca = campos.busca === undefined ? "" : semAcento(texto(campos, "busca", "Busca", 0, 120));
   const situacao = campos.situacao === undefined ? "todos" : opcao(campos, "situacao", "Situação", ["todos", "baixo"]);
+  const ordem = campos.ordem === undefined ? "nome" : opcao(campos, "ordem", "Ordem", ["nome", "sku", "saldo"]);
+  const sentido = campos.sentido === undefined ? "asc" : opcao(campos, "sentido", "Sentido", ["asc", "desc"]);
   const onde = SITUACOES[situacao] + (busca === "" ? "" : " AND instr(busca, ?) > 0");
-  return paginar(db, "SELECT count(*) AS total FROM produtos" + onde, COLUNAS + onde + ORDEM, busca === "" ? [] : [busca], campos.pagina, (linha) => linha as unknown as Produto);
+  return paginar(db, "SELECT count(*) AS total FROM produtos" + onde, COLUNAS + ` INDEXED BY ${ORDENS[ordem].indice}` + onde + ORDENS[ordem][sentido] + " LIMIT ? OFFSET ?", busca === "" ? [] : [busca], campos.pagina, (linha) => linha as unknown as Produto);
 }
 
 /** Roda a contagem e, se a página existir, a consulta da lista, que termina em `LIMIT ? OFFSET ?`. */

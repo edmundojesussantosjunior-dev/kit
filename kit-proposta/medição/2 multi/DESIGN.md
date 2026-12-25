@@ -180,7 +180,7 @@ Peça por peça, onde está o que a skill `padrao-design-sistemas` pede em `refe
 | Produtos | Tabela de dados | filtros | `web/src/produtos.ts`: `situacao` |
 | Produtos | Tabela de dados | estado com ponto de cor | `web/src/produtos.ts`: `etiqueta(` |
 | Produtos | Tabela de dados | ações da linha | `web/src/produtos.ts`: `botaoDeIcone(` |
-| Produtos | Tabela de dados | ordenar por coluna | diverge (D20): a lista vem por nome, em páginas; ordenar por outra coluna pede mudança na API |
+| Produtos | Tabela de dados | ordenar por coluna | `web/src/base.ts`: `.ordenar`, `aria-sort` |
 | Produtos | Tabela de dados | paginação | `web/src/produtos.ts`: `paginacao(` |
 | Produtos | Tabela de dados | limpar filtros no vazio | `web/src/produtos.ts`: `Limpar filtros` |
 | Usuários | Tabela de dados | busca com lupa | diverge (D20): são poucas pessoas, numa lista só |
