@@ -60,13 +60,13 @@ Objetivo do projeto: <1–2 linhas de PLAN.md §1>
 Critérios gerais de aceitação: <lista C1…Cn de PLAN.md §2, com "como verificar">
 ```
 
-> Para a coordenadora: o prompt inteiro deve ser curto. Um pedido de um parágrafo com o local exato (arquivo, linha, trecho) acerta mais que uma especificação longa; acima de uns cinco requisitos, divida a tarefa. Diga de qual arquivo do projeto copiar o estilo ("no estilo de `x.ts`") e quais funções e tipos já existem para usar; o subagente não deve adivinhar o padrão da casa.
+> Para a coordenadora: o prompt inteiro deve ser curto. Um pedido de um parágrafo com o local exato (arquivo, linha, trecho) acerta mais que uma especificação longa; acima de uns cinco requisitos, divida a tarefa. Diga de qual arquivo do projeto copiar o estilo ("no estilo de `x.ts`") e quais funções e tipos já existem para usar; o subagente não deve adivinhar o padrão da casa. **Liste também os casos de falha** que a mudança toca: o executor cumpre o que está escrito, e a suíte passa sem o caso esquecido.
 
 ---
 
 ## Pedido curto (micro-tarefa de um arquivo, qualquer modelo)
 
-Para micro-tarefas de até 15 minutos, este formato acertou mais que o Prompt de Execução completo: as delegações com pedido curto e arquivo-modelo falharam bem menos que as de especificação longa (no projeto de origem, 1 em 12 contra 7 em 22). Use o Prompt de Execução completo para findings com revisão em duas etapas.
+Para micro-tarefas de até 15 minutos, este formato falhou bem menos que a especificação longa (no projeto de origem, 1 em 12 contra 7 em 22). Use o Prompt de Execução completo para findings com revisão em duas etapas.
 
 ```text
 Você é um subagente. Ignore AGENTS.md, CLAUDE.md e arquivos de estado. Português com acentos. TIMEBOX: <10> minutos.
@@ -76,6 +76,7 @@ Não pule teste, não silencie verificador e não deixe TODO.
 PEDIDO:
 Em `<arquivo>`, <o que fazer>, no estilo de `<arquivo do projeto que já faz algo parecido>` (use <funções e componentes existentes>).
 - <requisito verificável 1> … (até uns cinco, com textos e mensagens exatos)
+- SE FALHAR: <o que deve acontecer em cada caso: resposta perdida, janela já fechada, ação sobre o próprio usuário>
 PRONTO QUANDO: o pedido está feito, cada arquivo listado foi alterado (se o pedido cita dois, os dois mudam) e `<checagem>` não dá erro.
 RELATÓRIO (até 8 linhas): FEITO ou PARCIAL; o que fez; saída real da checagem; o que não verificou.
 ```

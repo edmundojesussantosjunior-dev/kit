@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-25 09:54
+- **Atualizado em:** 2026-12-25 09:59
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -40,6 +40,7 @@ Nenhuma sem o usuário. A versão atual é a tag `v2.6`; o próximo trabalho no 
 
 ## Não confiar sem checar
 
+- Lição dos casos de falha em `kit/templates/delegation-prompts.md`: entrou depois da `v2.6` (sem tag) e ainda não foi usada numa delegação.
 - O Qoder foi medido só em ajustes pequenos.
 
 ## Arquivos do projeto
