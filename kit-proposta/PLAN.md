@@ -311,3 +311,4 @@
 - **Verificado:** C47.
 - **Ficou para a próxima:** usar as três num projeto. O usuário pediu commit e push, sem tag.
 - **Métrica:** 79 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
+- **Versão:** o usuário pediu a `v2.9`, com as três skills novas; o README passou a apontar para ela. CI verde no `4edc51f` (execução 51849218381).
