@@ -80,6 +80,7 @@ Quem escreve é a sessão principal (a coordenadora, no modo multiagente). Subag
 | Planejar: `PLAN.md` §1 a §4, critérios com "como verificar", micro-tarefas, `CONSTRAINTS.md` | `1-Planejar tarefa/skills/planejar-tarefa` |
 | Executar com a menor mudança | `2-Executar tarefa/skills/executar-tarefa` |
 | Verificar contra os critérios e entregar (`PLAN.md` §6) | `3-Verificar e entregar/skills/verificar-e-entregar` |
+| Sistema ou código com regra, dado, API ou tela: o que testar e como provar (no plano e ao escrever) | `7-Testar sistema/skills/testar-sistema` |
 | Algo falha e a causa não está provada | `4-Depurar falha/skills/depurar-falha` |
 | Dados de fora, login, permissões, dados pessoais, segredos, exclusão, dependência nova, modelo de IA | `5-Proteger sistema/skills/proteger-sistema` |
 | Cria ou muda tela de sistema: confira o catálogo §15 antes; tela parcial vira regra na skill na mesma etapa (§16) | `6-Padrao de design/skills/padrao-design-sistemas` |

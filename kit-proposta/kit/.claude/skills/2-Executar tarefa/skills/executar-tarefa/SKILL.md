@@ -34,6 +34,7 @@ Executa uma tarefa uma etapa por vez, com a menor mudança que cumpre o pedido. 
 - **Correção em estado dividido se testa com os dois lados.** Uma aba apagava a marca que a outra gravava, e cada evento chamava a conferência de novo: 638 pedidos em 3 segundos. O teste com uma aba só passava. Antes de corrigir um caso raro que ninguém reproduziu, reproduza-o.
 - **Refatore sem mudar, depois mude.** Para trocar um comportamento espalhado (tema, idioma, formato), primeiro centralize o que existe sem alterar o resultado e confirme com os testes; só então mude os valores no ponto central. Um teste que impede o valor solto de voltar mantém a centralização.
 - **Rascunho cedo.** Assim que algo já for útil, mostre, para o usuário redirecionar antes do fim.
+- **Teste junto, não depois.** Em código com regra, dado, API ou tela, siga os Passos 3 a 5 de `/testar-sistema` enquanto escreve.
 - **Segurança junto, não depois.** Se o código recebe dados de fora, mexe com login, permissões, dados pessoais ou segredos, ou apaga arquivos, siga o Passo 2 de `/proteger-sistema` enquanto escreve.
 
 - **Tela segue o padrão.** Ao criar ou mudar uma tela, use as classes e medidas de `padrao-design-sistemas` (e do `DESIGN.md`, se houver); componente que a skill não cobre vira regra nela na mesma etapa (§16), não estilo inventado.

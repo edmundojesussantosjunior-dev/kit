@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-25 10:01
+- **Atualizado em:** 2026-12-25 17:57
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -15,14 +15,14 @@ Medir o kit em uso real: dois sistemas em TypeScript em `medição/`, um no modo
 
 ## Onde parei
 
-- **Etapa ou fase atual:** medição encerrada (C41 a C44), pendências dela executadas e versão `v2.7` pedida pelo usuário
+- **Etapa ou fase atual:** medição encerrada (C41 a C44), versão `v2.7` publicada e skill `testar-sistema` criada
 - **Iteração:** —
 - **Execução no Ledger:** —
-- **Última coisa concluída *e verificada*:** sprint 4 de `medição/2 multi`, conclusões e custo em `medição/LEIA.md`
+- **Última coisa concluída *e verificada*:** skill `testar-sistema` (C45)
 
 ## Próxima ação
 
-Nenhuma sem o usuário. A versão atual é a tag `v2.7`; o próximo trabalho no kit começa de um pedido novo.
+Nenhuma sem o usuário. A versão atual é a tag `v2.7`; a skill `testar-sistema` entrou depois dela, sem tag.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,15 +32,16 @@ Nenhuma sem o usuário. A versão atual é a tag `v2.7`; o próximo trabalho no 
 
 ## Aguardando o usuário
 
-- Nada.
+- Se quer as outras duas lacunas: skill de publicar e operar; protocolos por área como modelos.
 
 ## Bloqueios e riscos ativos
 
-- Skills na conta do usuário: só 3 das 6 aparecem (faltam depurar-falha, proteger-sistema e padrao-design-sistemas), e o conteúdo das instaladas não foi conferido (leitura da pasta de plugins bloqueada).
+- Skills na conta do usuário: só 3 das 7 aparecem (faltam testar-sistema, depurar-falha, proteger-sistema e padrao-design-sistemas), e o conteúdo das instaladas não foi conferido (leitura da pasta de plugins bloqueada).
 
 ## Não confiar sem checar
 
 - Lição dos casos de falha em `kit/templates/delegation-prompts.md`: entrou na `v2.7` e ainda não foi usada numa delegação.
+- Skill `testar-sistema`: ainda não usada num projeto, e a comparação das regras movidas não teve outro agente.
 - O Qoder foi medido só em ajustes pequenos.
 
 ## Arquivos do projeto

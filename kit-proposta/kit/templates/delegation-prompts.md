@@ -246,7 +246,7 @@ Verifique cada critério geral (C1…Cn) contra a entrega como um todo e procure
 
 ## Prompt de Testador exploratório ("usuário curioso")
 
-Use quando o usuário pedir para "tentar quebrar" o sistema, depois de uma entrega grande. Rode contra uma **cópia de teste** (servidor numa porta própria, base descartável), nunca contra a base real. Os achados voltam como hipóteses: a coordenadora reproduz cada um antes de corrigir (skill de verificação). O testador descreve o sintoma; a causa pode ser outra e mais grave.
+Use quando o usuário pedir para "tentar quebrar" o sistema, depois de uma entrega grande. Rode contra uma **cópia de teste** (servidor numa porta própria, base descartável), nunca contra a base real. Os achados voltam como hipóteses: a coordenadora reproduz cada um antes de corrigir (skill `testar-sistema`). O testador descreve o sintoma; a causa pode ser outra e mais grave.
 
 Uma rodada só fica na superfície. Faça **três**, na mesma instância, corrigindo entre elas: (1) uso curioso; (2) duas contas, com endereços e IDs trocados e chamadas diretas à API; (3) o que ficou sem teste e respostas atrasadas. Cada rodada começa pelo que a anterior não testou. Depois de corrigir ou reiniciar o servidor, mande **recarregar as abas**: aba antiga guarda a tela velha e reprova a correção certa. O que depende de aprovação do usuário (enviar arquivo, por exemplo) a coordenadora testa por script.
 

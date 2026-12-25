@@ -81,7 +81,7 @@ Abra instruções de formato (como as de montar uma planilha ou um PDF) só depo
 
 Transforme o pedido em um objetivo verificável e em etapas, cada uma com a sua checagem.
 
-1. **Defina os critérios de sucesso.** Pergunte: o que precisa ser verdade para dizer que terminou? Critério forte permite iterar sem depender do usuário; critério vago, como "fazer funcionar", obriga a voltar a ele a cada dúvida.
+1. **Defina os critérios de sucesso.** Pergunte: o que precisa ser verdade para dizer que terminou? Critério forte permite iterar sem depender do usuário; critério vago, como "fazer funcionar", obriga a voltar a ele a cada dúvida. Em sistema, liste os casos de cada critério pelos Passos 1 e 2 de `/testar-sistema`: limite, falha no meio, repetição e permissão aparecem antes do código.
 2. **Troque ordens por metas verificáveis.** "Corrigir o bug" vira "escrever um teste que reproduz o bug e fazê-lo passar". "Montar o relatório" vira "os totais batem com os da base de origem".
 3. **Quebre em etapas**, cada uma com a sua checagem, no formato `etapa → verificar: checagem`.
 4. **Ordene por dependência** e marque o que pode rodar em paralelo.

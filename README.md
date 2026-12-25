@@ -30,7 +30,8 @@ Está como no commit `a6f78bf` e não muda mais.
 Mantém a base da 1.0 e acrescenta:
 
 - **Régua de qualidade** (`CONSTRAINTS.md` e `tools/checar_mudancas.py`): um piso que vale para toda mudança, conferido no diff antes de dar código como pronto. Acha atalhos como teste pulado, verificador silenciado, limite afrouxado, trabalho inacabado e segredo no código.
-- **Três skills novas**:
+- **Quatro skills novas**:
+  - `testar-sistema`: decidir o que testar, por risco e por caso, e provar que o teste pega o defeito;
   - `depurar-falha`: provar a causa antes de corrigir;
   - `proteger-sistema`: entradas de fora, login, segredos, dependências;
   - `padrao-design-sistemas`: regras concretas de tela para claro, escuro e celular, com catálogo de componentes e tela de validação.
