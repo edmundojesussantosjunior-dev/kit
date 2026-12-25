@@ -276,3 +276,5 @@
 - **Kit:** lição "resposta perdida não é recusa" em executar-tarefa.
 - **Ficou para a próxima:** as 3 skills que faltam na conta (o usuário deixou de fora); push aguarda o usuário.
 - **Métrica:** 64 checagens nesta sessão, 15 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: STATE.md (13), PLAN.md (2).
+- **Depois:** o usuário pediu o segundo commit (`fe54bcd`) e o push dos dois; CI verde no `fe54bcd` (execução 51787653989).
+- **Versão:** o usuário pediu a `v2.6`, com o que a medição ensinou e o checador de papéis; o README passou a apontar para ela.

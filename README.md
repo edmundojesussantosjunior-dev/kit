@@ -9,7 +9,7 @@ Este repositório guarda duas versões do kit.
 | Versão | Onde está | Tag | Situação |
 |---|---|---|---|
 | **1.0** | raiz do repositório | `v1.0` | Congelada. Não recebe mais mudanças. |
-| **2.0** | pasta [`kit-proposta/`](kit-proposta/): pacote em `kit/` | `v2.5` (`v2.0` = layout antigo, sem `kit/`) | Atual. É a única versão que evolui. |
+| **2.0** | pasta [`kit-proposta/`](kit-proposta/): pacote em `kit/` | `v2.6` (`v2.0` = layout antigo, sem `kit/`) | Atual. É a única versão que evolui. |
 
 **Para um projeto novo, use a 2.0.** A 1.0 fica aqui como referência histórica.
 
@@ -49,6 +49,7 @@ Mantém a base da 1.0 e acrescenta:
 |---|---|
 | `kit/` | **O pacote**: tudo o que se copia para um projeto. |
 | `exemplo/` | Um projeto mínimo feito com o kit, do pedido à entrega (comece por `exemplo/LEIA.md`). Não se copia. |
+| `medição/` | Dois sistemas em TypeScript feitos com o kit para medi-lo, com resultados e custo em `medição/LEIA.md`. Não se copia. |
 | `AGENTS.md`, `CLAUDE.md`, `STATE.md`, `PLAN.md`, `CONSTRAINTS.md` | A oficina: as regras e a memória do trabalho de evoluir o próprio kit. Não se copiam. |
 
 ## O que os checadores garantem
@@ -93,5 +94,5 @@ git checkout v1.0
 ```
 
 ```powershell
-git checkout v2.5
+git checkout v2.6
 ```

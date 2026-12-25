@@ -4,7 +4,7 @@
 > O histórico fica no Diário de `PLAN.md` e em `IMPROVEMENT_LEDGER.md`.
 > Teste de qualidade: uma sessão nova, lendo só este arquivo, sabe qual é a próxima ação concreta.
 
-- **Atualizado em:** 2026-12-25 03:25
+- **Atualizado em:** 2026-12-25 09:54
 - **Sessão:** S02
 - **Modo:** SIMPLES
 - **Estado:** CONCLUÍDO
@@ -15,14 +15,14 @@ Medir o kit em uso real: dois sistemas em TypeScript em `medição/`, um no modo
 
 ## Onde parei
 
-- **Etapa ou fase atual:** medição encerrada (C41 a C44) e pendências dela executadas
+- **Etapa ou fase atual:** medição encerrada (C41 a C44), pendências dela executadas e versão `v2.6` pedida pelo usuário
 - **Iteração:** —
 - **Execução no Ledger:** —
 - **Última coisa concluída *e verificada*:** sprint 4 de `medição/2 multi`, conclusões e custo em `medição/LEIA.md`
 
 ## Próxima ação
 
-Nenhuma sem o usuário. Se ele quiser publicar: push do `main` e, se pedir, versão nova.
+Nenhuma sem o usuário. A versão atual é a tag `v2.6`; o próximo trabalho no kit começa de um pedido novo.
 
 ## Em andamento (pode estar incompleto)
 
@@ -32,7 +32,7 @@ Nenhuma sem o usuário. Se ele quiser publicar: push do `main` e, se pedir, vers
 
 ## Aguardando o usuário
 
-- Push dos commits locais (publica também `medição/`) e versão nova, se quiser.
+- Nada.
 
 ## Bloqueios e riscos ativos
 
@@ -40,7 +40,6 @@ Nenhuma sem o usuário. Se ele quiser publicar: push do `main` e, se pedir, vers
 
 ## Não confiar sem checar
 
-- Os commits da medição são só locais, sem push.
 - O Qoder foi medido só em ajustes pequenos.
 
 ## Arquivos do projeto
