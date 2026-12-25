@@ -7,7 +7,7 @@
 - **Atualizado em:** 2026-12-25 20:48
 - **Sessão:** S06
 - **Modo:** MULTIAGENTE
-- **Estado:** CONCLUÍDO
+- **Estado:** AGUARDANDO_USUARIO
 
 ## Objetivo
 
@@ -22,7 +22,7 @@ Evoluir o Estoque o suficiente para justificar todo o kit, usando as 10 skills, 
 
 ## Próxima ação
 
-Nenhuma sem o usuário: percorrer `HOMOLOGACAO.md` (C12) e responder às premissas abaixo.
+Ordem combinada com o usuário: (1) homologação pelo usuário (`HOMOLOGACAO.md`, C12); (2) push dos commits e conferir o CI; (3) por último, o seletor de tema no padrão: dentro do menu da pessoa, que abre para cima pelo avatar, com Sistema, Claro e Escuro e um check na opção atual (`SKILL.md` §6). Hoje é um select solto no rodapé do menu.
 
 ## Em andamento (pode estar incompleto)
 
@@ -30,8 +30,8 @@ Nada.
 
 ## Aguardando o usuário
 
-- Homologar as telas pelo `HOMOLOGACAO.md` (C12), agora com a linha 10 (ordenar produtos).
-- Pedir push e tag, se quiser.
+- Homologar as telas pelo `HOMOLOGACAO.md` (C12).
+- Depois dela, o push e o ajuste do tema seguem nessa ordem.
 
 ## Bloqueios e riscos ativos
 
