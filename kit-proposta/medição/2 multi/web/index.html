@@ -23,7 +23,7 @@
       </div>
       <nav aria-label="Principal"><ul id="itens-do-menu" class="menu-itens"></ul></nav>
       <div class="menu-rodape">
-        <p class="menu-pessoa"><span id="avatar-da-pessoa" class="avatar" aria-hidden="true"></span><strong id="nome-da-pessoa"></strong><span id="papel-da-pessoa"></span></p>
+        <div id="menu-da-pessoa" class="menu-da-pessoa" hidden>
         <fieldset id="tema" class="menu-tema"><legend>Tema</legend>
           <span class="tema-trilho">
           <label class="tema-opcao" title="Sistema"><input type="radio" name="tema" value="sistema" checked><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25"/></svg><span class="so-leitor">Sistema</span></label>
@@ -31,7 +31,10 @@
           <label class="tema-opcao" title="Escuro"><input type="radio" name="tema" value="escuro"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg><span class="so-leitor">Escuro</span></label>
           </span>
         </fieldset>
+        <hr class="separador">
         <button id="sair" class="menu-item" type="button">Sair</button>
+        </div>
+        <button id="abrir-pessoa" class="menu-pessoa" type="button" aria-expanded="false" aria-controls="menu-da-pessoa"><span id="avatar-da-pessoa" class="avatar" aria-hidden="true"></span><strong id="nome-da-pessoa"></strong><span id="papel-da-pessoa"></span></button>
       </div>
     </div>
     <main id="conteudo" class="painel"><div id="tela" class="pagina"></div></main>

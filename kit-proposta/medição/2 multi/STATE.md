@@ -22,7 +22,7 @@ Evoluir o Estoque o suficiente para justificar todo o kit, usando as 10 skills, 
 
 ## Próxima ação
 
-Ordem combinada com o usuário: (1) homologação pelo usuário (`HOMOLOGACAO.md`, C12); (2) push dos commits e conferir o CI; (3) por último, o seletor de tema no padrão: dentro do menu da pessoa, que abre para cima pelo avatar, com Sistema, Claro e Escuro e um check na opção atual (`SKILL.md` §6). Hoje é um select solto no rodapé do menu.
+Ordem combinada com o usuário: (1) homologação pelo usuário (`HOMOLOGACAO.md`, C12); (2) push dos commits e conferir o CI. O seletor de tema já está no menu da pessoa (`SKILL.md` §6), feito em 25/12.
 
 ## Em andamento (pode estar incompleto)
 
@@ -31,7 +31,7 @@ Nada.
 ## Aguardando o usuário
 
 - Homologar as telas pelo `HOMOLOGACAO.md` (C12).
-- Depois dela, o push e o ajuste do tema seguem nessa ordem.
+- Depois dela, o push.
 
 ## Bloqueios e riscos ativos
 

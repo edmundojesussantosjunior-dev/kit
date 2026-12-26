@@ -102,8 +102,15 @@ h1:focus, h2:focus, .erro-do-formulario:focus { outline: none; }
 .menu-item .icone { width: 20px; height: 20px; }
 .menu-item:hover, .menu-item[aria-current="page"] { background: var(--realce); color: var(--texto); }
 .menu-item[aria-current="page"] .icone { color: var(--acento); }
-.menu-rodape { display: grid; gap: var(--e-2); margin-top: auto; padding-top: var(--e-4); }
-.menu-pessoa { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--e-3); padding: 0 var(--e-2); overflow-wrap: anywhere; }
+.menu-rodape { position: relative; display: grid; gap: var(--e-2); margin-top: auto; padding-top: var(--e-4); }
+/* Menu da pessoa (SKILL §6): abre para cima, na largura do menu, com o estilo de dropdown da §9. */
+.menu-da-pessoa { position: absolute; inset: auto 0 calc(100% - var(--e-4) + 4px); z-index: 2; display: grid; gap: 2px; padding: 4px; border: 1px solid var(--borda); border-radius: var(--r-2); background: var(--flutuante); box-shadow: var(--sombra-janela); }
+.menu-da-pessoa[hidden] { display: none; }
+.menu-da-pessoa .separador { margin: 4px 0; border: 0; border-top: 1px solid var(--borda); }
+.menu-da-pessoa .menu-tema { padding: var(--e-1) var(--e-2); }
+.menu-pessoa { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--e-3); width: 100%; min-height: var(--alvo); padding: var(--e-1) var(--e-2); border: 0; border-radius: var(--r-2); background: transparent; color: var(--texto-menu); font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; transition: background-color .15s; }
+.menu-pessoa:hover, .menu-pessoa[aria-expanded="true"] { background: var(--realce); }
+.menu-pessoa strong { color: var(--texto); }
 .menu-pessoa .avatar { grid-row: span 2; }
 .menu-pessoa strong { font-weight: 500; }
 .menu-pessoa > span:last-child { font-size: var(--t-mini); color: var(--texto-2); }

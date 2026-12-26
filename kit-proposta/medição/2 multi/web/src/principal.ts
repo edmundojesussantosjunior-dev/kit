@@ -203,6 +203,34 @@ achar("itens-do-menu").addEventListener("click", fecharMenu);
 addEventListener("keydown", (evento) => { if (evento.key === "Escape") fecharMenu(); });
 matchMedia("(max-width: 767px)").addEventListener("change", fecharMenu);
 
+// ---- Menu da pessoa: abre para cima; fecha pelo botão, por Esc, clicando fora e ao escolher.
+
+const abrirPessoa = achar<HTMLButtonElement>("abrir-pessoa");
+const menuDaPessoa = achar("menu-da-pessoa");
+function fecharPessoa(focar = false): void {
+  if (menuDaPessoa.hidden) return;
+  menuDaPessoa.hidden = true;
+  abrirPessoa.setAttribute("aria-expanded", "false");
+  if (focar) abrirPessoa.focus();
+}
+abrirPessoa.addEventListener("click", () => {
+  if (!menuDaPessoa.hidden) return fecharPessoa();
+  menuDaPessoa.hidden = false;
+  abrirPessoa.setAttribute("aria-expanded", "true");
+  menuDaPessoa.querySelector<HTMLInputElement>("input:checked")?.focus();
+});
+// No documento, antes da janela: o Esc fecha só este menu e deixa a gaveta do celular aberta.
+document.addEventListener("keydown", (evento) => {
+  if (evento.key !== "Escape" || menuDaPessoa.hidden) return;
+  evento.stopPropagation();
+  fecharPessoa(true);
+});
+addEventListener("click", (evento) => {
+  const alvo = evento.target as Node;
+  if (!menuDaPessoa.contains(alvo) && !abrirPessoa.contains(alvo)) fecharPessoa();
+});
+botaoSair.addEventListener("click", () => fecharPessoa());
+
 // ---- Tema
 
 const atual = escolhaDeTema.querySelector<HTMLInputElement>(`input[value="${document.documentElement.dataset.tema ?? "sistema"}"]`);
