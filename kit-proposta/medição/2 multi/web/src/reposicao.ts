@@ -8,8 +8,9 @@ import { avisoDeEstoque, comUnidade } from "./produtos.js";
 const dataBr = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
 
 /** Maior duração da lista: a barra é proporcional a ela, para 106 e 453 dias não ficarem iguais. */
+/** Escala da barra: a maior duração com conta completa. Conta parcial (poucos dias de saída) não define a escala; passa dela, a barra fica cheia. */
 export const maiorDuracao = (itens: ItemDeReposicao[], dias: number): number =>
-  itens.reduce((maior, { cobertura }) => Math.max(maior, cobertura ?? 0), dias);
+  itens.reduce((maior, { cobertura, diasContados }) => diasContados < dias ? maior : Math.max(maior, cobertura ?? 0), dias);
 
 export function dura({ cobertura, diasContados, saldo }: ItemDeReposicao, dias: number, escala = dias): HTMLElement {
   let texto: string;

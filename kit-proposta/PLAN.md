@@ -325,3 +325,4 @@
 - **Correção da métrica:** a linha acima foi tirada antes de abrir a S03 e soma a S02. A da S03, até aqui: 1 checagens nesta sessão, 0 com erro, 0 commit(s) barrado(s) pelo hook; onde mais errou: nenhum.
 - **Depois:** a trava deixava passar `DESIGN.md` que não cita a skill (corrigido, com teste) e as listas de peças tinham sete esquecidas, achadas pelo Qoder (corrigido).
 - **Ajuste pedido pelo usuário (20:34):** `telas.md` e o exemplo da skill de design com o número das páginas de erro três vezes maior.
+- 2026-12-25 S03: skill padrao-design-sistemas ganha regra de barra de medida relativa (§9) e dois itens no checklist (§14: lugar do componente, larguras distintas), vindos da homologação do Estoque.

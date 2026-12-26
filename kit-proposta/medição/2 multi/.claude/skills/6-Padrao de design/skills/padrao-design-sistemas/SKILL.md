@@ -203,7 +203,7 @@ Ordem fixa, de cima para baixo:
 
 **Scrollbar** — fina (8 px), trilho e polegar arredondados 4 px, polegar `light-400`.
 
-**Em `references/componentes.md` (leia a seção antes de fazer a tela ou o componente):** Alertas fixos (banner) · Upload de arquivo · Lista de notificações · Paleta de comandos.
+**Em `references/componentes.md` (leia a seção antes de fazer a tela ou o componente):** Alertas fixos (banner) · Upload de arquivo · Lista de notificações · Paleta de comandos · Barra de medida.
 
 ## 10. Ícones
 
@@ -244,6 +244,7 @@ Ordem fixa, de cima para baixo:
 - [ ] Skeleton no carregamento, estado vazio com ação, toasts no canto inferior direito.
 - [ ] Testado em mobile (gavetas) e desktop; toda gaveta ou menu aberto fecha pelo fundo, por Esc, pelo botão e ao escolher um item.
 - [ ] Controles mostrados em todos os estados da §8.
+- [ ] Componente no lugar da §5–§7, não só com a aparência.
 - [ ] Toda **peça** da seção em `references/` está na tela; tela nova ou parcial atualizou a skill (§16).
 
 ## 15. Catálogo de telas (cobertura)
@@ -297,7 +298,7 @@ Máximo de 10 linhas; para entrar outra, junte duas ou tire a menos útil.
 - Indicador: seta vermelha aponta para baixo e 0% leva traço, não seta; métrica em que subir é ruim gera seta verde para cima com sentido de alerta — troque a métrica pelo seu oposto.
 - Controle que muda um estado precisa atualizar tudo o que depende dele, não só a própria aparência: o alternador troca a visão, "marcar todas como lidas" apaga o ponto do sino. Na validação, clique e confira o efeito, não o botão.
 - Gráfico de painel: valide a cor contra as duas superfícies antes de usar e mantenha cor só na marca e no ícone de variação; o número fica na cor de texto.
-- Derivar sem ler o código da referência erra o detalhe: ao conferir com o Kan, 404 era à esquerda e sem ícone, erro de login ficava abaixo do campo e a tabela não tinha caixa. Marque "derivada" e confronte com o código-fonte assim que puder; ao confrontar, procure também na tela de validação o que a própria skill proíbe (havia botão vermelho com a regra "não existe botão vermelho").
+- Derivar sem ler o código da referência erra o detalhe: ao conferir com o Kan, 404 era à esquerda e sem ícone, erro de login ficava abaixo do campo e a tabela não tinha caixa. Marque "derivada" e confronte com o código-fonte assim que puder; ao confrontar, procure também na tela de validação o que a própria skill proíbe.
 - Quando o usuário decide diferente da referência (status com ponto de cor, código do erro como fundo), registre na regra "decisão do usuário, diferente do Kan" para a próxima conferência não desfazer a escolha.
 - Painel que rola (`overflow`) corta o anel de foco: dê folga interna do tamanho do anel. `overflow-wrap: anywhere` em tabela parte palavra curta ("Opera/dor"): dê largura mínima à coluna. A tabela vira blocos pela área que sobra ao lado do menu, não pela largura da tela.
 

@@ -43,3 +43,9 @@ Referência da skill `padrao-design-sistemas` (§9). Leia o `SKILL.md` antes e, 
 
 aberta pela lupa ou atalho, com um campo que filtra as telas e ações pelo nome; todos os itens de navegação têm atalho de sequência (`G` + letra).
 
+## Barra de medida
+
+Progresso, duração, cota (`<progress>` ao lado do número, `aria-hidden`):
+- Escala pelo **maior valor da lista**, nunca um teto fixo: com teto, 106 e 453 dias ficavam com a mesma largura.
+- Valor parcial ou atípico (conta de poucos dias, estimativa) não define a escala; passando dela, a barra fica cheia.
+- Na validação, confira que valores diferentes dão larguras diferentes.
