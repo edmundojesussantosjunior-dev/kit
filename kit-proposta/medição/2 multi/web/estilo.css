@@ -107,8 +107,15 @@ h1:focus, h2:focus, .erro-do-formulario:focus { outline: none; }
 .menu-pessoa .avatar { grid-row: span 2; }
 .menu-pessoa strong { font-weight: 500; }
 .menu-pessoa > span:last-child { font-size: var(--t-mini); color: var(--texto-2); }
-.menu-tema { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); padding-left: var(--e-2); color: var(--texto-menu); }
-.menu-tema .controle { width: auto; }
+.menu-tema { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); margin: 0; padding: 0 0 0 var(--e-2); border: 0; color: var(--texto-menu); }
+.menu-tema legend { float: left; padding: 0; }
+.tema-trilho { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--r-pilula); background: var(--esqueleto); }
+.tema-opcao { position: relative; display: grid; place-items: center; width: 28px; height: 24px; border-radius: var(--r-pilula); color: var(--texto-2); cursor: pointer; transition: background .15s, color .15s; }
+.tema-opcao input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.tema-opcao .icone { width: 16px; height: 16px; }
+.tema-opcao:hover { color: var(--texto); }
+.tema-opcao:has(:checked) { background: var(--flutuante); color: var(--texto); box-shadow: 0 1px 2px rgb(0 0 0 / .2); }
+.tema-opcao:has(:focus-visible) { outline: 2px solid var(--borda-foco); outline-offset: 1px; }
 .painel { position: relative; min-width: 0; overflow-y: auto; border: 1px solid var(--borda); border-radius: var(--r-3); background: var(--superficie); }
 .pagina { max-width: 1100px; margin: 0 auto; padding: var(--e-12) clamp(var(--e-5), 6vw, 112px); }
 .pagina > .formulario { max-width: 440px; }

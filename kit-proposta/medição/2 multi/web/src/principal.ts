@@ -44,7 +44,7 @@ const fundoDoMenu = achar("fundo-do-menu");
 const abridor = achar<HTMLButtonElement>("abrir-menu");
 const fechador = achar<HTMLButtonElement>("fechar-menu");
 const botaoSair = achar<HTMLButtonElement>("sair");
-const escolhaDeTema = achar<HTMLSelectElement>("tema");
+const escolhaDeTema = achar<HTMLFieldSetElement>("tema");
 
 let usuario: Usuario | null = null;
 let naEntrada = false;
@@ -205,9 +205,10 @@ matchMedia("(max-width: 767px)").addEventListener("change", fecharMenu);
 
 // ---- Tema
 
-escolhaDeTema.value = document.documentElement.dataset.tema ?? "sistema";
-escolhaDeTema.addEventListener("change", () => {
-  const { value: tema } = escolhaDeTema;
+const atual = escolhaDeTema.querySelector<HTMLInputElement>(`input[value="${document.documentElement.dataset.tema ?? "sistema"}"]`);
+if (atual) atual.checked = true;
+escolhaDeTema.addEventListener("change", (evento) => {
+  const tema = (evento.target as HTMLInputElement).value;
   if (tema === "sistema") delete document.documentElement.dataset.tema;
   else document.documentElement.dataset.tema = tema;
   try {

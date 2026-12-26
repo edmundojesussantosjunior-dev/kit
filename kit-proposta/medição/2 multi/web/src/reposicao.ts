@@ -7,7 +7,11 @@ import { avisoDeEstoque, comUnidade } from "./produtos.js";
 /** "AAAA-MM-DD" para "DD/MM/AAAA" cortando a string, sem passar por Date, que mudaria o dia pelo fuso. */
 const dataBr = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
 
-export function dura({ cobertura, diasContados, saldo }: ItemDeReposicao, dias: number): HTMLElement {
+/** Maior duração da lista: a barra é proporcional a ela, para 106 e 453 dias não ficarem iguais. */
+export const maiorDuracao = (itens: ItemDeReposicao[], dias: number): number =>
+  itens.reduce((maior, { cobertura }) => Math.max(maior, cobertura ?? 0), dias);
+
+export function dura({ cobertura, diasContados, saldo }: ItemDeReposicao, dias: number, escala = dias): HTMLElement {
   let texto: string;
   if (cobertura === null) texto = diasContados === 0 ? "Produto novo" : "Sem saída";
   else if (saldo === 0) texto = "Acabou";
@@ -20,7 +24,7 @@ export function dura({ cobertura, diasContados, saldo }: ItemDeReposicao, dias: 
   if (cobertura === null) return el("span", {}, texto, conta);
   // Até uma semana, vermelho; até um mês, âmbar (D16). O texto continua dizendo os dias: a cor nunca fala sozinha.
   const tom = cobertura <= 7 ? "duracao-ruim" : cobertura <= 30 ? "duracao-aviso" : undefined;
-  return el("span", { class: "duracao" }, el("span", {}, texto, conta), el("progress", { class: tom, max: dias, value: Math.min(cobertura, dias), "aria-hidden": "true" }));
+  return el("span", { class: "duracao" }, el("span", {}, texto, conta), el("progress", { class: tom, max: escala, value: Math.min(cobertura, escala), "aria-hidden": "true" }));
 }
 
 export const telaDeReposicao: Tela = ({ area, sinal }) => {
@@ -46,7 +50,7 @@ export const telaDeReposicao: Tela = ({ area, sinal }) => {
         el("span", {}, el("a", { href: `#/produtos/${item.id}` }, item.nome), " ", avisoDeEstoque({ ...item, versao: 0 })),
         comUnidade(item.saldo, item.unidade),
         comUnidade(item.saidas, item.unidade),
-        dura(item, achados.dias),
+        dura(item, achados.dias, maiorDuracao(achados.itens, achados.dias)),
       ])),
       paginacao(achados, (nova) => { pagina = nova; void recarregar(); }));
   });
