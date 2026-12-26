@@ -247,7 +247,7 @@ export function carregar<T>(area: HTMLElement, sinal: AbortSignal, buscar: (sina
 // ---- Avisos
 
 export function avisar(mensagem: string, tipo: "certo" | "erro" = "certo"): void {
-  const aviso = el("div", { class: `aviso aviso-${tipo}` }, icone(tipo === "erro" ? "alerta" : "certo"), el("p", {}, mensagem),
+  const aviso = el("div", { class: `aviso aviso-${tipo}`, role: tipo === "erro" ? "alert" : undefined }, icone(tipo === "erro" ? "alerta" : "certo"), el("p", {}, mensagem),
     botaoDeIcone("fechar", "Fechar aviso", () => aviso.remove()));
   document.getElementById("avisos")?.append(aviso);
   // Erro fica até a pessoa fechar.

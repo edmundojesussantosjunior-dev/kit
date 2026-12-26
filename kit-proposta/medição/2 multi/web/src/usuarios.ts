@@ -40,7 +40,7 @@ export const telaDeUsuarios: Tela = ({ area, usuario: eu, conferirConta, sinal }
       campoPapel("operador", "Admin também cuida de produtos e usuários."),
       campo({ nome: "senha", rotulo: "Senha", tipo: "password", ajuda: "Pelo menos 10 caracteres. A pessoa pode trocar depois, em Trocar senha.", atributos: { required: true, autocomplete: "new-password" } }),
     ],
-    acao: "Salvar", aoCancelar: fechar,
+    acao: "Criar usuário", aoCancelar: fechar,
     aoEnviar: async ({ usuario = "", nome = "", papel, senha = "" }) => {
       await api.criarUsuario({ usuario, nome, papel: papel as Papel, senha });
       fechar();
@@ -59,7 +59,7 @@ export const telaDeUsuarios: Tela = ({ area, usuario: eu, conferirConta, sinal }
           campoNome(digitado.nome, digitado.nome === lido.nome ? undefined : `Salvo agora: ${lido.nome}`),
           campoPapel(digitado.papel, digitado.papel === lido.papel ? aviso : `Salvo agora: ${PAPEIS[lido.papel]}. ${aviso}`),
         ],
-        acao: "Salvar", aoCancelar: fechar,
+        acao: "Salvar alterações", aoCancelar: fechar,
         aoEnviar: async ({ nome = "", papel: escolhido }) => {
           const papel = escolhido as Papel;
           const meuPapelMuda = lido.id === eu.id && papel !== lido.papel;

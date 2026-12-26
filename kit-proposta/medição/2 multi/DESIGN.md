@@ -6,7 +6,7 @@ Direção de arte da skill `padrao-design-sistemas` em CSS puro (decisão D4). S
 
 | Papel | Variável | Claro | Escuro |
 |---|---|---|---|
-| Fundo da janela | `--fundo` | 97,3% | `#0e0e10` |
+| Fundo da janela e do menu (moldura) | `--fundo` | 97,3% | `#141416` |
 | Gaveta do menu | `--menu` | 97,3% | `#141416` |
 | Painel e campos | `--superficie` | 98,8% | `#0e0e10` |
 | Janela e aviso | `--flutuante` | branco | `#141416` |

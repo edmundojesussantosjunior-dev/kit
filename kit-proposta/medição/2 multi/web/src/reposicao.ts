@@ -51,7 +51,7 @@ export const telaDeReposicao: Tela = ({ area, sinal }) => {
       paginacao(achados, (nova) => { pagina = nova; void recarregar(); }));
   });
 
-  const exportarBotao = botao("Exportar", () => void exportar(), { icone: "exportar" });
+  const exportarBotao = botao("Exportar", () => void exportar(), { primario: true, icone: "exportar" });
 
   async function exportar(): Promise<void> {
     await travando(exportarBotao, async () => {

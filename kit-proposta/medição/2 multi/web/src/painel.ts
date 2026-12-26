@@ -40,7 +40,7 @@ function graficoDeSaidas(porDia: Painel["porDia"]): HTMLElement {
     preserveAspectRatio: "none",
     role: "img",
     "aria-label": `Saídas por dia: ${contarSaidas(total)} no total; maior dia ${diaMes(maior.dia)}, ${contarSaidas(maior.saidas)}.`,
-  }, ...porDia.map((dia, indice) => {
+  }, ...[25, 50, 75].map((y) => svg("line", { class: "grade", x1: 0, x2: 300, y1: y, y2: y })), ...porDia.map((dia, indice) => {
     const altura = dia.saidas === 0 ? 0 : (dia.saidas / maior.saidas) * 100;
     return svg("g", { transform: `translate(${indice * 10} 0)` },
       svg("rect", { class: "alvo-do-dia", width: 10, height: 100 }),

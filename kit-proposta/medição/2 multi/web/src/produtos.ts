@@ -108,7 +108,7 @@ export const telaDeProdutos: Tela = ({ area, usuario, sinal }) => {
       campo({ nome: "sku", rotulo: "SKU", ajuda: "O código do produto. Não muda depois.", atributos: { required: true, maxlength: 30, autocomplete: "off" } }),
       ...camposDoCadastro({ nome: "", unidade: "", minimo: "0" }),
     ],
-    acao: "Salvar",
+    acao: "Cadastrar produto",
     aoCancelar: fechar,
     aoEnviar: async ({ sku = "", nome = "", unidade = "", minimo = "" }) => {
       await api.criarProduto({ sku, nome, unidade, minimo: lerNumero(minimo) });
@@ -122,7 +122,7 @@ export const telaDeProdutos: Tela = ({ area, usuario, sinal }) => {
     abrirJanela(`Editar ${lido.sku}`, (fechar) => {
       const form = formulario({
         conteudo: camposDoCadastro(digitado, comoTexto(lido)),
-        acao: "Salvar",
+        acao: "Salvar alterações",
         aoCancelar: fechar,
         aoEnviar: async ({ nome = "", unidade = "", minimo = "" }) => {
           try {

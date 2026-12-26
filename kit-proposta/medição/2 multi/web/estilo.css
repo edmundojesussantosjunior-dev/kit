@@ -1,7 +1,7 @@
 /* Tokens: os mesmos de DESIGN.md. Fora deste bloco, cor, tamanho de texto e raio só por variável. */
 :root {
   color-scheme: light dark;
-  --fundo: light-dark(hsl(0 0% 97.3%), #0e0e10);
+  --fundo: light-dark(hsl(0 0% 97.3%), #141416);
   --menu: light-dark(hsl(0 0% 97.3%), #141416);
   --superficie: light-dark(hsl(0 0% 98.8%), #0e0e10);
   --flutuante: light-dark(#ffffff, #141416);
@@ -162,10 +162,10 @@ h1:focus, h2:focus, .erro-do-formulario:focus { outline: none; }
 .campo-busca .controle { padding-left: calc(16px + var(--e-3) + var(--e-2)); }
 
 /* Janela */
-.janela { width: min(400px, calc(100vw - 2 * var(--e-4))); max-height: 80dvh; margin: 12dvh auto auto; padding: 0; overflow-y: auto; border: 1px solid var(--borda); border-radius: var(--r-4); background: var(--flutuante); color: var(--texto); box-shadow: var(--sombra-janela); }
+.janela { width: min(400px, calc(100vw - 2 * var(--e-4))); max-height: 80dvh; margin: 12dvh auto auto; padding: 0; overflow-y: auto; border: 0; border-radius: var(--r-4); background: var(--flutuante); color: var(--texto); box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .1)), var(--sombra-janela); }
 .janela-media { width: min(550px, calc(100vw - 2 * var(--e-4))); }
 .janela::backdrop { background: var(--veu); }
-.janela-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); padding: var(--e-3) var(--e-3) var(--e-2) var(--e-5); }
+.janela-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); padding: var(--e-4) var(--e-4) var(--e-3) var(--e-5); }
 .janela-corpo { padding: var(--e-2) var(--e-5) var(--e-4); overflow-wrap: anywhere; }
 .janela .rodape-do-formulario { margin: 0 calc(-1 * var(--e-5)); padding: var(--e-4) var(--e-5) 0; border-top: 1px solid var(--borda); }
 
@@ -203,12 +203,13 @@ h1:focus, h2:focus, .erro-do-formulario:focus { outline: none; }
 .grafico { display: block; width: 100%; height: 180px; border-bottom: 1px solid var(--borda-campo); }
 .grafico .barra-do-dia { fill: var(--acento); }
 .grafico .alvo-do-dia { fill: transparent; }
+.grafico .grade { stroke: var(--borda); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .grafico g:hover .barra-do-dia, .grafico g:focus-visible .barra-do-dia { opacity: .7; }
 .grafico g:hover .alvo-do-dia, .grafico g:focus-visible .alvo-do-dia { fill: var(--realce); }
 .eixo { display: flex; justify-content: space-between; font-size: var(--t-mini); color: var(--texto-2); }
 
 /* Etapas de uma tarefa */
-.etapas { list-style: none; margin: 0 0 var(--e-4); padding: 0; display: flex; align-items: center; gap: var(--e-2); font-size: var(--t-pequeno); color: var(--texto-2); }
+.etapas { list-style: none; margin: 0 0 var(--e-4); padding: 0; display: flex; align-items: center; gap: var(--e-2); font-size: var(--t-mini); color: var(--texto-2); }
 .etapas li { display: flex; align-items: center; gap: var(--e-2); }
 .etapas li + li::before { content: ""; width: var(--e-6); height: 1px; background: var(--borda-campo); }
 .etapa-numero { display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--r-pilula); box-shadow: inset 0 0 0 1px var(--borda-campo); font-size: var(--t-mini); font-weight: 600; }

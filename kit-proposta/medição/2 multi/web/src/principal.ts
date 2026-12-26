@@ -157,6 +157,7 @@ async function abrir(): Promise<void> {
       const pagina = paginaDeErro(500, "Não deu para abrir o Estoque", [mensagemDe(erro)], botao("Tentar de novo", () => void abrir(), { primario: true }));
       pagina.setAttribute("role", "alert");
       entrada.replaceChildren(el("p", { class: "marca" }, "Estoque"), pagina);
+      pagina.querySelector<HTMLElement>("h1")?.focus();
     }
   }
 }
